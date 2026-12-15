@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
+import CommunitySettings from '../components/CommunitySettings.jsx'
 
 // Account: log in, create an account, or reset a forgotten password.
 // When logged in, it shows the account and a way to log out.
@@ -19,14 +20,32 @@ function friendly(error) {
 }
 
 function LoggedIn() {
-  const { user, signOut, syncFailed } = useAuth()
+  const { user, signOut, deleteAccount, syncFailed, communityLoaded } = useAuth()
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
 
   async function handleSignOut() {
     setBusy(true)
     await signOut()
     navigate('/')
+  }
+
+  async function handleDelete() {
+    setBusy(true)
+    setDeleteError('')
+    try {
+      await deleteAccount()
+      navigate('/')
+    } catch (error) {
+      setDeleteError(
+        /fetch|network/i.test(error?.message ?? '')
+          ? 'Couldn’t reach DayZero. Check your internet connection and try again.'
+          : 'Your account couldn’t be deleted just now. Nothing was removed. Please try again.',
+      )
+      setBusy(false)
+    }
   }
 
   return (
@@ -54,6 +73,57 @@ function LoggedIn() {
           Logging out also clears DayZero from this browser, so no one else using it can see your data.
         </p>
       </div>
+
+      {/* Starts fresh once the Community profile has loaded, so the form shows the saved values. */}
+      <CommunitySettings key={String(communityLoaded)} />
+
+      <div className="card account-card account-delete">
+        <h2>Delete your account</h2>
+        {!confirmingDelete ? (
+          <>
+            <p>
+              This removes your login, everything saved in it and your Community posts and replies, for good. You can keep using DayZero
+              without an account afterwards.
+            </p>
+            <button
+              type="button"
+              className="button secondary danger"
+              onClick={() => setConfirmingDelete(true)}
+              disabled={busy}
+            >
+              Delete my account
+            </button>
+          </>
+        ) : (
+          <>
+            <p>
+              <strong>Are you sure?</strong> Your progress, check-ins, saved lists and Community posts will be
+              deleted from your account and from this browser. This can’t be undone.
+            </p>
+            {deleteError && (
+              <p className="error" role="alert">
+                {deleteError}
+              </p>
+            )}
+            <div className="account-delete-actions">
+              <button type="button" className="button danger" onClick={handleDelete} disabled={busy}>
+                {busy ? 'Deleting…' : 'Yes, delete everything'}
+              </button>
+              <button
+                type="button"
+                className="button secondary"
+                onClick={() => {
+                  setConfirmingDelete(false)
+                  setDeleteError('')
+                }}
+                disabled={busy}
+              >
+                Keep my account
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </>
   )
 }
@@ -68,11 +138,11 @@ function Account() {
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
 
-  if (!ready) return <section className="page" aria-busy="true" />
+  if (!ready) return <section className="page page--centered" aria-busy="true" />
 
   if (user) {
     return (
-      <section className="page">
+      <section className="page page--centered">
         <LoggedIn />
       </section>
     )
@@ -134,7 +204,7 @@ function Account() {
   const submitLabel = { in: 'Log in', up: 'Create account', forgot: 'Send link' }[mode]
 
   return (
-    <section className="page">
+    <section className="page page--centered">
       <h1>{heading}</h1>
       <p className="subtitle">{intro}</p>
 

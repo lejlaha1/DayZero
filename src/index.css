@@ -9,8 +9,11 @@
   --text-muted: #536a68;    /* slightly darker teal so small text stays readable */
   --bg: #f7f5f0;            /* warm cream background */
   --card-bg: #fdfcf9;
+  --input-bg: #ffffff;
   --border: #e3e3dc;
+  --on-primary: #ffffff;    /* text on filled buttons */
   --danger: #c0504d;
+  --danger-dark: #a5403d;
   --radius: 14px;
 
   /* Serif for headings, plain sans for reading. These fonts are already on the
@@ -102,7 +105,7 @@ a {
 .navbar nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 28px;
+  gap: 4px 22px;
   margin: 0 auto;
 }
 
@@ -167,7 +170,7 @@ a {
   border: 1px solid var(--primary);
   border-radius: 10px;
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 500;
@@ -368,56 +371,6 @@ a {
   height: 24px;
 }
 
-/* --- "You're not alone." strip, overlapping the bottom of the hero --- */
-.not-alone {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr;
-  margin-top: -36px;
-  padding: 28px 32px;
-  border-radius: 18px;
-  background: var(--primary-light);
-}
-
-.not-alone > * + * {
-  padding-left: 24px;
-  border-left: 1px solid rgba(47, 58, 58, 0.12);
-}
-
-.not-alone-intro {
-  padding-right: 24px;
-}
-
-.not-alone h2 {
-  margin: 0 0 4px;
-  font-size: 1.6rem;
-}
-
-.not-alone p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
-.not-alone-item {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.not-alone-item strong {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.not-alone-item span {
-  margin-top: 4px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
 /* --- Explore DayZero: photo cards --- */
 .explore {
   padding-top: 72px;
@@ -520,20 +473,6 @@ a {
 }
 
 @media (max-width: 900px) {
-  .not-alone {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 0;
-  }
-
-  .not-alone-intro {
-    grid-column: 1 / -1;
-  }
-
-  .not-alone > :nth-child(2) {
-    padding-left: 0;
-    border-left: none;
-  }
-
   .explore-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -555,16 +494,6 @@ a {
     border-left: none;
   }
 
-  .not-alone {
-    grid-template-columns: 1fr;
-    padding: 24px;
-  }
-
-  .not-alone > * + * {
-    padding-left: 0;
-    border-left: none;
-  }
-
   .explore-grid {
     grid-template-columns: 1fr;
   }
@@ -579,7 +508,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 520px;
+  max-width: 560px;
 }
 
 .form h2 {
@@ -596,7 +525,7 @@ a {
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: white;
+  background: var(--input-bg);
   color: var(--text);
   font-size: 1rem;
   font-family: inherit;
@@ -613,6 +542,133 @@ a {
   margin-top: 20px;
 }
 
+/* Setup / edit: one wide card, a short explanation on the left, the questions on the right */
+.card.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding: 0;
+  overflow: hidden;
+}
+
+.setup-aside {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  background: var(--primary-light);
+}
+
+.setup-aside h2 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+}
+
+.setup-aside ul {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.setup-aside li {
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  border-left: 2px solid var(--primary);
+}
+
+.setup-aside strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.setup-aside span {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.setup-private {
+  margin: auto 0 0;
+  padding-top: 28px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.form.setup-form {
+  max-width: none;
+  padding: 40px;
+}
+
+@media (max-width: 760px) {
+  .card.setup {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-aside,
+  .form.setup-form {
+    padding: 28px 24px;
+  }
+}
+
+/* Setup / edit form: each question is its own group with breathing room */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.form .field label {
+  margin-top: 0;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  max-width: 220px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-bg);
+}
+
+.input-with-unit:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.form .input-with-unit input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+}
+
+.form .input-with-unit input:focus {
+  box-shadow: none;
+}
+
+.input-with-unit span {
+  padding: 0 14px;
+  color: var(--text-muted);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
 /* ===== Progress tracker ===== */
 .tracker {
   display: flex;
@@ -623,7 +679,7 @@ a {
 .counter-card {
   padding: 40px 32px;
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
   border: none;
 }
 
@@ -643,7 +699,7 @@ a {
   display: flex;
   flex-direction: column;
   padding: 0 20px;
-  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
 .time-box:first-child {
@@ -681,6 +737,53 @@ a {
 
 .stat-label {
   color: var(--text-muted);
+}
+
+/* ===== Journey history (all Day Zeros together) ===== */
+.journey-note {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+}
+
+.journey-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.journey-stats > div {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  border-left: 1px solid var(--border);
+}
+
+.journey-stats > div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.journey-value {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.journey-label {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .journey-stats {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .journey-stats > div {
+    padding-left: 0;
+    border-left: none;
+  }
 }
 
 /* ===== Milestones ===== */
@@ -788,7 +891,7 @@ a {
   width: 100%;
   margin: 0;
   padding-top: 14px;
-  border-top: 1px solid rgba(247, 245, 240, 0.15);
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
   font-size: 0.92rem;
   opacity: 0.85;
 }
@@ -870,7 +973,7 @@ a {
   padding: 6px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: white;
+  background: var(--input-bg);
   color: var(--text);
   font: inherit;
 }
@@ -1274,7 +1377,7 @@ a {
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: white;
+  background: var(--input-bg);
   color: var(--text);
   font: inherit;
 }
@@ -1295,7 +1398,12 @@ a {
 
 /* ===== Quiet Room ===== */
 .quiet-room {
-  --room-glow: #dcebe4;
+  /* Colours as "r, g, b", so they can be used with any transparency.
+     --ink: words and buttons. --light: your breathing light. */
+  --ink: 220, 235, 228;
+  --light: 220, 235, 228;
+  --room-glow: rgb(var(--ink));
+  --core: rgb(var(--light));
 
   position: relative;
   min-height: 580px;
@@ -1303,9 +1411,122 @@ a {
   border-radius: 20px;
   background: #1a2427;
   color: var(--room-glow);
+  transition: background 0.6s;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* Sun scenes: a photo fills the room (golden hour, the sea, a meadow).
+   Warm white words with a soft shadow, peach buttons, and your breathing light
+   becomes a small warm sun. */
+.quiet-room.is-day {
+  --ink: 255, 250, 244;
+  --light: 255, 224, 190;
+  --core: #fff4e4;
+  background: #3b2c25;
+}
+
+.quiet-photos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.quiet-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.quiet-photo.shown {
+  opacity: 1;
+}
+
+/* Darker at the top and bottom, so the buttons and words stay readable on any photo. */
+.quiet-photos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 18, 12, 0.38) 0%,
+    rgba(28, 18, 12, 0.08) 28%,
+    rgba(28, 18, 12, 0.12) 55%,
+    rgba(28, 18, 12, 0.55) 100%
+  );
+}
+
+/* The photo drifts closer very slowly, so the room feels alive. */
+@media (prefers-reduced-motion: no-preference) {
+  .quiet-photo.shown {
+    animation: quiet-drift 40s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes quiet-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+.quiet-room.is-day .quiet-layer {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+}
+
+.quiet-room.is-day .quiet-chip,
+.quiet-room.is-day .quiet-sides {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(40, 26, 18, 0.32);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.quiet-room.is-day .quiet-chip {
+  color: rgba(var(--ink), 0.92);
+  text-shadow: none;
+}
+
+.quiet-room.is-day .quiet-chip:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.quiet-room.is-day .quiet-chip.active,
+.quiet-room.is-day .quiet-chip[aria-pressed='true'] {
+  border-color: #f3caa3;
+  background: #f3caa3; /* peach */
+  color: #4a2c1a;
+}
+
+.quiet-room.is-day .quiet-side {
+  color: rgba(var(--ink), 0.8);
+}
+
+.quiet-room.is-day .quiet-side[aria-pressed='true'] {
+  background: #f8dcc0;
+  color: #e07a12; /* the sun in sun colour */
+}
+
+.quiet-room.is-day .quiet-pattern-hint,
+.quiet-room.is-day .quiet-hint,
+.quiet-room.is-day .quiet-count,
+.quiet-room.is-day .quiet-sub,
+.quiet-room.is-day .quiet-footer {
+  color: rgba(var(--ink), 0.9);
+}
+
+.quiet-room.is-day .quiet-footer {
+  border-top-color: rgba(var(--ink), 0.28);
+}
+
+.quiet-room.is-day .quiet-halo.outer {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06) 70%);
+}
+
+.quiet-room.is-day .quiet-halo.inner {
+  background: rgba(255, 240, 225, 0.22);
 }
 
 /* the living background fills the whole room */
@@ -1341,15 +1562,65 @@ a {
 
 .quiet-moods {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.quiet-mood-list {
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
+}
+
+/* Sun / moon: one pill with both symbols, the chosen one filled in */
+.quiet-sides {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid rgba(var(--ink), 0.22);
+  border-radius: 999px;
+  background: rgba(var(--ink), 0.05);
+}
+
+.quiet-side {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(var(--ink), 0.6);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.quiet-side:hover {
+  color: rgb(var(--ink));
+}
+
+.quiet-side[aria-pressed='true'] {
+  background: rgba(var(--ink), 0.16);
+  color: rgb(var(--ink));
+}
+
+.quiet-room.is-day .quiet-sides {
+  border-color: rgba(var(--ink), 0.28);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.quiet-room.is-day .quiet-side[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.85);
+  color: #e08a12; /* the sun in sun colour */
 }
 
 .quiet-chip {
   padding: 6px 14px;
-  border: 1px solid rgba(220, 235, 228, 0.18);
+  border: 1px solid rgba(var(--ink), 0.18);
   border-radius: 999px;
-  background: rgba(220, 235, 228, 0.04);
-  color: rgba(220, 235, 228, 0.7);
+  background: rgba(var(--ink), 0.04);
+  color: rgba(var(--ink), 0.7);
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
@@ -1358,13 +1629,13 @@ a {
 
 .quiet-chip:hover {
   color: var(--room-glow);
-  border-color: rgba(220, 235, 228, 0.35);
+  border-color: rgba(var(--ink), 0.35);
 }
 
 .quiet-chip.active,
 .quiet-chip[aria-pressed='true'] {
-  background: rgba(220, 235, 228, 0.14);
-  border-color: rgba(220, 235, 228, 0.4);
+  background: rgba(var(--ink), 0.14);
+  border-color: rgba(var(--ink), 0.4);
   color: var(--room-glow);
 }
 
@@ -1401,20 +1672,20 @@ a {
 .quiet-halo.outer {
   width: 130px;
   height: 130px;
-  background: radial-gradient(circle, rgba(220, 235, 228, 0.1), rgba(220, 235, 228, 0.03) 70%);
+  background: radial-gradient(circle, rgba(var(--light), 0.1), rgba(var(--light), 0.03) 70%);
 }
 
 .quiet-halo.inner {
   width: 82px;
   height: 82px;
-  background: rgba(220, 235, 228, 0.1);
+  background: rgba(var(--light), 0.1);
 }
 
 .quiet-core {
   width: 32px;
   height: 32px;
-  background: var(--room-glow);
-  box-shadow: 0 0 28px rgba(220, 235, 228, 0.5);
+  background: var(--core);
+  box-shadow: 0 0 28px rgba(var(--light), 0.5);
   transition: transform 0.6s ease, box-shadow 0.6s ease;
 }
 
@@ -1435,7 +1706,7 @@ a {
 
 .quiet-you.in .quiet-core {
   transform: scale(1.25);
-  box-shadow: 0 0 48px rgba(220, 235, 228, 0.7);
+  box-shadow: 0 0 48px rgba(var(--light), 0.7);
 }
 
 /* let go: sink back slowly */
@@ -1460,7 +1731,7 @@ a {
 
 .quiet-you.hold-full .quiet-core {
   transform: scale(1.25);
-  box-shadow: 0 0 48px rgba(220, 235, 228, 0.7);
+  box-shadow: 0 0 48px rgba(var(--light), 0.7);
 }
 
 .quiet-you.hold-empty .quiet-halo {
@@ -1474,13 +1745,13 @@ a {
   margin-top: 6px;
   font-family: var(--font-serif);
   font-size: 1.15rem;
-  color: rgba(220, 235, 228, 0.85);
+  color: rgba(var(--ink), 0.85);
 }
 
 .quiet-count {
   min-width: 1ch;
   font-size: 0.95rem;
-  color: rgba(220, 235, 228, 0.45);
+  color: rgba(var(--ink), 0.45);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1500,7 +1771,7 @@ a {
   margin: 8px 0 0;
   min-height: 1.4em;
   font-size: 0.8rem;
-  color: rgba(220, 235, 228, 0.45);
+  color: rgba(var(--ink), 0.45);
 }
 
 .quiet-you-label {
@@ -1513,7 +1784,7 @@ a {
   margin-top: 6px;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
-  color: rgba(220, 235, 228, 0.45);
+  color: rgba(var(--ink), 0.45);
   transition: opacity 1.5s;
 }
 
@@ -1533,15 +1804,15 @@ a {
 
 .quiet-sub {
   margin: 0;
-  color: rgba(220, 235, 228, 0.72);
+  color: rgba(var(--ink), 0.72);
 }
 
 .quiet-footer {
   margin: 22px 0 0;
   padding-top: 14px;
-  border-top: 1px solid rgba(220, 235, 228, 0.12);
+  border-top: 1px solid rgba(var(--ink), 0.12);
   font-size: 0.88rem;
-  color: rgba(220, 235, 228, 0.6);
+  color: rgba(var(--ink), 0.6);
 }
 
 @keyframes quiet-breathe {
@@ -1619,7 +1890,7 @@ a {
 .choice[aria-pressed='true'] {
   border-color: var(--primary);
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
 }
 
 .intensity-head {
@@ -1842,6 +2113,328 @@ a {
   margin: 14px 0 0;
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+.account-delete {
+  margin-top: 20px;
+}
+
+.account-delete h2 {
+  font-size: 1.3rem;
+}
+
+.account-delete p {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+}
+
+.account-delete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--on-primary);
+}
+
+.button.danger:hover {
+  border-color: var(--danger-dark);
+  background: var(--danger-dark);
+}
+
+.button.secondary.danger {
+  background: transparent;
+  color: var(--danger);
+}
+
+.button.secondary.danger:hover {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  border-color: var(--danger);
+}
+
+/* ===== Account: Community card ===== */
+.account-community {
+  margin-top: 20px;
+  max-width: 560px;
+}
+
+.account-community-intro {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.form .check-row input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.account-share-preview {
+  margin: 4px 0 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--bg);
+  font-size: 0.95rem;
+}
+
+.account-share-preview small {
+  color: var(--text-muted);
+}
+
+/* ===== Progress: share prompt ===== */
+.share-prompt {
+  margin-top: 20px;
+}
+
+.share-prompt h2 {
+  font-size: 1.3rem;
+}
+
+.share-prompt p {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.share-prompt p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Community ===== */
+.journey-badge {
+  color: var(--text-muted);
+}
+
+.journey-badge-day {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.community-crisis {
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 10px 10px 0;
+  background: var(--primary-light);
+  font-size: 0.95rem;
+}
+
+.community-write {
+  margin-bottom: 8px;
+}
+
+.community-join {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+}
+
+.form textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.form textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.composer {
+  max-width: none;
+  margin-bottom: 12px;
+}
+
+.composer-as {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.composer-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.composer-kinds legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 500;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-card {
+  display: block;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.post-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(47, 58, 58, 0.06);
+}
+
+.post-card h3 {
+  margin: 10px 0 6px;
+  font-size: 1.4rem;
+}
+
+.post-excerpt {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.post-replies {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.author-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+}
+
+.author-line time {
+  color: var(--text-muted);
+}
+
+.community-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.post-full h1 {
+  margin: 12px 0 10px;
+  max-width: none;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+.post-body {
+  margin: 16px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.item-actions {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.item-actions .error {
+  display: inline;
+}
+
+.danger-link {
+  color: var(--danger);
+}
+
+.replies-heading {
+  margin: 40px 0 16px;
+  font-size: 1.3rem;
+}
+
+.reply-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.reply {
+  padding: 20px 24px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--card-bg);
+}
+
+.reply .post-body {
+  margin: 8px 0;
+}
+
+.reply-form {
+  max-width: none;
+}
+
+.reply-form label {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .post-card,
+  .reply {
+    padding: 20px;
+  }
+}
+
+/* ===== Centered pages (Log in, My Progress, Craving Help) =====
+   Headings and short texts sit in the middle; inside the cards, text stays
+   left-aligned so forms and steps are easy to read. */
+.page--centered > h1,
+.page--centered > .subtitle,
+.page--centered > .not-ready,
+.page--centered > .checked-note {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.page--centered > .card,
+.page--centered > .form,
+.page--centered > .strong-note,
+.page--centered > .talk-now,
+.page--centered > .share-prompt {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page--centered .craving-after,
+.page--centered .account-actions {
+  justify-content: center;
+}
+
+.page--centered > .actions {
+  justify-content: center;
 }
 
 /* ===== Footer ===== */

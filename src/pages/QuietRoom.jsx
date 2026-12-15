@@ -3,12 +3,37 @@ import QuietCanvas from '../components/QuietCanvas.jsx'
 import { usePresence } from '../utils/usePresence.js'
 import { playAmbient, stopAmbient } from '../utils/ambientSound.js'
 import { loadData, saveData, STORAGE_KEYS } from '../utils/storage.js'
+import { QUIET_MOODS, sideOf } from '../data/quietMoods.js'
 
-const MOODS = [
-  { id: 'night', label: 'Night' },
-  { id: 'rain', label: 'Rain' },
-  { id: 'water', label: 'Water' },
-]
+// The sun and moon symbols for switching between summer and night scenes.
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+        <line
+          key={angle}
+          x1="12"
+          y1="2.5"
+          x2="12"
+          y2="5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          transform={`rotate(${angle} 12 12)`}
+        />
+      ))}
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor" />
+    </svg>
+  )
+}
 
 // Breathing patterns. Each phase is [what to do, seconds].
 // "Free" means no guide: you hold the light yourself.
@@ -36,7 +61,14 @@ function describeStay(minutes) {
 // A calm living space you can touch, breathe with, and come back to.
 function QuietRoom() {
   const othersCount = usePresence()
-  const [mood, setMood] = useState(() => loadData(STORAGE_KEYS.quietMood, 'night'))
+  // ('day' was the name of the beach scene for a short while.)
+  const [mood, setMood] = useState(() => {
+    const saved = loadData(STORAGE_KEYS.quietMood, 'night')
+    return saved === 'day' ? 'beach' : saved
+  })
+  const side = sideOf(mood)
+  // The last scene picked on each side, so switching back returns to it.
+  const lastOnSide = useRef({ sun: side === 'sun' ? mood : 'beach', moon: side === 'moon' ? mood : 'night' })
   const [soundOn, setSoundOn] = useState(false)
   const [breath, setBreath] = useState('auto') // 'auto' | 'in' | 'out'
   const [hasBreathed, setHasBreathed] = useState(false)
@@ -99,9 +131,14 @@ function QuietRoom() {
   }, [])
 
   function chooseMood(id) {
+    lastOnSide.current[sideOf(id)] = id
     setMood(id)
     saveData(STORAGE_KEYS.quietMood, id)
     if (soundOn) playAmbient(id)
+  }
+
+  function chooseSide(next) {
+    if (next !== side) chooseMood(lastOnSide.current[next])
   }
 
   function toggleSound() {
@@ -163,13 +200,49 @@ function QuietRoom() {
   }
 
   return (
-    <section className="quiet-room" aria-label="The Quiet Room">
+    <section className={side === 'sun' ? 'quiet-room is-day' : 'quiet-room'} aria-label="The Quiet Room">
+      {/* Sun scenes: the photos sit behind the canvas and fade into each other.
+          Only loaded once someone picks the sun side. */}
+      {side === 'sun' && (
+        <div className="quiet-photos" aria-hidden="true">
+          {QUIET_MOODS.sun.map((option) => (
+            <div
+              key={option.id}
+              className={mood === option.id ? 'quiet-photo shown' : 'quiet-photo'}
+              style={{ backgroundImage: `url(${option.photo})`, backgroundPosition: option.position }}
+            />
+          ))}
+        </div>
+      )}
       <QuietCanvas mood={mood} pastVisits={pastVisits} othersCount={othersCount} />
 
       <div className="quiet-layer">
         <div className="quiet-top">
-          <div className="quiet-moods" role="group" aria-label="Choose your quiet">
-            {MOODS.map((option) => (
+          <div className="quiet-moods">
+            <div className="quiet-sides" role="group" aria-label="Summer or night">
+              <button
+                type="button"
+                className="quiet-side"
+                aria-pressed={side === 'sun'}
+                aria-label="Summer scenes"
+                title="Summer"
+                onClick={() => chooseSide('sun')}
+              >
+                <SunIcon />
+              </button>
+              <button
+                type="button"
+                className="quiet-side"
+                aria-pressed={side === 'moon'}
+                aria-label="Night scenes"
+                title="Night"
+                onClick={() => chooseSide('moon')}
+              >
+                <MoonIcon />
+              </button>
+            </div>
+            <div className="quiet-mood-list" role="group" aria-label="Choose your quiet">
+            {QUIET_MOODS[side].map((option) => (
               <button
                 key={option.id}
                 type="button"
@@ -180,6 +253,7 @@ function QuietRoom() {
                 {option.label}
               </button>
             ))}
+            </div>
           </div>
           <button type="button" className="quiet-chip" aria-pressed={soundOn} onClick={toggleSound}>
             {soundOn ? 'Sound on' : 'Sound off'}

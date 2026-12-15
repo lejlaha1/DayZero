@@ -50,12 +50,6 @@ const HERO_POINTS = [
   { icon: 'people', title: 'Feel supported', text: 'Real help in Sarajevo.' },
 ]
 
-const PROMISES = [
-  { title: 'No account needed.', text: 'Use all of DayZero without giving a name or email.' },
-  { title: 'Your data, your choice.', text: 'Kept in this browser, or in your own account if you make one.' },
-  { title: 'Made for Sarajevo.', text: 'Real, local services, checked by hand.' },
-]
-
 const EXPLORE = [
   { to: '/cravings', photo: PHOTOS.cravings, tone: 'sage', title: 'Craving Help', text: 'Get through the next few minutes.' },
   { to: '/quiet-room', photo: PHOTOS.quiet, tone: 'night', title: 'Quiet Room', text: 'Breathe, rest, and just be.' },
@@ -110,19 +104,6 @@ function Home() {
       </section>
 
       <div className="home-inner">
-        <section className="not-alone">
-          <div className="not-alone-intro">
-            <h2>You're not alone.</h2>
-            <p>And you don't have to tell anyone who you are to get help.</p>
-          </div>
-          {PROMISES.map((promise) => (
-            <div key={promise.title} className="not-alone-item">
-              <strong>{promise.title}</strong>
-              <span>{promise.text}</span>
-            </div>
-          ))}
-        </section>
-
         <section className="explore">
           <div className="explore-head">
             <h2>Explore DayZero</h2>

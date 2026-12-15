@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { supabase, accountsEnabled } from '../utils/supabase.js'
-import { clearAll, onSave } from '../utils/storage.js'
+import { clearAll, onSave, STORAGE_KEYS } from '../utils/storage.js'
 import { pullAndMerge, push } from '../utils/sync.js'
+import { getMyProfile, refreshSharedJourney } from '../utils/community.js'
 import { AuthContext } from './useAuth.js'
 
 // Keeps track of who is logged in (if anyone) and provides the actions for
@@ -14,6 +15,9 @@ export function AuthProvider({ children }) {
   // Goes up whenever saved data in this browser was replaced, so pages re-read it.
   const [dataVersion, setDataVersion] = useState(0)
   const pulledFor = useRef(null)
+  // The person's pen name and sharing choice in the Community (null = not joined yet).
+  const [communityProfile, setCommunityProfile] = useState(null)
+  const [communityLoaded, setCommunityLoaded] = useState(false)
 
   // Follow the login state (also restores a login from an earlier visit).
   useEffect(() => {
@@ -35,9 +39,21 @@ export function AuthProvider({ children }) {
           } catch {
             setSyncFailed(true)
           }
+          // Community is separate: if it isn't set up, everything else still works.
+          try {
+            await refreshSharedJourney(nextUser.id)
+            setCommunityProfile(await getMyProfile(nextUser.id))
+          } catch {
+            setCommunityProfile(null)
+          }
+          setCommunityLoaded(true)
         }, 0)
       }
-      if (!nextUser) pulledFor.current = null
+      if (!nextUser) {
+        pulledFor.current = null
+        setCommunityProfile(null)
+        setCommunityLoaded(false)
+      }
     })
     return () => data.subscription.unsubscribe()
   }, [])
@@ -46,13 +62,22 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (!user) return
     let timer
-    const stop = onSave(() => {
+    let progressChanged = false
+    const stop = onSave((key) => {
+      if (key === STORAGE_KEYS.profile) progressChanged = true
       clearTimeout(timer)
       timer = setTimeout(() => {
         push(user.id).then(
           () => setSyncFailed(false),
           () => setSyncFailed(true),
         )
+        // If they share their progress in the Community, keep it up to date there too.
+        if (progressChanged) {
+          progressChanged = false
+          refreshSharedJourney(user.id)
+            .then(() => getMyProfile(user.id))
+            .then(setCommunityProfile, () => {})
+        }
       }, 1000)
     })
     return () => {
@@ -98,15 +123,30 @@ export function AuthProvider({ children }) {
     setDataVersion((v) => v + 1)
   }
 
+  // Deletes the login and everything stored in the account, then clears this browser.
+  // Uses the delete_my_account function from supabase/schema.sql.
+  async function deleteAccount() {
+    const { error } = await supabase.rpc('delete_my_account')
+    if (error) throw error
+    // The account no longer exists, so only end the session in this browser.
+    await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
+    clearAll()
+    setDataVersion((v) => v + 1)
+  }
+
   const value = {
     accountsEnabled,
     user,
     ready,
     syncFailed,
     dataVersion,
+    communityProfile,
+    communityLoaded,
+    setCommunityProfile,
     signUp,
     signIn,
     signOut,
+    deleteAccount,
     sendPasswordReset,
     updatePassword,
   }

@@ -293,7 +293,7 @@ function Cravings() {
   }
 
   return (
-    <section className="page cravings">
+    <section className="page page--centered cravings">
       {screen === 'ask' && <Questions answers={answers} setAnswers={setAnswers} onStart={start} />}
       {screen === 'session' && (
         <Session

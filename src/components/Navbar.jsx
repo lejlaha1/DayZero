@@ -9,6 +9,7 @@ const links = [
   { to: '/experience-room', label: 'Experience Room' },
   { to: '/quiet-room', label: 'Quiet Room' },
   { to: '/support', label: 'Find Support' },
+  { to: '/community', label: 'Community' },
 ]
 
 // overlay = see-through, floating over the home page photo.
@@ -24,7 +25,7 @@ function Navbar({ overlay = false }) {
       <nav>
         {links.map((link) => (
           // NavLink automatically adds the "active" class to the current page
-          <NavLink key={link.to} to={link.to} end className="nav-link">
+          <NavLink key={link.to} to={link.to} end={link.to !== '/community'} className="nav-link">
             {link.label}
           </NavLink>
         ))}

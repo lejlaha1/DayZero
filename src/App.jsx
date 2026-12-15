@@ -8,6 +8,8 @@ import ExperienceRoom from './pages/ExperienceRoom.jsx'
 import Support from './pages/Support.jsx'
 import QuietRoom from './pages/QuietRoom.jsx'
 import Account from './pages/Account.jsx'
+import Community from './pages/Community.jsx'
+import CommunityPost from './pages/CommunityPost.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { useAuth } from './auth/useAuth.js'
@@ -32,6 +34,8 @@ function App() {
           <Route path="/experience-room" element={<ExperienceRoom />} />
           <Route path="/quiet-room" element={<QuietRoom />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/community" element={<Community />} />
+          <Route path="/community/:postId" element={<CommunityPost />} />
           <Route path="/account" element={<Account />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="*" element={<NotFound />} />

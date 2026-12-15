@@ -41,50 +41,80 @@ function SetupForm({ initialProfile, onSave, onCancel }) {
   }
 
   return (
-    <form className="card form" onSubmit={handleSubmit}>
-      <h2>{initialProfile ? 'Edit your journey' : 'Start your journey'}</h2>
+    <div className="card setup">
+      <aside className="setup-aside">
+        <h2>What DayZero counts for you</h2>
+        <ul>
+          <li>
+            <strong>Every day</strong>
+            <span>A live count of your time free, down to the minute.</span>
+          </li>
+          <li>
+            <strong>Money kept</strong>
+            <span>What you would have spent, added up day by day.</span>
+          </li>
+          <li>
+            <strong>Milestones</strong>
+            <span>Small markers along the way, from day one onward.</span>
+          </li>
+        </ul>
+        <p className="setup-private">Only you can see this, unless you choose to share it.</p>
+      </aside>
 
-      <label htmlFor="addiction">What are you quitting?</label>
-      <select id="addiction" value={addictionId} onChange={handleAddictionChange}>
-        {addictions.map((addiction) => (
-          <option key={addiction.id} value={addiction.id}>
-            {addiction.label}
-          </option>
-        ))}
-      </select>
+      <form className="form setup-form" onSubmit={handleSubmit}>
+        <div className="field">
+          <label htmlFor="addiction">What are you quitting?</label>
+          <select id="addiction" value={addictionId} onChange={handleAddictionChange}>
+            {addictions.map((addiction) => (
+              <option key={addiction.id} value={addiction.id}>
+                {addiction.label}
+              </option>
+            ))}
+          </select>
+        </div>
 
-      <label htmlFor="start-date">When did you stop?</label>
-      <input
-        id="start-date"
-        type="datetime-local"
-        value={startDate}
-        max={toDateTimeInputValue(new Date())}
-        onChange={(event) => setStartDate(event.target.value)}
-      />
+        <div className="field">
+          <label htmlFor="start-date">When did you stop?</label>
+          <input
+            id="start-date"
+            type="datetime-local"
+            value={startDate}
+            max={toDateTimeInputValue(new Date())}
+            onChange={(event) => setStartDate(event.target.value)}
+          />
+          <p className="field-hint">A guess is fine. You can change it later.</p>
+        </div>
 
-      <label htmlFor="daily-cost">How much did you spend per day? ({CURRENCY})</label>
-      <input
-        id="daily-cost"
-        type="number"
-        min="0"
-        step="0.5"
-        value={dailyCost}
-        onChange={(event) => setDailyCost(event.target.value)}
-      />
+        <div className="field">
+          <label htmlFor="daily-cost">How much did you spend per day?</label>
+          <div className="input-with-unit">
+            <input
+              id="daily-cost"
+              type="number"
+              min="0"
+              step="0.5"
+              value={dailyCost}
+              onChange={(event) => setDailyCost(event.target.value)}
+            />
+            <span>{CURRENCY}</span>
+          </div>
+          <p className="field-hint">Used to show how much money you've saved.</p>
+        </div>
 
-      {error && <p className="error">{error}</p>}
+        {error && <p className="error">{error}</p>}
 
-      <div className="actions">
-        {onCancel && (
-          <button type="button" className="button secondary" onClick={onCancel}>
-            Cancel
+        <div className="form-actions">
+          <button type="submit" className="button">
+            {initialProfile ? 'Save changes' : 'Start Day Zero'}
           </button>
-        )}
-        <button type="submit" className="button">
-          {initialProfile ? 'Save changes' : 'Start Day Zero'}
-        </button>
-      </div>
-    </form>
+          {onCancel && (
+            <button type="button" className="button secondary" onClick={onCancel}>
+              Cancel
+            </button>
+          )}
+        </div>
+      </form>
+    </div>
   )
 }
 

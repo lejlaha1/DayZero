@@ -14,11 +14,11 @@ function ResetPassword() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
-  if (!ready) return <section className="page" aria-busy="true" />
+  if (!ready) return <section className="page page--centered" aria-busy="true" />
 
   if (!user) {
     return (
-      <section className="page">
+      <section className="page page--centered">
         <h1>This link has expired</h1>
         <p className="subtitle">
           Reset links only work once and for a short time. <Link to="/account">Ask for a new one</Link>
@@ -45,7 +45,7 @@ function ResetPassword() {
   }
 
   return (
-    <section className="page">
+    <section className="page page--centered">
       <h1>Choose a new password</h1>
       <p className="subtitle">For {user.email}.</p>
 

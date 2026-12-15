@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react'
+import { SUN_MOODS } from '../data/quietMoods.js'
 
 // The living background of the Quiet Room, drawn on a <canvas>.
-// Moods: 'night' (stars), 'rain' (rain on dark glass), 'water' (still water, moon).
+// Moon moods are drawn here: 'night' (stars), 'rain' (rain on dark glass), 'water' (still water, moon).
+// Sun moods ('beach', 'tropical', 'meadow') are photos behind the canvas (see QuietRoom),
+// so for them the canvas stays see-through and only adds ripples and your lights.
 // Tapping anywhere sends out a slow ripple. Past visits show as small warm lights.
 
 const SKY = {
@@ -12,6 +15,7 @@ const SKY = {
 
 const GLOW = '220, 235, 228' // the soft mint-white used for light, as r, g, b
 const WARM = '240, 222, 178' // the warm colour of your own lights
+const FOAM = '255, 255, 255'
 
 // A tiny random generator that always gives the same numbers for the same seed,
 // so each of your lights keeps its place in the room.
@@ -200,13 +204,13 @@ function QuietCanvas({ mood, pastVisits, othersCount }) {
       }
     }
 
-    function drawRipples(time, squash) {
+    function drawRipples(time, squash, colour) {
       ripplesRef.current = ripplesRef.current.filter((ripple) => time - ripple.start < 4)
       for (const ripple of ripplesRef.current) {
         const age = (time - ripple.start) / 4
         for (let ring = 0; ring < 3; ring++) {
           const radius = age * 150 + ring * 16
-          ctx.strokeStyle = `rgba(${GLOW}, ${(1 - age) * 0.4 * (1 - ring * 0.3)})`
+          ctx.strokeStyle = `rgba(${colour}, ${(1 - age) * 0.4 * (1 - ring * 0.3)})`
           ctx.lineWidth = 1.2
           ctx.beginPath()
           ctx.ellipse(ripple.x, ripple.y, radius, radius * squash, 0, 0, Math.PI * 2)
@@ -215,18 +219,18 @@ function QuietCanvas({ mood, pastVisits, othersCount }) {
       }
     }
 
-    function drawLights(time, visits) {
+    function drawLights(time, visits, colour) {
       for (const visit of visits.slice(-80)) {
         const { x, y, phase } = lightPosition(visit)
         const glowStrength = calm ? 0.8 : 0.6 + 0.4 * Math.sin(time * 0.6 + phase)
         const px = x * width
         const py = y * height
         const glow = ctx.createRadialGradient(px, py, 0, px, py, 14)
-        glow.addColorStop(0, `rgba(${WARM}, ${0.5 * glowStrength})`)
-        glow.addColorStop(1, `rgba(${WARM}, 0)`)
+        glow.addColorStop(0, `rgba(${colour}, ${0.5 * glowStrength})`)
+        glow.addColorStop(1, `rgba(${colour}, 0)`)
         ctx.fillStyle = glow
         ctx.fillRect(px - 14, py - 14, 28, 28)
-        ctx.fillStyle = `rgba(${WARM}, ${0.9 * glowStrength})`
+        ctx.fillStyle = `rgba(${colour}, ${0.9 * glowStrength})`
         ctx.beginPath()
         ctx.arc(px, py, 2.2, 0, Math.PI * 2)
         ctx.fill()
@@ -250,13 +254,16 @@ function QuietCanvas({ mood, pastVisits, othersCount }) {
       lastTime = time
       const { mood: currentMood, pastVisits: visits, othersCount: others } = propsRef.current
 
-      drawSky(SKY[currentMood])
+      const day = SUN_MOODS.includes(currentMood)
+      if (day) ctx.clearRect(0, 0, width, height)
+      else drawSky(SKY[currentMood] ?? SKY.night)
       if (currentMood === 'night') drawNight(time)
       if (currentMood === 'rain') drawRain(delta)
       if (currentMood === 'water') drawWater(time)
-      drawLights(time, visits)
+      // On the photos your lights are a warmer gold, so they still stand out.
+      drawLights(time, visits, day ? '255, 205, 140' : WARM)
       if (others) drawPresence(time, others)
-      drawRipples(time, currentMood === 'water' ? 0.35 : 1)
+      drawRipples(time, currentMood === 'water' || currentMood === 'beach' || currentMood === 'tropical' ? 0.35 : 1, day ? FOAM : GLOW)
 
       frameId = requestAnimationFrame(frame)
     }
