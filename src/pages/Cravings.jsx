@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PLACES, FEELINGS, rankActivities } from '../data/copingActivities.js'
+import { PLACES, FEELINGS, MAX_FEELINGS, rankActivities } from '../data/copingActivities.js'
 import { talkLine } from '../data/helplines.js'
 import { loadData, saveData, STORAGE_KEYS } from '../utils/storage.js'
 
@@ -26,6 +26,46 @@ function ChoiceGroup({ label, options, value, onChange }) {
             {option.label}
           </button>
         ))}
+      </div>
+    </fieldset>
+  )
+}
+
+// Like ChoiceGroup, but up to `max` can be picked. Clicking a picked one unpicks it.
+// "Not sure" stands alone: picking it clears the others, and the other way round.
+function MultiChoiceGroup({ label, options, values, max, onChange }) {
+  const full = values.length >= max
+
+  function toggle(id) {
+    if (values.includes(id)) return onChange(values.filter((value) => value !== id))
+    if (id === 'unsure') return onChange(['unsure'])
+    const others = values.filter((value) => value !== 'unsure')
+    if (others.length < max) onChange([...others, id])
+  }
+
+  return (
+    <fieldset className="craving-question">
+      <legend>
+        {label} <span className="choice-hint">Pick up to {max}</span>
+      </legend>
+      <div className="choice-row">
+        {options.map((option) => {
+          const picked = values.includes(option.id)
+          // When full, the rest are switched off, except "Not sure" (it replaces them).
+          const blocked = full && !picked && option.id !== 'unsure'
+          return (
+            <button
+              key={option.id}
+              type="button"
+              className="choice"
+              aria-pressed={picked}
+              disabled={blocked}
+              onClick={() => toggle(option.id)}
+            >
+              {option.label}
+            </button>
+          )
+        })}
       </div>
     </fieldset>
   )
@@ -66,18 +106,18 @@ function useMinutesSince(start) {
   return Math.floor((now - start) / 60000)
 }
 
-function intro(place, feeling, intensity) {
+function intro(place, feelings, intensity) {
   if (intensity >= 9) return 'This one is strong. Start with the first step, then the next. You only have to get through the next few minutes.'
   if (place === 'work' || place === 'public') return 'These are quiet things you can do without anyone noticing.'
   if (place === 'friends') return 'You can do these without making a scene, and you don’t owe anyone an explanation.'
   if (place === 'bed') return 'Nights can feel long. Start small: you don’t even have to get up for the first one.'
-  if (feeling === 'lonely') return 'Feeling alone makes cravings louder. Some of these are about being in touch with someone.'
+  if (feelings.includes('lonely')) return 'Feeling alone makes cravings louder. Some of these are about being in touch with someone.'
   return 'Try these one at a time. Skip anything that doesn’t feel right.'
 }
 
 // Screen 1: three questions.
 function Questions({ answers, setAnswers, onStart }) {
-  const { place, feeling, intensity } = answers
+  const { place, feelings, intensity } = answers
   return (
     <>
       <h1>Let’s get through this moment.</h1>
@@ -96,11 +136,12 @@ function Questions({ answers, setAnswers, onStart }) {
           value={place}
           onChange={(id) => setAnswers({ ...answers, place: id })}
         />
-        <ChoiceGroup
+        <MultiChoiceGroup
           label="What are you feeling?"
           options={FEELINGS}
-          value={feeling}
-          onChange={(id) => setAnswers({ ...answers, feeling: id })}
+          values={feelings}
+          max={MAX_FEELINGS}
+          onChange={(ids) => setAnswers({ ...answers, feelings: ids })}
         />
         <IntensitySlider
           id="intensity-before"
@@ -122,8 +163,8 @@ function Questions({ answers, setAnswers, onStart }) {
 
 // Screen 2: the session, one step at a time.
 function Session({ answers, round, startedAt, onFinish, onRestart }) {
-  const { place, feeling, intensity } = answers
-  const ranked = rankActivities(place, feeling, intensity)
+  const { place, feelings, intensity } = answers
+  const ranked = rankActivities(place, feelings, intensity)
   // Each new round starts further down the list, so it isn't the same three again.
   const [steps, setSteps] = useState(() => {
     const offset = (round * STEPS_PER_SESSION) % ranked.length
@@ -146,7 +187,7 @@ function Session({ answers, round, startedAt, onFinish, onRestart }) {
   return (
     <>
       <h1>One thing at a time.</h1>
-      <p className="subtitle">{intro(place, feeling, intensity)}</p>
+      <p className="subtitle">{intro(place, feelings, intensity)}</p>
 
       {intensity >= 9 && (
         <p className="strong-note">
@@ -274,7 +315,7 @@ function CheckIn({ before, startedAt, onAgain, onRestart }) {
 
 function Cravings() {
   const [screen, setScreen] = useState('ask') // 'ask' | 'session' | 'check'
-  const [answers, setAnswers] = useState({ place: 'home', feeling: 'stressed', intensity: 6 })
+  const [answers, setAnswers] = useState({ place: 'home', feelings: ['stressed'], intensity: 6 })
   const [startedAt, setStartedAt] = useState(null)
   const [round, setRound] = useState(0) // new key = a fresh set of steps
 

@@ -13,7 +13,7 @@ function Footer() {
         <a href={telLink(talkLine.phone)}>{talkLine.phone}</a>, free and anonymous.
       </p>
       <p className="privacy-note">
-        DayZero works without an account: your data stays on your device unless you choose to log in.
+        Craving help, the Quiet Room and support work without an account. Your progress is kept privately in your own account.
       </p>
     </footer>
   )

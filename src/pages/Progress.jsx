@@ -9,23 +9,7 @@ import { loadData, saveData, STORAGE_KEYS } from '../utils/storage.js'
 // Under the tracker: invites people to share their progress in the Community
 // (only possible with an account), or shows that it's being shared.
 function SharePrompt() {
-  const { accountsEnabled, user, ready, communityProfile, communityLoaded } = useAuth()
-  if (!accountsEnabled || !ready) return null
-
-  if (!user)
-    return (
-      <div className="card share-prompt">
-        <h2>Share your journey</h2>
-        <p>
-          With a free account your progress is kept safe on any device, and you can choose to show it in the
-          Community, where others share their experiences and advice.
-        </p>
-        <Link to="/account" className="button secondary">
-          Create an account
-        </Link>
-      </div>
-    )
-
+  const { communityProfile, communityLoaded } = useAuth()
   if (!communityLoaded) return null
 
   if (communityProfile?.share_progress)
@@ -55,8 +39,42 @@ function SharePrompt() {
   )
 }
 
-// My Progress page: shows the setup form for new users, or the progress tracker.
+// Shown instead of the tracker to people who aren't logged in.
+function ProgressGate() {
+  const { accountsEnabled } = useAuth()
+  return (
+    <section className="page page--centered">
+      <h1>Start your Day Zero.</h1>
+      <p className="subtitle">Count every day, kept privately in your own account.</p>
+      <div className="card share-prompt">
+        {accountsEnabled ? (
+          <>
+            <p>
+              Your progress is kept with your account, so it stays yours and follows you to any device. If you
+              like, you can also show it in the Community.
+            </p>
+            <Link to="/account" className="button">
+              Log in or create an account
+            </Link>
+          </>
+        ) : (
+          <p>Accounts aren’t switched on yet, so progress tracking isn’t available.</p>
+        )}
+      </div>
+    </section>
+  )
+}
+
+// My Progress page: only for people who are logged in.
 function Progress() {
+  const { user, ready } = useAuth()
+  if (!ready) return <section className="page page--centered" aria-busy="true" />
+  if (!user) return <ProgressGate />
+  return <ProgressTracking />
+}
+
+// The setup form for new users, or the progress tracker.
+function ProgressTracking() {
   // The function inside useState runs only once, when the page first loads.
   const [profile, setProfile] = useState(() => loadData(STORAGE_KEYS.profile, null))
   const [isEditing, setIsEditing] = useState(false)

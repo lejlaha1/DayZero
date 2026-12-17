@@ -161,12 +161,18 @@ export const activities = [
   },
 ]
 
+// The most feelings someone can pick at once.
+export const MAX_FEELINGS = 3
+
 // Score every activity that works here, best first.
-export function rankActivities(place, feeling, intensity) {
+// feelings: the ids they picked (up to MAX_FEELINGS). Helping with one of them
+// counts most; helping with more of them moves an activity a little higher.
+export function rankActivities(place, feelings, intensity) {
   return activities
     .filter((activity) => activity.places.includes(place))
     .map((activity) => {
-      let score = activity.feelings.includes(feeling) ? 3 : 0
+      const matches = feelings.filter((feeling) => activity.feelings.includes(feeling)).length
+      let score = matches > 0 ? 3 + (matches - 1) : 0
       if (intensity >= 7 && activity.calming) score += 2
       if (intensity >= 7 && activity.gentle) score -= 2
       if (intensity <= 4 && activity.gentle) score += 1

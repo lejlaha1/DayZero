@@ -1893,6 +1893,23 @@ a {
   color: var(--on-primary);
 }
 
+/* Once the most feelings are picked, the rest fade out. */
+.choice:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.choice:disabled:hover {
+  border-color: var(--border);
+}
+
+.choice-hint {
+  margin-left: 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
 .intensity-head {
   display: flex;
   justify-content: space-between;

@@ -1,5 +1,6 @@
 -- DayZero: storage for people who choose to make an account.
--- Run this once in Supabase: SQL Editor → New query → paste → Run.
+-- Run this in Supabase: SQL Editor → New query → paste → Run.
+-- The whole file can be run again safely: it never deletes your data.
 
 -- One row per person: all of their DayZero data as one JSON object.
 create table if not exists public.user_data (
@@ -12,19 +13,23 @@ create table if not exists public.user_data (
 -- Without this, anyone with the public key could read everyone's data.
 alter table public.user_data enable row level security;
 
+drop policy if exists "Read own data" on public.user_data;
 create policy "Read own data"
   on public.user_data for select
   using (auth.uid() = user_id);
 
+drop policy if exists "Add own data" on public.user_data;
 create policy "Add own data"
   on public.user_data for insert
   with check (auth.uid() = user_id);
 
+drop policy if exists "Change own data" on public.user_data;
 create policy "Change own data"
   on public.user_data for update
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+drop policy if exists "Delete own data" on public.user_data;
 create policy "Delete own data"
   on public.user_data for delete
   using (auth.uid() = user_id);
@@ -46,8 +51,7 @@ grant execute on function public.delete_my_account() to authenticated;
 
 -- ===================================================================
 -- Community: a forum where people share experiences, advice and their journey.
--- Already ran the part above? Paste only from here down into a new query and run it.
--- (This part can be run again safely; the part above can't.)
+-- (Like the part above, this can be run again safely.)
 -- ===================================================================
 
 -- A person's public face in the community: a pen name (never their email),

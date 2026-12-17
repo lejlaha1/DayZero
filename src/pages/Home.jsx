@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { loadData, STORAGE_KEYS } from '../utils/storage.js'
 import { getTimeSince } from '../utils/time.js'
+import { useAuth } from '../auth/useAuth.js'
 
 // PHOTOS: put your images in  public/images/  with these exact names.
 // Until a photo exists, a soft gradient in the palette colours shows instead.
@@ -59,11 +60,14 @@ const EXPLORE = [
 
 // The front page: a calm introduction to DayZero.
 function Home() {
+  const { user } = useAuth()
   // Read once when the page opens: if they've started, greet them with their day count.
-  const [days] = useState(() => {
+  const [savedDays] = useState(() => {
     const profile = loadData(STORAGE_KEYS.profile, null)
     return profile ? getTimeSince(profile.startDate, new Date()).days : null
   })
+  // Progress belongs to an account, so the count only shows when logged in.
+  const days = user ? savedDays : null
   const hasStarted = days !== null
 
   return (
@@ -76,8 +80,8 @@ function Home() {
               is <em>possible.</em>
             </h1>
             <p className="hero-lead">
-              Count your days, get through cravings and find real support in Sarajevo. No account
-              needed, wherever you are on your journey.
+              Count your days, get through cravings and find real support in Sarajevo,
+              wherever you are on your journey.
             </p>
             <div className="hero-actions">
               <Link to="/progress" className="button hero-primary">
