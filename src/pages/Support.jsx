@@ -3,10 +3,18 @@ import { Link } from 'react-router-dom'
 import { services, CATEGORIES, LAST_CHECKED } from '../data/supportServices.js'
 import { emergencyLine, talkLine } from '../data/helplines.js'
 import { addictions } from '../data/addictions.js'
+import { getTown, serviceTownFor } from '../data/cities.js'
+import LocationSearch from '../components/LocationSearch.jsx'
 import { loadData, saveData, STORAGE_KEYS } from '../utils/storage.js'
 
 // Turns "080 05 03 05" into "080050305" for a tel: link.
 const telLink = (phone) => `tel:${phone.replace(/\s/g, '')}`
+
+// "about 75 km", rounded so it doesn't look more exact than it is.
+const roughKm = (km) => `about ${Math.max(5, Math.round(km / 5) * 5)} km`
+
+// The town (or "Anywhere in BiH") shown on each card.
+const placeOf = (service) => (service.nationwide ? 'Anywhere in BiH' : getTown(service.city)?.name)
 
 // One service, with "what to expect" so reaching out feels less scary.
 function ServiceCard({ service, isSaved, onToggleSave }) {
@@ -31,6 +39,7 @@ function ServiceCard({ service, isSaved, onToggleSave }) {
           <p className="service-english">{service.englishName}</p>
         </div>
         <div className="service-tags">
+          <span className="tag tag-place">{placeOf(service)}</span>
           {service.free && <span className="tag">free</span>}
           {service.anonymous && <span className="tag">no name needed</span>}
         </div>
@@ -97,6 +106,17 @@ function Support() {
   const [noNameOnly, setNoNameOnly] = useState(false)
   const [showSaved, setShowSaved] = useState(false)
   const [saved, setSaved] = useState(() => loadData(STORAGE_KEYS.savedSupport, []))
+  // The town they searched for last time (null = all of Bosnia and Herzegovina).
+  const [town, setTown] = useState(() => getTown(loadData(STORAGE_KEYS.supportTown, null)))
+
+  // Where services are actually shown: their town, or the nearest one with services.
+  const near = town ? serviceTownFor(town) : null
+
+  function chooseTown(next) {
+    setTown(next)
+    setShowSaved(false)
+    saveData(STORAGE_KEYS.supportTown, next?.id ?? null)
+  }
 
   function toggleSave(id) {
     const next = saved.includes(id) ? saved.filter((savedId) => savedId !== id) : [...saved, id]
@@ -106,18 +126,22 @@ function Support() {
 
   const results = services.filter((service) => {
     if (showSaved) return saved.includes(service.id)
+    if (near && !service.nationwide && service.city !== near.town.id) return false
     if (category !== 'all' && !service.categories.includes(category)) return false
     if (forWhat !== 'all' && !service.for.includes('any') && !service.for.includes(forWhat)) return false
     if (freeOnly && !service.free) return false
     if (noNameOnly && !service.anonymous) return false
     return true
   })
+  // With a town chosen, the local services come first, then the ones that work from anywhere.
+  if (near && !showSaved) results.sort((a, b) => Number(Boolean(a.nationwide)) - Number(Boolean(b.nationwide)))
 
   return (
     <section className="page support">
       <h1>Find support</h1>
       <p className="subtitle">
-        You don't have to do this alone, and you don't have to give your name. Services in Sarajevo.
+        You don't have to do this alone, and you don't have to give your name. Services across Bosnia and
+        Herzegovina.
       </p>
 
       <div className="talk-now">
@@ -137,6 +161,18 @@ function Support() {
       <p className="not-ready">
         Not ready to talk? <Link to="/quiet-room">Sit in the Quiet Room →</Link>
       </p>
+
+      <LocationSearch key={town?.id ?? 'all'} town={town} onChange={chooseTown} />
+      {near && (
+        <p className="location-summary">
+          {near.town === town
+            ? `Showing support in ${town.name}, and services you can use from anywhere.`
+            : `Nothing is listed in ${town.name} yet. Showing the nearest: ${near.town.name}, ${roughKm(near.km)} away, and services you can use from anywhere.`}{' '}
+          <button type="button" className="link-button" onClick={() => chooseTown(null)}>
+            Show all of Bosnia and Herzegovina
+          </button>
+        </p>
+      )}
 
       <h2 className="support-heading">What kind of help?</h2>
       <div className="door-grid">

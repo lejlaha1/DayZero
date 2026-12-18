@@ -10,6 +10,7 @@ export const STORAGE_KEYS = {
   quietVisits: 'dayzero-quiet-visits',
   savedSupport: 'dayzero-saved-support',
   cravingLog: 'dayzero-craving-log',
+  supportTown: 'dayzero-support-town',
 }
 
 // Functions to call after every save (the account sync uses this).

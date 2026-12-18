@@ -2469,3 +2469,127 @@ a {
   font-size: 0.85rem;
   color: var(--text-muted);
 }
+
+/* ===== Find Support: "Where are you?" town search ===== */
+.location-search {
+  margin-top: 56px;
+}
+
+.location-label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.location-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.location-combo {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.location-combo input {
+  width: 100%;
+  padding: 12px 40px 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.location-combo input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.location-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.location-clear:hover {
+  background: var(--primary-light);
+  color: var(--text);
+}
+
+.location-options {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  max-height: 320px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  box-shadow: 0 12px 32px rgba(47, 58, 58, 0.12);
+  list-style: none;
+}
+
+.location-options li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.location-options li.active {
+  background: var(--primary-light);
+}
+
+.location-options small {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.location-none {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.location-me {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.location-me:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.location-note,
+.location-summary {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.tag-place {
+  background: transparent;
+  border: 1px solid var(--accent);
+}
