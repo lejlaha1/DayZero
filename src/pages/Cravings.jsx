@@ -112,6 +112,8 @@ function intro(place, feelings, intensity) {
   if (place === 'friends') return 'You can do these without making a scene, and you don’t owe anyone an explanation.'
   if (place === 'bed') return 'Nights can feel long. Start small: you don’t even have to get up for the first one.'
   if (feelings.includes('lonely')) return 'Feeling alone makes cravings louder. Some of these are about being in touch with someone.'
+  if (feelings.includes('ashamed')) return 'Shame makes cravings louder, and it isn’t the truth about you. Go gently with yourself while you try these.'
+  if (feelings.includes('celebrating')) return 'Good moments can bring cravings too. You can keep the good feeling without the part that costs you tomorrow.'
   return 'Try these one at a time. Skip anything that doesn’t feel right.'
 }
 

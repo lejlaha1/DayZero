@@ -102,11 +102,25 @@ a {
   color: var(--primary);
 }
 
+/* Wide screens: logo · menu on one line · buttons. */
 .navbar nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 4px 22px;
   margin: 0 auto;
+}
+
+/* When it doesn't all fit (Navbar.jsx measures this): logo and buttons on the
+   first row, the menu on its own row below, wrapping neatly if it needs to. */
+.navbar--stacked nav {
+  order: 3;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.navbar--stacked .nav-end {
+  margin-left: auto;
 }
 
 .nav-link {
@@ -114,6 +128,7 @@ a {
   border-bottom: 2px solid transparent;
   color: var(--text-muted);
   text-decoration: none;
+  white-space: nowrap; /* a link wraps as a whole, never mid-name */
   transition: color 0.15s, border-color 0.15s;
 }
 
@@ -128,13 +143,16 @@ a {
 
 .nav-end {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  justify-content: flex-end;
+  gap: 10px 20px;
 }
 
 .help-now {
   padding: 8px 18px;
   font-size: 0.95rem;
+  white-space: nowrap;
 }
 
 /* ===== Pages ===== */
@@ -266,7 +284,8 @@ a {
   position: relative;
   display: flex;
   min-height: 640px;
-  padding: 140px 0 40px; /* room for the see-through navbar on top */
+  /* Room for the see-through navbar on top, however tall it is (set by Navbar.jsx). */
+  padding: calc(var(--navbar-height, 76px) + 64px) 0 40px;
   color: var(--bg);
   /* 1. dark overlay so text is readable, 2. your photo, 3. fallback gradient if no photo yet */
   background-image:
@@ -481,7 +500,7 @@ a {
 @media (max-width: 640px) {
   .hero {
     min-height: 0;
-    padding-top: 170px;
+    padding-top: calc(var(--navbar-height, 120px) + 40px);
   }
 
   .hero-points {
@@ -820,16 +839,6 @@ a {
 @media (max-width: 600px) {
   .navbar {
     padding: 16px 20px;
-  }
-
-  .navbar nav {
-    order: 3;
-    width: 100%;
-    margin: 0;
-  }
-
-  .nav-end {
-    margin-left: auto;
   }
 
   .content {
@@ -2592,4 +2601,45 @@ a {
 .tag-place {
   background: transparent;
   border: 1px solid var(--accent);
+}
+
+/* ===== Quick exit (logged in only): leave and clear in one tap ===== */
+.quick-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.quick-exit::before {
+  content: '×';
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.quick-exit:hover {
+  border-color: var(--text-muted);
+}
+
+.quick-exit:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.navbar--overlay .quick-exit {
+  border-color: rgba(247, 245, 240, 0.45);
+  background: rgba(28, 18, 12, 0.25);
+  color: var(--bg);
+}
+
+.navbar--overlay .quick-exit:hover {
+  background: rgba(28, 18, 12, 0.4);
 }

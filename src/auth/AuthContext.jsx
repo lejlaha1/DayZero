@@ -5,6 +5,9 @@ import { pullAndMerge, push } from '../utils/sync.js'
 import { getMyProfile, refreshSharedJourney } from '../utils/community.js'
 import { AuthContext } from './useAuth.js'
 
+// Where "Quick exit" sends the tab: an everyday page that gives nothing away.
+const QUICK_EXIT_URL = 'https://www.google.com/'
+
 // Keeps track of who is logged in (if anyone) and provides the actions for
 // logging in and out. Any component can read it with useAuth() from ./useAuth.js.
 
@@ -123,6 +126,25 @@ export function AuthProvider({ children }) {
     setDataVersion((v) => v + 1)
   }
 
+  // Quick exit: for someone in public who needs DayZero off the screen right now.
+  // The page goes blank at once; behind that, the last changes are saved (but never
+  // waited on for long), the login and this browser's data are cleared, and the tab
+  // moves to a neutral site. replace() means the Back button doesn't lead back here.
+  function quickExit() {
+    document.documentElement.style.visibility = 'hidden'
+    document.title = 'New tab'
+    const leave = () => window.location.replace(QUICK_EXIT_URL)
+    const saveLast = user ? push(user.id).catch(() => {}) : Promise.resolve()
+    const tooLong = new Promise((resolve) => setTimeout(resolve, 1500))
+    Promise.race([saveLast, tooLong])
+      .then(() => supabase?.auth.signOut({ scope: 'local' }))
+      .catch(() => {})
+      .finally(() => {
+        clearAll()
+        leave()
+      })
+  }
+
   // Deletes the login and everything stored in the account, then clears this browser.
   // Uses the delete_my_account function from supabase/schema.sql.
   async function deleteAccount() {
@@ -146,6 +168,7 @@ export function AuthProvider({ children }) {
     signUp,
     signIn,
     signOut,
+    quickExit,
     deleteAccount,
     sendPasswordReset,
     updatePassword,

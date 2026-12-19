@@ -148,4 +148,79 @@ export const scenes = [
       },
     ],
   },
+  {
+    id: 'argument',
+    title: 'After a fight',
+    teaser: '"You always do this."',
+    level: 3,
+    mood: { bg: '#ebe1e1', ink: '#5c4548', accent: '#b38f93' },
+    steps: [
+      {
+        speaker: 'Someone you love',
+        action: 'in the middle of an argument',
+        line: "You always do this. I can't even talk to you anymore.",
+        options: [
+          {
+            text: "I don't want to fight. Can we take ten minutes and come back to this?",
+            reflection:
+              "Asking for a pause isn't running away. Things said in the heat of a fight rarely get solved, and promising to come back shows you care about fixing it.",
+          },
+          {
+            text: "You're right. I'm the problem. I ruin everything.",
+            reflection:
+              "When it hurts, it's easy to turn it all on yourself, and that's often the thought a craving feeds on. You can own your part without deciding you're the problem.",
+          },
+          {
+            text: "Fine. I'm leaving.",
+            reflection:
+              "Wanting to get out is understandable. Leaving in anger often leads straight to the old habit, though. Saying when you'll be back turns it into a pause, not an escape.",
+          },
+        ],
+      },
+      {
+        speaker: 'Your own mind',
+        action: 'alone, after the door closes',
+        line: 'You need something to take the edge off. Just to stop feeling this.',
+        options: [
+          {
+            text: "This is hurt and anger. It's not really a need for the thing.",
+            reflection:
+              'Naming the feeling takes away some of its power. The urge promises to fix the feeling, but by morning it usually adds guilt on top of it.',
+          },
+          {
+            text: "I'll walk it off first, then decide.",
+            reflection:
+              'Moving your body burns off some of the stress a fight leaves behind. Twenty minutes later, most people choose differently than they would have in the first two.',
+          },
+          {
+            text: "I'll call someone who's on my side.",
+            reflection:
+              "After a fight you can feel completely alone. One voice on your side is often enough to get through the worst of it. If no one comes to mind, Plavi telefon is free and anonymous.",
+          },
+        ],
+      },
+      {
+        speaker: 'Them',
+        action: 'a message, later that evening',
+        line: "Are you okay? I didn't mean all of that.",
+        options: [
+          {
+            text: "I'm okay. I didn't mean all of mine either. Can we talk tomorrow?",
+            reflection:
+              'Making up matters more than who was right. Talking when you are both calm gives you a real chance to fix it.',
+          },
+          {
+            text: "I'm struggling a bit tonight. Could you stay with me for a while?",
+            reflection:
+              "Letting someone see the hard part is brave. People who love you often want to help but don't know how until you tell them.",
+          },
+          {
+            text: "Leave it for now and get some sleep.",
+            reflection:
+              "You don't have to fix everything tonight. Getting through this evening without the old habit is already a win, and tomorrow you'll have a clearer head.",
+          },
+        ],
+      },
+    ],
+  },
 ]
