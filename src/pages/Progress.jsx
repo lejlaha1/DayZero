@@ -5,35 +5,40 @@ import JourneyBadge from '../components/JourneyBadge.jsx'
 import SetupForm from '../components/SetupForm.jsx'
 import ProgressTracker from '../components/ProgressTracker.jsx'
 import { loadData, saveData, STORAGE_KEYS } from '../utils/storage.js'
+import { useLanguage } from '../i18n/useLanguage.js'
 
 // Under the tracker: invites people to share their progress in the Community
 // (only possible with an account), or shows that it's being shared.
 function SharePrompt() {
   const { communityProfile, communityLoaded } = useAuth()
+  const { t } = useLanguage()
   if (!communityLoaded) return null
 
   if (communityProfile?.share_progress)
     return (
       <div className="card share-prompt">
         <p>
-          Shared in the Community as <strong>{communityProfile.display_name}</strong>:{' '}
+          {t('Shared in the Community as', 'Podijeljeno u Zajednici kao')} <strong>{communityProfile.display_name}</strong>:{' '}
           <JourneyBadge journey={communityProfile.journey} detailed />
         </p>
         <p className="share-prompt-links">
-          <Link to="/community">Visit the Community</Link> · <Link to="/account">Stop sharing</Link>
+          <Link to="/community">{t('Visit the Community', 'Posjeti Zajednicu')}</Link> ·{' '}
+          <Link to="/account">{t('Stop sharing', 'Prestani dijeliti')}</Link>
         </p>
       </div>
     )
 
   return (
     <div className="card share-prompt">
-      <h2>Share your journey</h2>
+      <h2>{t('Share your journey', 'Podijeli svoj put')}</h2>
       <p>
-        Your progress is only visible to you. If you like, you can show it next to a pen name in the Community, to
-        encourage others and be encouraged.
+        {t(
+          'Your progress is only visible to you. If you like, you can show it next to a pen name in the Community, to encourage others and be encouraged.',
+          'Tvoj napredak vidiš samo ti. Ako želiš, možeš ga prikazati pored nadimka u Zajednici, da ohrabriš druge i dobiješ podršku.',
+        )}
       </p>
       <Link to="/account" className="button secondary">
-        {communityProfile ? 'Share my progress' : 'Join the Community'}
+        {communityProfile ? t('Share my progress', 'Podijeli moj napredak') : t('Join the Community', 'Pridruži se Zajednici')}
       </Link>
     </div>
   )
@@ -42,23 +47,33 @@ function SharePrompt() {
 // Shown instead of the tracker to people who aren't logged in.
 function ProgressGate() {
   const { accountsEnabled } = useAuth()
+  const { t } = useLanguage()
   return (
     <section className="page page--centered">
-      <h1>Start your Day Zero.</h1>
-      <p className="subtitle">Count every day, kept privately in your own account.</p>
+      <h1>{t('Start your Day Zero.', 'Započni svoj Dan nula.')}</h1>
+      <p className="subtitle">
+        {t('Count every day, kept privately in your own account.', 'Broji svaki dan, privatno sačuvan u tvom računu.')}
+      </p>
       <div className="card share-prompt">
         {accountsEnabled ? (
           <>
             <p>
-              Your progress is kept with your account, so it stays yours and follows you to any device. If you
-              like, you can also show it in the Community.
+              {t(
+                'Your progress is kept with your account, so it stays yours and follows you to any device. If you like, you can also show it in the Community.',
+                'Tvoj napredak čuva se u tvom računu, pa ostaje tvoj i prati te na svakom uređaju. Ako želiš, možeš ga prikazati i u Zajednici.',
+              )}
             </p>
             <Link to="/account" className="button">
-              Log in or create an account
+              {t('Log in or create an account', 'Prijavi se ili napravi račun')}
             </Link>
           </>
         ) : (
-          <p>Accounts aren’t switched on yet, so progress tracking isn’t available.</p>
+          <p>
+            {t(
+              'Accounts aren’t switched on yet, so progress tracking isn’t available.',
+              'Računi još nisu uključeni, pa praćenje napretka nije dostupno.',
+            )}
+          </p>
         )}
       </div>
     </section>
@@ -75,6 +90,7 @@ function Progress() {
 
 // The setup form for new users, or the progress tracker.
 function ProgressTracking() {
+  const { t } = useLanguage()
   // The function inside useState runs only once, when the page first loads.
   const [profile, setProfile] = useState(() => loadData(STORAGE_KEYS.profile, null))
   const [isEditing, setIsEditing] = useState(false)
@@ -95,14 +111,20 @@ function ProgressTracking() {
   }
 
   // The heading follows what the person is doing: starting, editing, or looking at their progress.
-  let title = 'Every day counts.'
-  let subtitle = 'Your progress, counted quietly.'
+  let title = t('Every day counts.', 'Svaki dan se računa.')
+  let subtitle = t('Your progress, counted quietly.', 'Tvoj napredak, tiho izbrojan.')
   if (!profile) {
-    title = 'Start your Day Zero.'
-    subtitle = 'Tell us a little, and DayZero will count every day with you.'
+    title = t('Start your Day Zero.', 'Započni svoj Dan nula.')
+    subtitle = t(
+      'Tell us a little, and DayZero will count every day with you.',
+      'Reci nam nešto malo, a DayZero će brojati svaki dan s tobom.',
+    )
   } else if (isEditing) {
-    title = 'Edit your journey.'
-    subtitle = 'Change anything here. Your days are counted from the new start time.'
+    title = t('Edit your journey.', 'Uredi svoj put.')
+    subtitle = t(
+      'Change anything here. Your days are counted from the new start time.',
+      'Ovdje možeš promijeniti bilo šta. Dani se broje od novog vremena početka.',
+    )
   }
 
   return (

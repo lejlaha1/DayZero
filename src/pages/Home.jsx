@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { loadData, STORAGE_KEYS } from '../utils/storage.js'
 import { getTimeSince } from '../utils/time.js'
 import { useAuth } from '../auth/useAuth.js'
+import { useLanguage, count } from '../i18n/useLanguage.js'
 
 // PHOTOS: put your images in  public/images/  with these exact names.
 // Until a photo exists, a soft gradient in the palette colours shows instead.
@@ -46,21 +47,58 @@ function Icon({ name }) {
 }
 
 const HERO_POINTS = [
-  { icon: 'wave', title: 'Get through cravings', text: 'Tools for the next ten minutes.' },
-  { icon: 'quiet', title: 'Find a quiet moment', text: 'A calm room, no words needed.' },
-  { icon: 'people', title: 'Feel supported', text: 'Real help in Sarajevo.' },
+  {
+    icon: 'wave',
+    title: { en: 'Get through cravings', bs: 'Preživi žudnju' },
+    text: { en: 'Tools for the next ten minutes.', bs: 'Alati za narednih deset minuta.' },
+  },
+  {
+    icon: 'quiet',
+    title: { en: 'Find a quiet moment', bs: 'Pronađi trenutak mira' },
+    text: { en: 'A calm room, no words needed.', bs: 'Mirna soba, bez potrebe za riječima.' },
+  },
+  {
+    icon: 'people',
+    title: { en: 'Feel supported', bs: 'Osjeti podršku' },
+    text: { en: 'Real help across Bosnia and Herzegovina.', bs: 'Stvarna pomoć širom Bosne i Hercegovine.' },
+  },
 ]
 
 const EXPLORE = [
-  { to: '/cravings', photo: PHOTOS.cravings, tone: 'sage', title: 'Craving Help', text: 'Get through the next few minutes.' },
-  { to: '/quiet-room', photo: PHOTOS.quiet, tone: 'night', title: 'Quiet Room', text: 'Breathe, rest, and just be.' },
-  { to: '/experience-room', photo: PHOTOS.experience, tone: 'dusk', title: 'Experience Room', text: 'Practise saying no before it counts.' },
-  { to: '/support', photo: PHOTOS.support, tone: 'mist', title: 'Find Support', text: 'Helplines, groups and professionals.' },
+  {
+    to: '/cravings',
+    photo: PHOTOS.cravings,
+    tone: 'sage',
+    title: { en: 'Craving Help', bs: 'Pomoć kod žudnje' },
+    text: { en: 'Get through the next few minutes.', bs: 'Prebrodi narednih nekoliko minuta.' },
+  },
+  {
+    to: '/quiet-room',
+    photo: PHOTOS.quiet,
+    tone: 'night',
+    title: { en: 'Quiet Room', bs: 'Tiha soba' },
+    text: { en: 'Breathe, rest, and just be.', bs: 'Diši, odmori se i samo budi.' },
+  },
+  {
+    to: '/experience-room',
+    photo: PHOTOS.experience,
+    tone: 'dusk',
+    title: { en: 'Experience Room', bs: 'Soba iskustva' },
+    text: { en: 'Practise saying no before it counts.', bs: 'Vježbaj reći „ne” prije nego što zatreba.' },
+  },
+  {
+    to: '/support',
+    photo: PHOTOS.support,
+    tone: 'mist',
+    title: { en: 'Find Support', bs: 'Pronađi podršku' },
+    text: { en: 'Helplines, groups and professionals.', bs: 'Linije za pomoć, grupe i stručnjaci.' },
+  },
 ]
 
 // The front page: a calm introduction to DayZero.
 function Home() {
   const { user } = useAuth()
+  const { t, lang } = useLanguage()
   // Read once when the page opens: if they've started, greet them with their day count.
   const [savedDays] = useState(() => {
     const profile = loadData(STORAGE_KEYS.profile, null)
@@ -76,30 +114,43 @@ function Home() {
         <div className="hero-inner">
           <div className="hero-text">
             <h1>
-              A fresh start <br />
-              is <em>possible.</em>
+              {t(
+                <>
+                  A fresh start <br />
+                  is <em>possible.</em>
+                </>,
+                <>
+                  Novi početak <br />
+                  je <em>moguć.</em>
+                </>,
+              )}
             </h1>
             <p className="hero-lead">
-              Count your days, get through cravings and find real support in Sarajevo,
-              wherever you are on your journey.
+              {t(
+                'Count your days, get through cravings and find real support across Bosnia and Herzegovina, wherever you are on your journey.',
+                'Broji svoje dane, prebrodi žudnju i pronađi stvarnu podršku širom Bosne i Hercegovine, gdje god da se nalaziš na svom putu.',
+              )}
             </p>
             <div className="hero-actions">
               <Link to="/progress" className="button hero-primary">
-                {hasStarted ? `See my progress · ${days} ${days === 1 ? 'day' : 'days'}` : 'Start my Day Zero'} →
+                {hasStarted
+                  ? `${t('See my progress', 'Moj napredak')} · ${count(days, ['day', 'days'], ['dan', 'dana', 'dana'], lang)}`
+                  : t('Start my Day Zero', 'Započni svoj Dan nula')}{' '}
+                →
               </Link>
               <Link to="/cravings" className="button hero-secondary">
-                I need help right now
+                {t('I need help right now', 'Treba mi pomoć odmah')}
               </Link>
             </div>
           </div>
 
           <ul className="hero-points">
             {HERO_POINTS.map((point) => (
-              <li key={point.title}>
+              <li key={point.icon}>
                 <Icon name={point.icon} />
                 <span>
-                  <strong>{point.title}</strong>
-                  {point.text}
+                  <strong>{t(point.title)}</strong>
+                  {t(point.text)}
                 </span>
               </li>
             ))}
@@ -110,8 +161,8 @@ function Home() {
       <div className="home-inner">
         <section className="explore">
           <div className="explore-head">
-            <h2>Explore DayZero</h2>
-            <Link to="/progress">My progress →</Link>
+            <h2>{t('Explore DayZero', 'Upoznaj DayZero')}</h2>
+            <Link to="/progress">{t('My progress', 'Moj napredak')} →</Link>
           </div>
           <div className="explore-grid">
             {EXPLORE.map((item) => (
@@ -122,8 +173,8 @@ function Home() {
                 style={{ '--photo': `url(${item.photo})` }}
               >
                 <span className="explore-text">
-                  <strong>{item.title}</strong>
-                  <span>{item.text}</span>
+                  <strong>{t(item.title)}</strong>
+                  <span>{t(item.text)}</span>
                 </span>
                 <span className="explore-arrow" aria-hidden="true">→</span>
               </Link>
@@ -132,10 +183,12 @@ function Home() {
         </section>
 
         <section className="setback">
-          <h2>A setback is not starting over.</h2>
+          <h2>{t('A setback is not starting over.', 'Posrtaj nije početak od nule.')}</h2>
           <p>
-            Recovery isn't a straight line. DayZero won't judge a bad day. If you slip, you start a new
-            Day Zero, and everything you learned comes with you.
+            {t(
+              "Recovery isn't a straight line. DayZero won't judge a bad day. If you slip, you start a new Day Zero, and everything you learned comes with you.",
+              'Oporavak nije prava linija. DayZero neće osuđivati loš dan. Ako posrneš, započinješ novi Dan nula, a sve naučeno ide s tobom.',
+            )}
           </p>
         </section>
       </div>

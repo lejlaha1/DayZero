@@ -5,6 +5,7 @@
 // because phone numbers and meeting times change.
 //
 // free / anonymous: true = the service says so, null = we don't know yet (not shown).
+// Text shown to people is in both languages: { en: …, bs: … }. Names and addresses stay as they are.
 // city: an id from cities.js. nationwide: true = can be used from anywhere in BiH.
 //
 // Rule for adding a city: only use a number that an official page lists, or that
@@ -32,13 +33,13 @@
 //   https://udruzenjemenssana.org/info-centar-menssana/kontakt-podaci-nadleznih-sluzbi-za-mentalno-zdravlje-u-kantonu-sarajevo/centri-za-mentalno-zdravlje/
 // - Quitting smoking: https://judzks.ba/odvikavanje_od_pusenja/
 
-export const LAST_CHECKED = 'December 2026'
+export const LAST_CHECKED = { en: 'December 2026', bs: 'decembar 2026.' }
 
 export const CATEGORIES = [
-  { id: 'phone', title: 'Talk on the phone', description: 'Helplines and counselling' },
-  { id: 'groups', title: 'Meet people who get it', description: 'Support groups' },
-  { id: 'professional', title: 'See a professional', description: 'Doctors, psychologists, treatment' },
-  { id: 'online', title: 'Online & anonymous', description: 'Chat and video meetings' },
+  { id: 'phone', title: { en: 'Talk on the phone', bs: 'Razgovor telefonom' }, description: { en: 'Helplines and counselling', bs: 'Linije za pomoć i savjetovanje' } },
+  { id: 'groups', title: { en: 'Meet people who get it', bs: 'Upoznaj ljude koji razumiju' }, description: { en: 'Support groups', bs: 'Grupe podrške' } },
+  { id: 'professional', title: { en: 'See a professional', bs: 'Posjeti stručnjaka' }, description: { en: 'Doctors, psychologists, treatment', bs: 'Doktori, psiholozi, liječenje' } },
+  { id: 'online', title: { en: 'Online & anonymous', bs: 'Online i anonimno' }, description: { en: 'Chat and video meetings', bs: 'Chat i video sastanci' } },
 ]
 
 // "for" uses the ids from addictions.js; 'any' means it helps with everything.
@@ -52,10 +53,12 @@ export const services = [
     for: ['any'],
     free: true,
     anonymous: true,
-    when: 'Working days; check their current hours',
-    contacts: [{ label: 'Call free', phone: '080 05 03 05' }],
-    expect:
-      "A counsellor or psychologist answers, wherever you are in Bosnia and Herzegovina. It's free and anonymous, and they say calls are not recorded. They also offer chat if talking out loud feels like too much.",
+    when: { en: 'Working days; check their current hours', bs: 'Radnim danima; provjeri trenutno radno vrijeme' },
+    contacts: [{ label: { en: 'Call free', bs: 'Besplatan poziv' }, phone: '080 05 03 05' }],
+    expect: {
+      en: "A counsellor or psychologist answers, wherever you are in Bosnia and Herzegovina. It's free and anonymous, and they say calls are not recorded. They also offer chat if talking out loud feels like too much.",
+      bs: 'Javlja se savjetnik ili psiholog, gdje god da se nalaziš u Bosni i Hercegovini. Besplatno je i anonimno, a kažu da se pozivi ne snimaju. Nude i chat, ako ti je razgovor naglas previše.',
+    },
   },
   {
     id: 'aa-sarajevo',
@@ -66,12 +69,14 @@ export const services = [
     for: ['alcohol'],
     free: true,
     anonymous: true,
-    when: 'Online (Zoom) on Wednesdays at 18:45; confirm the schedule with them first',
-    contacts: [{ label: 'Phone / Viber', phone: '+387 67 100 5766' }],
+    when: { en: 'Online (Zoom) on Wednesdays at 18:45; confirm the schedule with them first', bs: 'Online (Zoom) srijedom u 18:45; prvo s njima provjeri raspored' },
+    contacts: [{ label: { en: 'Phone / Viber', bs: 'Telefon / Viber' }, phone: '+387 67 100 5766' }],
     email: 'aabihsarajevo@gmail.com',
     website: 'https://www.aabih.org/',
-    expect:
-      'The only requirement to join is a desire to stop drinking. You can use just your first name, and you are welcome to only listen.',
+    expect: {
+      en: 'The only requirement to join is a desire to stop drinking. You can use just your first name, and you are welcome to only listen.',
+      bs: 'Jedini uslov za pridruživanje je želja da prestaneš piti. Možeš koristiti samo ime, a dobrodošlo je i da samo slušaš.',
+    },
   },
   {
     id: 'tok',
@@ -82,10 +87,12 @@ export const services = [
     for: ['gambling'],
     free: null,
     anonymous: null,
-    contacts: [{ label: 'Phone', phone: '061 029 416' }],
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '061 029 416' }],
     email: 'tok.ba@hotmail.com',
-    expect:
-      'Group-based rehabilitation for people with gambling problems, with support for their families too. Call or email to ask how to join.',
+    expect: {
+      en: 'Group-based rehabilitation for people with gambling problems, with support for their families too. Call or email to ask how to join.',
+      bs: 'Grupna rehabilitacija za osobe s problemom kockanja, uz podršku i za njihove porodice. Nazovi ili pošalji e-mail da pitaš kako se uključiti.',
+    },
   },
   {
     id: 'zavod-ovisnosti',
@@ -97,15 +104,17 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Nahorevska 173, Sarajevo',
-    when: 'Outpatient clinic open 24 hours',
+    when: { en: 'Outpatient clinic open 24 hours', bs: 'Ambulanta radi 24 sata' },
     contacts: [
-      { label: 'Main line', phone: '033 257 750' },
-      { label: '24-hour clinic', phone: '033 257 771' },
+      { label: { en: 'Main line', bs: 'Centrala' }, phone: '033 257 750' },
+      { label: { en: '24-hour clinic', bs: 'Ambulanta 0–24' }, phone: '033 257 771' },
     ],
     email: 'zalcnarc@bih.net.ba',
     website: 'https://zalcnarc.net/',
-    expect:
-      "The public institution for treating addiction in Sarajevo Canton, including alcohol and drugs. They offer outpatient and inpatient treatment, and the outpatient clinic answers day and night.",
+    expect: {
+      en: 'The public institution for treating addiction in Sarajevo Canton, including alcohol and drugs. They offer outpatient and inpatient treatment, and the outpatient clinic answers day and night.',
+      bs: 'Javna ustanova za liječenje ovisnosti u Kantonu Sarajevo, uključujući alkohol i droge. Nude vanbolničko i bolničko liječenje, a ambulanta se javlja danju i noću.',
+    },
   },
   {
     id: 'mental-health-centres',
@@ -122,8 +131,10 @@ export const services = [
       { area: 'Novi Grad', address: 'Bulevar Meše Selimovića 2', phone: '033 704 820' },
       { area: 'Ilidža', address: 'Mustafe Pintola 1', phone: '033 623 416' },
     ],
-    expect:
-      'Psychiatrists, psychologists and social workers inside the public health centres (Dom zdravlja). A good place to start if cravings come with stress, anxiety or low mood.',
+    expect: {
+      en: 'Psychiatrists, psychologists and social workers inside the public health centres (Dom zdravlja). A good place to start if cravings come with stress, anxiety or low mood.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domovima zdravlja. Dobro mjesto za početak ako žudnju prate stres, anksioznost ili loše raspoloženje.',
+    },
   },
   {
     id: 'quit-smoking',
@@ -135,10 +146,12 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Vrazova 11, Sarajevo (central building)',
-    contacts: [{ label: 'Switchboard', phone: '033 292 500' }],
+    contacts: [{ label: { en: 'Switchboard', bs: 'Centrala' }, phone: '033 292 500' }],
     website: 'https://judzks.ba/odvikavanje_od_pusenja/',
-    expect:
-      'The public health centre has information on quitting smoking. Ask your family doctor (porodični doktor) about a quit plan and what support is available near you.',
+    expect: {
+      en: 'The public health centre has information on quitting smoking. Ask your family doctor (porodični doktor) about a quit plan and what support is available near you.',
+      bs: 'Dom zdravlja ima informacije o prestanku pušenja. Pitaj svog porodičnog doktora za plan odvikavanja i kakva podrška postoji u tvojoj blizini.',
+    },
   },
 
   // ---- Banja Luka ----
@@ -151,10 +164,12 @@ export const services = [
     for: ['any'],
     free: null,
     anonymous: null,
-    contacts: [{ label: 'Switchboard', phone: '051 230 240' }],
+    contacts: [{ label: { en: 'Switchboard', bs: 'Centrala' }, phone: '051 230 240' }],
     website: 'https://domzdravljabanjaluka.com/dz/centar-za-zastitu-mentalnog-zdravlja/',
-    expect:
-      'Psychiatrists and psychologists at the public health centre. Call the switchboard and ask for the mental health centre (CZMZ); they can tell you how to get an appointment.',
+    expect: {
+      en: 'Psychiatrists and psychologists at the public health centre. Call the switchboard and ask for the mental health centre (CZMZ); they can tell you how to get an appointment.',
+      bs: 'Psihijatri i psiholozi u domu zdravlja. Nazovi centralu i traži Centar za zaštitu mentalnog zdravlja (CZMZ); reći će ti kako dobiti termin.',
+    },
   },
   {
     id: 'banja-luka-gambling',
@@ -165,10 +180,12 @@ export const services = [
     for: ['gambling'],
     free: null,
     anonymous: null,
-    contacts: [{ label: 'Phone', phone: '066 581 505' }],
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '066 581 505' }],
     website: 'https://domzdravljabanjaluka.com/dz/centar-za-zastitu-mentalnog-zdravlja/',
-    expect:
-      'A phone line run by the Banja Luka mental health centre for people who gamble. You can call just to talk it through and ask what help exists.',
+    expect: {
+      en: 'A phone line run by the Banja Luka mental health centre for people who gamble. You can call just to talk it through and ask what help exists.',
+      bs: 'Telefonska linija Centra za zaštitu mentalnog zdravlja Banja Luka za osobe koje se kockaju. Možeš nazvati samo da porazgovaraš i pitaš kakva pomoć postoji.',
+    },
   },
 
   // ---- Mostar ----
@@ -182,15 +199,17 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Dr. Ante Starčevića 78, Mostar',
-    when: 'Patients Mon–Fri 8:30–13:30, Sat 8:30–11:30',
+    when: { en: 'Patients Mon–Fri 8:30–13:30, Sat 8:30–11:30', bs: 'Prijem pacijenata pon–pet 8:30–13:30, sub 8:30–11:30' },
     contacts: [
-      { label: 'Phone', phone: '036 347 497' },
-      { label: 'Mobile', phone: '063 045 045' },
+      { label: { en: 'Phone', bs: 'Telefon' }, phone: '036 347 497' },
+      { label: { en: 'Mobile', bs: 'Mobitel' }, phone: '063 045 045' },
     ],
     email: 'info@ovisnosti.ba',
     website: 'https://ovisnosti.ba/',
-    expect:
-      'An outpatient centre that specialises in addiction. You don’t stay overnight. Call first to ask whether they can help with your kind of addiction and how the first visit works.',
+    expect: {
+      en: 'An outpatient centre that specialises in addiction. You don’t stay overnight. Call first to ask whether they can help with your kind of addiction and how the first visit works.',
+      bs: 'Vanbolnički centar specijalizovan za ovisnosti. Ne ostaje se preko noći. Prvo nazovi i pitaj mogu li pomoći s tvojom vrstom ovisnosti i kako izgleda prva posjeta.',
+    },
   },
   {
     id: 'mostar-cmz',
@@ -203,13 +222,15 @@ export const services = [
     anonymous: null,
     where: 'Hrvatskih branitelja bb, Mostar',
     contacts: [
-      { label: 'Phone', phone: '036 335 585' },
-      { label: 'Phone', phone: '036 335 586' },
+      { label: { en: 'Phone', bs: 'Telefon' }, phone: '036 335 585' },
+      { label: { en: 'Phone', bs: 'Telefon' }, phone: '036 335 586' },
     ],
     email: 'cmz@dzmostar.com',
     website: 'https://dzmostar.com/centar-za-mentalno-zdravlje/',
-    expect:
-      'Psychiatrists, psychologists and social workers at the public health centre. A good place to start if cravings come with stress, anxiety or low mood.',
+    expect: {
+      en: 'Psychiatrists, psychologists and social workers at the public health centre. A good place to start if cravings come with stress, anxiety or low mood.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja. Dobro mjesto za početak ako žudnju prate stres, anksioznost ili loše raspoloženje.',
+    },
   },
 
   // ---- Tuzla ----
@@ -223,11 +244,13 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Albina Herljevića 1, Tuzla',
-    when: 'Working days 7:00–15:30',
-    contacts: [{ label: 'Phone (ext. 207)', phone: '035 368 411' }],
+    when: { en: 'Working days 7:00–15:30', bs: 'Radnim danima 7:00–15:30' },
+    contacts: [{ label: { en: 'Phone (ext. 207)', bs: 'Telefon (lokal 207)' }, phone: '035 368 411' }],
     website: 'https://dztuzla.ba/',
-    expect:
-      'Psychiatrists, psychologists and social workers at the public health centre. When the switchboard answers, ask for extension 207.',
+    expect: {
+      en: 'Psychiatrists, psychologists and social workers at the public health centre. When the switchboard answers, ask for extension 207.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja. Kad se javi centrala, traži lokal 207.',
+    },
   },
   {
     id: 'tuzla-ukc-psychiatry',
@@ -239,10 +262,12 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Rate Dugonjića bb, Tuzla',
-    contacts: [{ label: 'Phone', phone: '035 268 111' }],
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '035 268 111' }],
     website: 'https://www.ukctuzla.ba/',
-    expect:
-      'The hospital’s psychiatry clinic, which also treats addiction, including alcohol. Usually you come with a referral from your family doctor; call to ask how it works.',
+    expect: {
+      en: 'The hospital’s psychiatry clinic, which also treats addiction, including alcohol. Usually you come with a referral from your family doctor; call to ask how it works.',
+      bs: 'Bolnička klinika za psihijatriju, koja liječi i ovisnosti, uključujući alkohol. Obično se dolazi s uputnicom porodičnog doktora; nazovi i pitaj kako to ide.',
+    },
   },
 
   // ---- Zenica ----
@@ -256,10 +281,12 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Aska Borića 28, Zenica',
-    contacts: [{ label: 'Phone', phone: '032 244 544' }],
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '032 244 544' }],
     email: 'zdkovisnost@bih.net.ba',
-    expect:
-      'The public institution for treating addiction in Zenica-Doboj Canton. Call to ask about outpatient help and what the first appointment involves.',
+    expect: {
+      en: 'The public institution for treating addiction in Zenica-Doboj Canton. Call to ask about outpatient help and what the first appointment involves.',
+      bs: 'Javna ustanova za liječenje ovisnosti u Zeničko-dobojskom kantonu. Nazovi i pitaj za vanbolničku pomoć i kako izgleda prvi termin.',
+    },
   },
   {
     id: 'zenica-cmz',
@@ -272,10 +299,12 @@ export const services = [
     anonymous: null,
     where: 'Fra Ivana Jukića 2, Zenica',
     when: '7:00–20:00',
-    contacts: [{ label: 'Phone', phone: '032 444 411' }],
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '032 444 411' }],
     website: 'https://dzz.ba/centar-za-mentalnu-rehabilitaciju/',
-    expect:
-      'Psychiatrists, psychologists and social workers at the public health centre. A good place to start if cravings come with stress, anxiety or low mood.',
+    expect: {
+      en: 'Psychiatrists, psychologists and social workers at the public health centre. A good place to start if cravings come with stress, anxiety or low mood.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja. Dobro mjesto za početak ako žudnju prate stres, anksioznost ili loše raspoloženje.',
+    },
   },
 
   // ---- Bihać ----
@@ -289,10 +318,12 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Put V korpusa bb, Bihać',
-    contacts: [{ label: 'Phone', phone: '037 316 771' }],
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '037 316 771' }],
     email: 'cbr.dzbihac@gmail.com',
-    expect:
-      'Psychiatrists, psychologists and social workers at the public health centre, in the Poliklinika building. Call to ask how to get an appointment.',
+    expect: {
+      en: 'Psychiatrists, psychologists and social workers at the public health centre, in the Poliklinika building. Call to ask how to get an appointment.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja, u zgradi Poliklinike. Nazovi i pitaj kako dobiti termin.',
+    },
   },
 
   // ---- Bijeljina ----
@@ -306,9 +337,11 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Srpske vojske 53, Bijeljina',
-    contacts: [{ label: 'Phone', phone: '055 415 260' }],
-    expect:
-      'Psychiatrists and psychologists at the public health centre. Call to ask how to get an appointment.',
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '055 415 260' }],
+    expect: {
+      en: 'Psychiatrists and psychologists at the public health centre. Call to ask how to get an appointment.',
+      bs: 'Psihijatri i psiholozi u domu zdravlja. Nazovi i pitaj kako dobiti termin.',
+    },
   },
 
   // ---- Doboj ----
@@ -323,11 +356,13 @@ export const services = [
     anonymous: null,
     where: 'Nemanjina 18, Doboj',
     contacts: [
-      { label: 'Adults', phone: '053 490 327' },
-      { label: 'Switchboard', phone: '053 490 300' },
+      { label: { en: 'Adults', bs: 'Odrasli' }, phone: '053 490 327' },
+      { label: { en: 'Switchboard', bs: 'Centrala' }, phone: '053 490 300' },
     ],
-    expect:
-      'Psychiatrists and psychologists at the public health centre. If the direct line doesn’t answer, call the switchboard and ask for the mental health centre (CZMZ).',
+    expect: {
+      en: 'Psychiatrists and psychologists at the public health centre. If the direct line doesn’t answer, call the switchboard and ask for the mental health centre (CZMZ).',
+      bs: 'Psihijatri i psiholozi u domu zdravlja. Ako se direktna linija ne javi, nazovi centralu i traži Centar za zaštitu mentalnog zdravlja (CZMZ).',
+    },
   },
 
   // ---- Travnik ----
@@ -341,10 +376,12 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Kalibunar bb, Travnik',
-    contacts: [{ label: 'Phone', phone: '030 509 949' }],
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '030 509 949' }],
     email: 'bolnica_tr@bih.net.ba',
-    expect:
-      'The hospital’s psychiatry ward, which also treats addiction. Usually you come with a referral from your family doctor; call to ask how it works.',
+    expect: {
+      en: 'The hospital’s psychiatry ward, which also treats addiction. Usually you come with a referral from your family doctor; call to ask how it works.',
+      bs: 'Bolnički psihijatrijski odjel, koji liječi i ovisnosti. Obično se dolazi s uputnicom porodičnog doktora; nazovi i pitaj kako to ide.',
+    },
   },
 
   // ---- Bugojno ----
@@ -358,9 +395,11 @@ export const services = [
     free: null,
     anonymous: null,
     where: 'Wagnerova 15, Bugojno',
-    contacts: [{ label: 'Phone', phone: '030 251 011' }],
+    contacts: [{ label: { en: 'Phone', bs: 'Telefon' }, phone: '030 251 011' }],
     email: 'cmzbugojno@gmail.com',
-    expect:
-      'Psychiatrists, psychologists and social workers at the public health centre. Call to ask how to get an appointment.',
+    expect: {
+      en: 'Psychiatrists, psychologists and social workers at the public health centre. Call to ask how to get an appointment.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja. Nazovi i pitaj kako dobiti termin.',
+    },
   },
 ]

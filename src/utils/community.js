@@ -6,10 +6,10 @@ import { daysBetween } from './time.js'
 // part of supabase/schema.sql). People appear only by the pen name they choose.
 
 export const POST_KINDS = [
-  { id: 'experience', label: 'Experience', plural: 'Experiences' },
-  { id: 'advice', label: 'Advice', plural: 'Advice' },
-  { id: 'journey', label: 'My journey', plural: 'Journeys' },
-  { id: 'question', label: 'Question', plural: 'Questions' },
+  { id: 'experience', label: { en: 'Experience', bs: 'Iskustvo' }, plural: { en: 'Experiences', bs: 'Iskustva' } },
+  { id: 'advice', label: { en: 'Advice', bs: 'Savjet' }, plural: { en: 'Advice', bs: 'Savjeti' } },
+  { id: 'journey', label: { en: 'My journey', bs: 'Moj put' }, plural: { en: 'Journeys', bs: 'Putevi' } },
+  { id: 'question', label: { en: 'Question', bs: 'Pitanje' }, plural: { en: 'Questions', bs: 'Pitanja' } },
 ]
 
 export function getKind(id) {
@@ -130,11 +130,20 @@ export async function report(userId, { postId = null, replyId = null }) {
 }
 
 // Database messages are written for developers; these are for people.
+// Returns { en, bs }: show it with t(friendlyCommunityError(error)).
 export function friendlyCommunityError(error) {
   const message = error?.message ?? ''
-  if (error?.code === '23505' || /duplicate key/i.test(message)) return 'That pen name is already taken. Try another.'
-  if (/fetch|network/i.test(message)) return 'Couldn’t reach DayZero. Check your internet connection.'
+  if (error?.code === '23505' || /duplicate key/i.test(message))
+    return { en: 'That pen name is already taken. Try another.', bs: 'To ime je već zauzeto. Pokušaj s drugim.' }
+  if (/fetch|network/i.test(message))
+    return {
+      en: 'Couldn’t reach DayZero. Check your internet connection.',
+      bs: 'DayZero trenutno nije dostupan. Provjeri internetsku vezu.',
+    }
   if (/relation .* does not exist|schema cache/i.test(message))
-    return 'The community isn’t set up yet. (Run the Community part of supabase/schema.sql.)'
-  return 'Something went wrong. Please try again.'
+    return {
+      en: 'The community isn’t set up yet. (Run the Community part of supabase/schema.sql.)',
+      bs: 'Zajednica još nije postavljena. (Pokreni dio Community u supabase/schema.sql.)',
+    }
+  return { en: 'Something went wrong. Please try again.', bs: 'Nešto nije u redu. Pokušaj ponovo.' }
 }

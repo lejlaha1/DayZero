@@ -6,18 +6,20 @@ import { addictions } from '../data/addictions.js'
 import { getTown, serviceTownFor } from '../data/cities.js'
 import LocationSearch from '../components/LocationSearch.jsx'
 import { loadData, saveData, STORAGE_KEYS } from '../utils/storage.js'
+import { useLanguage } from '../i18n/useLanguage.js'
 
 // Turns "080 05 03 05" into "080050305" for a tel: link.
 const telLink = (phone) => `tel:${phone.replace(/\s/g, '')}`
 
 // "about 75 km", rounded so it doesn't look more exact than it is.
-const roughKm = (km) => `about ${Math.max(5, Math.round(km / 5) * 5)} km`
+const roughKm = (km, t) => `${t('about', 'oko')} ${Math.max(5, Math.round(km / 5) * 5)} km`
 
 // The town (or "Anywhere in BiH") shown on each card.
-const placeOf = (service) => (service.nationwide ? 'Anywhere in BiH' : getTown(service.city)?.name)
+const placeOf = (service, t) => (service.nationwide ? t('Anywhere in BiH', 'Bilo gdje u BiH') : getTown(service.city)?.name)
 
 // One service, with "what to expect" so reaching out feels less scary.
 function ServiceCard({ service, isSaved, onToggleSave }) {
+  const { t, lang } = useLanguage()
   const [copied, setCopied] = useState(false)
   const firstPhone = service.contacts?.[0]?.phone ?? service.locations?.[0]?.phone
 
@@ -36,24 +38,25 @@ function ServiceCard({ service, isSaved, onToggleSave }) {
       <header className="service-head">
         <div>
           <h3>{service.name}</h3>
-          <p className="service-english">{service.englishName}</p>
+          {/* The names are already in Bosnian, so the English name is only shown in English. */}
+          {lang === 'en' && <p className="service-english">{service.englishName}</p>}
         </div>
         <div className="service-tags">
-          <span className="tag tag-place">{placeOf(service)}</span>
-          {service.free && <span className="tag">free</span>}
-          {service.anonymous && <span className="tag">no name needed</span>}
+          <span className="tag tag-place">{placeOf(service, t)}</span>
+          {service.free && <span className="tag">{t('free', 'besplatno')}</span>}
+          {service.anonymous && <span className="tag">{t('no name needed', 'bez imena')}</span>}
         </div>
       </header>
 
       {(service.where || service.when) && (
         <p className="service-meta">
-          {[service.where, service.when].filter(Boolean).join(' · ')}
+          {[service.where, t(service.when)].filter(Boolean).join(' · ')}
         </p>
       )}
 
       <div className="expect">
-        <p className="expect-label">What to expect</p>
-        <p>{service.expect}</p>
+        <p className="expect-label">{t('What to expect', 'Šta te očekuje')}</p>
+        <p>{t(service.expect)}</p>
       </div>
 
       {service.locations && (
@@ -71,27 +74,27 @@ function ServiceCard({ service, isSaved, onToggleSave }) {
       <div className="service-contacts">
         {service.contacts?.map((contact) => (
           <a key={contact.phone} className="contact-link" href={telLink(contact.phone)}>
-            <span>{contact.label}</span> {contact.phone}
+            <span>{t(contact.label)}</span> {contact.phone}
           </a>
         ))}
         {service.email && (
           <a className="contact-link" href={`mailto:${service.email}`}>
-            <span>Email</span> {service.email}
+            <span>{t('Email', 'E-mail')}</span> {service.email}
           </a>
         )}
         {service.website && (
           <a className="contact-link" href={service.website} target="_blank" rel="noreferrer">
-            <span>Website</span> {new URL(service.website).hostname.replace('www.', '')}
+            <span>{t('Website', 'Web stranica')}</span> {new URL(service.website).hostname.replace('www.', '')}
           </a>
         )}
       </div>
 
       <div className="service-actions">
         <button type="button" className="button secondary" onClick={copyNumber}>
-          {copied ? 'Copied ✓' : 'Copy number'}
+          {copied ? t('Copied ✓', 'Kopirano ✓') : t('Copy number', 'Kopiraj broj')}
         </button>
         <button type="button" className="button secondary" aria-pressed={isSaved} onClick={onToggleSave}>
-          {isSaved ? 'Saved to my list ✓' : 'Save to my list'}
+          {isSaved ? t('Saved to my list ✓', 'Sačuvano na mojoj listi ✓') : t('Save to my list', 'Sačuvaj na moju listu')}
         </button>
       </div>
     </article>
@@ -99,6 +102,7 @@ function ServiceCard({ service, isSaved, onToggleSave }) {
 }
 
 function Support() {
+  const { t } = useLanguage()
   // Start with what this person is quitting, if they've set up their profile.
   const [forWhat, setForWhat] = useState(() => loadData(STORAGE_KEYS.profile, null)?.addictionId ?? 'all')
   const [category, setCategory] = useState('all')
@@ -138,43 +142,54 @@ function Support() {
 
   return (
     <section className="page support">
-      <h1>Find support</h1>
+      <h1>{t('Find support', 'Pronađi podršku')}</h1>
       <p className="subtitle">
-        You don't have to do this alone, and you don't have to give your name. Services across Bosnia and
-        Herzegovina.
+        {t(
+          "You don't have to do this alone, and you don't have to give your name. Services across Bosnia and Herzegovina.",
+          'Ne moraš kroz ovo prolaziti bez podrške, i ne moraš reći svoje ime. Usluge širom Bosne i Hercegovine.',
+        )}
       </p>
 
       <div className="talk-now">
         <div>
-          <p className="talk-now-label">Need someone right now?</p>
+          <p className="talk-now-label">{t('Need someone right now?', 'Treba ti neko odmah?')}</p>
           <p className="talk-now-name">
-            {talkLine.name} · free · anonymous
+            {talkLine.name} · {t('free · anonymous', 'besplatno · anonimno')}
           </p>
         </div>
         <a className="button talk-now-button" href={telLink(talkLine.phone)}>
-          Call {talkLine.phone}
+          {t('Call', 'Nazovi')} {talkLine.phone}
         </a>
         <p className="talk-now-emergency">
-          In danger right now? Call <a href={telLink(emergencyLine.phone)}>{emergencyLine.phone}</a> (ambulance) or 122 (police).
+          {t('In danger right now? Call', 'U opasnosti si? Nazovi')}{' '}
+          <a href={telLink(emergencyLine.phone)}>{emergencyLine.phone}</a>{' '}
+          {t('(ambulance) or 122 (police).', '(hitna pomoć) ili 122 (policija).')}
         </p>
       </div>
       <p className="not-ready">
-        Not ready to talk? <Link to="/quiet-room">Sit in the Quiet Room →</Link>
+        {t('Not ready to talk?', 'Još ti nije do razgovora?')}{' '}
+        <Link to="/quiet-room">{t('Sit in the Quiet Room →', 'Sjedni u Tihu sobu →')}</Link>
       </p>
 
       <LocationSearch key={town?.id ?? 'all'} town={town} onChange={chooseTown} />
       {near && (
         <p className="location-summary">
           {near.town === town
-            ? `Showing support in ${town.name}, and services you can use from anywhere.`
-            : `Nothing is listed in ${town.name} yet. Showing the nearest: ${near.town.name}, ${roughKm(near.km)} away, and services you can use from anywhere.`}{' '}
+            ? t(
+                `Showing support in ${town.name}, and services you can use from anywhere.`,
+                `Prikazana je podrška za: ${town.name}, i usluge koje možeš koristiti bilo gdje.`,
+              )
+            : t(
+                `Nothing is listed in ${town.name} yet. Showing the nearest: ${near.town.name}, ${roughKm(near.km, t)} away, and services you can use from anywhere.`,
+                `Za mjesto ${town.name} još ništa nije navedeno. Prikazano je najbliže: ${near.town.name}, na ${roughKm(near.km, t)} udaljenosti, i usluge koje možeš koristiti bilo gdje.`,
+              )}{' '}
           <button type="button" className="link-button" onClick={() => chooseTown(null)}>
-            Show all of Bosnia and Herzegovina
+            {t('Show all of Bosnia and Herzegovina', 'Prikaži cijelu Bosnu i Hercegovinu')}
           </button>
         </p>
       )}
 
-      <h2 className="support-heading">What kind of help?</h2>
+      <h2 className="support-heading">{t('What kind of help?', 'Kakva pomoć ti treba?')}</h2>
       <div className="door-grid">
         {CATEGORIES.map((door) => (
           <button
@@ -187,29 +202,29 @@ function Support() {
               setCategory(category === door.id ? 'all' : door.id)
             }}
           >
-            <span className="door-title">{door.title}</span>
-            <span className="door-description">{door.description}</span>
+            <span className="door-title">{t(door.title)}</span>
+            <span className="door-description">{t(door.description)}</span>
           </button>
         ))}
       </div>
 
       <div className="filters">
         <label className="filter-select">
-          For
+          {t('For', 'Za')}
           <select value={forWhat} onChange={(event) => setForWhat(event.target.value)}>
-            <option value="all">anything</option>
+            <option value="all">{t('anything', 'bilo šta')}</option>
             {addictions.map((addiction) => (
               <option key={addiction.id} value={addiction.id}>
-                {addiction.label.toLowerCase()}
+                {t(addiction.label).toLowerCase()}
               </option>
             ))}
           </select>
         </label>
         <button type="button" className="filter-chip" aria-pressed={freeOnly} onClick={() => setFreeOnly(!freeOnly)}>
-          Free
+          {t('Free', 'Besplatno')}
         </button>
         <button type="button" className="filter-chip" aria-pressed={noNameOnly} onClick={() => setNoNameOnly(!noNameOnly)}>
-          No name needed
+          {t('No name needed', 'Bez imena')}
         </button>
         <button
           type="button"
@@ -217,7 +232,7 @@ function Support() {
           aria-pressed={showSaved}
           onClick={() => setShowSaved(!showSaved)}
         >
-          My list ({saved.length})
+          {t('My list', 'Moja lista')} ({saved.length})
         </button>
       </div>
 
@@ -234,22 +249,33 @@ function Support() {
         {results.length === 0 && (
           <p className="no-results">
             {showSaved
-              ? "Your list is empty. Tap “Save to my list” on any service to keep it here, just for you."
-              : 'Nothing matches all of these. Try removing a filter. Plavi telefon above is always there for anything.'}
+              ? t(
+                  'Your list is empty. Tap “Save to my list” on any service to keep it here, just for you.',
+                  'Tvoja lista je prazna. Dodirni „Sačuvaj na moju listu” kod bilo koje usluge da je čuvaš ovdje, samo za sebe.',
+                )
+              : t(
+                  'Nothing matches all of these. Try removing a filter. Plavi telefon above is always there for anything.',
+                  'Ništa ne odgovara svemu ovome. Probaj ukloniti neki filter. Plavi telefon iznad je uvijek tu, za bilo šta.',
+                )}
           </p>
         )}
       </div>
 
       <aside className="first-time">
-        <h2>First time reaching out?</h2>
+        <h2>{t('First time reaching out?', 'Prvi put tražiš pomoć?')}</h2>
         <p>
-          Most people are nervous the first time. You can bring a friend. You can say as little as you
-          want. You can hang up or leave whenever you need to, and come back another day.
+          {t(
+            'Most people are nervous the first time. You can bring a friend. You can say as little as you want. You can hang up or leave whenever you need to, and come back another day.',
+            'Većina ljudi je nervozna prvi put. Možeš povesti prijatelja. Možeš reći onoliko malo koliko želiš. Možeš prekinuti poziv ili otići kad god ti treba, i vratiti se neki drugi dan.',
+          )}
         </p>
       </aside>
 
       <p className="checked-note">
-        Last checked {LAST_CHECKED}. Numbers and times can change, so it's worth confirming before you go.
+        {t(
+          `Last checked ${t(LAST_CHECKED)}. Numbers and times can change, so it's worth confirming before you go.`,
+          `Zadnja provjera: ${t(LAST_CHECKED)}. Brojevi i termini se mogu promijeniti, pa ih vrijedi provjeriti prije odlaska.`,
+        )}
       </p>
     </section>
   )

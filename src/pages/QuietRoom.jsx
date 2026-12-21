@@ -4,6 +4,7 @@ import { usePresence } from '../utils/usePresence.js'
 import { playAmbient, stopAmbient } from '../utils/ambientSound.js'
 import { loadData, saveData, STORAGE_KEYS } from '../utils/storage.js'
 import { QUIET_MOODS, sideOf } from '../data/quietMoods.js'
+import { useLanguage, count } from '../i18n/useLanguage.js'
 
 // The sun and moon symbols for switching between summer and night scenes.
 function SunIcon() {
@@ -38,28 +39,74 @@ function MoonIcon() {
 // Breathing patterns. Each phase is [what to do, seconds].
 // "Free" means no guide: you hold the light yourself.
 const PATTERNS = [
-  { id: 'free', label: 'Free', hint: 'hold the light yourself' },
-  { id: 'calm', label: 'Calm', hint: 'in 4 · out 6', phases: [['in', 4], ['out', 6]] },
-  { id: 'box', label: 'Box', hint: 'in 4 · hold 4 · out 4 · hold 4', phases: [['in', 4], ['hold', 4], ['out', 4], ['hold', 4]] },
-  { id: 'sleep', label: '4-7-8', hint: 'in 4 · hold 7 · out 8, for falling asleep', phases: [['in', 4], ['hold', 7], ['out', 8]] },
+  {
+    id: 'free',
+    label: { en: 'Free', bs: 'Slobodno' },
+    hint: { en: 'hold the light yourself', bs: 'svjetlo vodiš ti' },
+  },
+  {
+    id: 'calm',
+    label: { en: 'Calm', bs: 'Mirno' },
+    hint: { en: 'in 4 · out 6', bs: 'udah 4 · izdah 6' },
+    phases: [['in', 4], ['out', 6]],
+  },
+  {
+    id: 'box',
+    label: { en: 'Box', bs: 'Kvadrat' },
+    hint: { en: 'in 4 · hold 4 · out 4 · hold 4', bs: 'udah 4 · zadrži 4 · izdah 4 · zadrži 4' },
+    phases: [['in', 4], ['hold', 4], ['out', 4], ['hold', 4]],
+  },
+  {
+    id: 'sleep',
+    label: '4-7-8',
+    hint: { en: 'in 4 · hold 7 · out 8, for falling asleep', bs: 'udah 4 · zadrži 7 · izdah 8, za lakše uspavljivanje' },
+    phases: [['in', 4], ['hold', 7], ['out', 8]],
+  },
 ]
 
-const PHASE_WORDS = { in: 'breathe in', hold: 'hold', out: 'breathe out' }
+const PHASE_WORDS = {
+  in: { en: 'breathe in', bs: 'udahni' },
+  hold: { en: 'hold', bs: 'zadrži' },
+  out: { en: 'breathe out', bs: 'izdahni' },
+}
 
 // A visit within 30 minutes of the last one counts as the same visit
 // (so refreshing the page doesn't add a new light).
 const SAME_VISIT_MS = 30 * 60 * 1000
 
 // How long the visitor has been here, said gently.
-function describeStay(minutes) {
-  if (minutes < 1) return 'Stay as long as you need.'
-  if (minutes === 1) return "You've been here for a minute."
-  return `You've been here for ${minutes} minutes.`
+function describeStay(minutes, t, lang) {
+  if (minutes < 1) return t('Stay as long as you need.', 'Ostani koliko ti treba.')
+  if (minutes === 1) return t("You've been here for a minute.", 'Ovdje si već minutu.')
+  return t(
+    `You've been here for ${minutes} minutes.`,
+    `Ovdje si već ${count(minutes, [], ['minutu', 'minute', 'minuta'], lang)}.`,
+  )
+}
+
+// "3 other people are here with you." (Bosnian: 1 osoba je, 2 osobe su, 5 osoba je)
+function describeOthers(others, t, lang) {
+  if (lang !== 'bs') return `${others} other ${others === 1 ? 'person is' : 'people are'} here with you. `
+  if (others === 1) return 'Još jedna osoba je ovdje s tobom. '
+  const people = count(others, [], ['osoba', 'osobe', 'osoba'], lang)
+  return `Još ${people} ${people.endsWith('osobe') ? 'su' : 'je'} ovdje s tobom. `
+}
+
+// "The 4 small warm lights are times you came here before."
+function describeLights(lights, lang) {
+  if (lang !== 'bs')
+    return `The ${lights === 1 ? 'small warm light is a time' : `${lights} small warm lights are times`} you came here before.`
+  if (lights === 1) return 'Malo toplo svjetlo je tvoja ranija posjeta.'
+  const lastDigit = lights % 10
+  const lastTwo = lights % 100
+  const few = lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14)
+  return `${lights} ${few ? 'mala topla svjetla' : 'malih toplih svjetala'} su tvoje ranije posjete.`
 }
 
 // The Quiet Room: nothing to read, nothing to fill in, nobody to talk to.
 // A calm living space you can touch, breathe with, and come back to.
 function QuietRoom() {
+  const { t, lang } = useLanguage()
   const othersCount = usePresence()
   // ('day' was the name of the beach scene for a short while.)
   const [mood, setMood] = useState(() => {
@@ -200,7 +247,7 @@ function QuietRoom() {
   }
 
   return (
-    <section className={side === 'sun' ? 'quiet-room is-day' : 'quiet-room'} aria-label="The Quiet Room">
+    <section className={side === 'sun' ? 'quiet-room is-day' : 'quiet-room'} aria-label={t('The Quiet Room', 'Tiha soba')}>
       {/* Sun scenes: the photos sit behind the canvas and fade into each other.
           Only loaded once someone picks the sun side. */}
       {side === 'sun' && (
@@ -219,13 +266,13 @@ function QuietRoom() {
       <div className="quiet-layer">
         <div className="quiet-top">
           <div className="quiet-moods">
-            <div className="quiet-sides" role="group" aria-label="Summer or night">
+            <div className="quiet-sides" role="group" aria-label={t('Summer or night', 'Ljeto ili noć')}>
               <button
                 type="button"
                 className="quiet-side"
                 aria-pressed={side === 'sun'}
-                aria-label="Summer scenes"
-                title="Summer"
+                aria-label={t('Summer scenes', 'Ljetni prizori')}
+                title={t('Summer', 'Ljeto')}
                 onClick={() => chooseSide('sun')}
               >
                 <SunIcon />
@@ -234,14 +281,14 @@ function QuietRoom() {
                 type="button"
                 className="quiet-side"
                 aria-pressed={side === 'moon'}
-                aria-label="Night scenes"
-                title="Night"
+                aria-label={t('Night scenes', 'Noćni prizori')}
+                title={t('Night', 'Noć')}
                 onClick={() => chooseSide('moon')}
               >
                 <MoonIcon />
               </button>
             </div>
-            <div className="quiet-mood-list" role="group" aria-label="Choose your quiet">
+            <div className="quiet-mood-list" role="group" aria-label={t('Choose your quiet', 'Odaberi svoj mir')}>
             {QUIET_MOODS[side].map((option) => (
               <button
                 key={option.id}
@@ -250,13 +297,13 @@ function QuietRoom() {
                 aria-pressed={mood === option.id}
                 onClick={() => chooseMood(option.id)}
               >
-                {option.label}
+                {t(option.label)}
               </button>
             ))}
             </div>
           </div>
           <button type="button" className="quiet-chip" aria-pressed={soundOn} onClick={toggleSound}>
-            {soundOn ? 'Sound on' : 'Sound off'}
+            {soundOn ? t('Sound on', 'Zvuk uključen') : t('Sound off', 'Zvuk isključen')}
           </button>
         </div>
 
@@ -265,7 +312,11 @@ function QuietRoom() {
             type="button"
             className={`quiet-you ${lightState}${guided ? ' guided' : ''}`}
             style={{ '--phase': `${phaseSeconds}s` }}
-            aria-label={guided ? `Guided breathing: ${pattern.label}` : 'Hold to breathe in, let go to breathe out'}
+            aria-label={
+              guided
+                ? `${t('Guided breathing', 'Vođeno disanje')}: ${t(pattern.label)}`
+                : t('Hold to breathe in, let go to breathe out', 'Drži za udah, pusti za izdah')
+            }
             onPointerDown={breatheIn}
             onPointerUp={breatheOut}
             onPointerLeave={breatheOut}
@@ -278,21 +329,21 @@ function QuietRoom() {
             <span className="quiet-halo inner" />
             <span className="quiet-core" />
           </button>
-          <span className="quiet-you-label">You</span>
+          <span className="quiet-you-label">{t('You', 'Ti')}</span>
           {guided ? (
             <span className="quiet-phase">
-              <span aria-live="polite">{PHASE_WORDS[phase]}</span>
+              <span aria-live="polite">{t(PHASE_WORDS[phase])}</span>
               <span className="quiet-count" aria-hidden="true">
                 {guide.left}
               </span>
             </span>
           ) : (
-            <span className={hasBreathed ? 'quiet-hint hidden' : 'quiet-hint'}>hold to breathe</span>
+            <span className={hasBreathed ? 'quiet-hint hidden' : 'quiet-hint'}>{t('hold to breathe', 'drži za udah')}</span>
           )}
         </div>
 
         <div className="quiet-patterns">
-          <div role="group" aria-label="Breathing pattern">
+          <div role="group" aria-label={t('Breathing pattern', 'Ritam disanja')}>
             {PATTERNS.map((option) => (
               <button
                 key={option.id}
@@ -301,25 +352,24 @@ function QuietRoom() {
                 aria-pressed={patternId === option.id}
                 onClick={() => choosePattern(option.id)}
               >
-                {option.label}
+                {t(option.label)}
               </button>
             ))}
           </div>
           <p className="quiet-pattern-hint">
-            {pattern.hint}
-            {guided && guide.breaths > 0 && ` · ${guide.breaths} ${guide.breaths === 1 ? 'breath' : 'breaths'}`}
+            {t(pattern.hint)}
+            {guided &&
+              guide.breaths > 0 &&
+              ` · ${count(guide.breaths, ['breath', 'breaths'], ['udisaj', 'udisaja', 'udisaja'], lang)}`}
           </p>
         </div>
 
         <div className="quiet-bottom">
-          <h1>{othersCount ? 'Together, in silence.' : 'A quiet place.'}</h1>
-          <p className="quiet-sub">You don't have to say anything.</p>
+          <h1>{othersCount ? t('Together, in silence.', 'Zajedno, u tišini.') : t('A quiet place.', 'Mirno mjesto.')}</h1>
+          <p className="quiet-sub">{t("You don't have to say anything.", 'Ne moraš ništa reći.')}</p>
           <p className="quiet-footer" aria-live="polite">
-            {othersCount
-              ? `${othersCount} other ${othersCount === 1 ? 'person is' : 'people are'} here with you. `
-              : `${describeStay(minutes)} `}
-            {lights > 0 &&
-              `The ${lights === 1 ? 'small warm light is a time' : `${lights} small warm lights are times`} you came here before.`}
+            {othersCount ? describeOthers(othersCount, t, lang) : `${describeStay(minutes, t, lang)} `}
+            {lights > 0 && describeLights(lights, lang)}
           </p>
         </div>
       </div>

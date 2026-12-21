@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useAuth } from '../auth/useAuth.js'
+import { useLanguage } from '../i18n/useLanguage.js'
 
 // How many Esc presses, and how fast, count as "get me out of here".
 const PRESSES = 3
@@ -10,6 +11,7 @@ const WITHIN_MS = 1500
 // quickly does the same, from any page.
 function QuickExit() {
   const { user, ready, quickExit } = useAuth()
+  const { t } = useLanguage()
   const active = ready && user
 
   useEffect(() => {
@@ -32,9 +34,12 @@ function QuickExit() {
       type="button"
       className="quick-exit"
       onClick={quickExit}
-      title="Logs you out, clears DayZero from this browser and opens Google. Shortcut: press Esc 3 times."
+      title={t(
+        'Logs you out, clears DayZero from this browser and opens Google. Shortcut: press Esc 3 times.',
+        'Odjavljuje te, briše DayZero iz ovog preglednika i otvara Google. Prečica: pritisni Esc 3 puta.',
+      )}
     >
-      Quick exit
+      {t('Quick exit', 'Brzi izlaz')}
     </button>
   )
 }

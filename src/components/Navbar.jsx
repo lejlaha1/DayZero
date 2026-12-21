@@ -2,16 +2,18 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import QuickExit from './QuickExit.jsx'
+import LanguageSwitch from './LanguageSwitch.jsx'
+import { useLanguage } from '../i18n/useLanguage.js'
 
 // The list of pages in the menu. Adding a page = adding one object here.
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/progress', label: 'My Progress' },
-  { to: '/cravings', label: 'Craving Help' },
-  { to: '/experience-room', label: 'Experience Room' },
-  { to: '/quiet-room', label: 'Quiet Room' },
-  { to: '/support', label: 'Find Support' },
-  { to: '/community', label: 'Community' },
+  { to: '/', label: { en: 'Home', bs: 'Početna' } },
+  { to: '/progress', label: { en: 'My Progress', bs: 'Moj napredak' } },
+  { to: '/cravings', label: { en: 'Craving Help', bs: 'Pomoć kod žudnje' } },
+  { to: '/experience-room', label: { en: 'Experience Room', bs: 'Soba iskustva' } },
+  { to: '/quiet-room', label: { en: 'Quiet Room', bs: 'Tiha soba' } },
+  { to: '/support', label: { en: 'Find Support', bs: 'Pronađi podršku' } },
+  { to: '/community', label: { en: 'Community', bs: 'Zajednica' } },
 ]
 
 // Extra room kept free so the menu never ends up touching the buttons.
@@ -21,7 +23,7 @@ const BREATHING_ROOM = 24
 // the logo and buttons, where its links can wrap neatly instead of squeezing.
 // Also shares the bar's height as --navbar-height, so the home page photo
 // (which the bar floats over) can keep its text below the bar.
-function useNavbarLayout() {
+function useNavbarLayout(lang) {
   const header = useRef(null)
   const logo = useRef(null)
   const nav = useRef(null)
@@ -48,8 +50,9 @@ function useNavbarLayout() {
     const observer = new ResizeObserver(measure)
     observer.observe(header.current)
     observer.observe(end.current)
+    observer.observe(nav.current) // e.g. after switching language, the words change width
     return () => observer.disconnect()
-  }, [])
+  }, [lang]) // measured again when the language changes
 
   return { header, logo, nav, end, stacked }
 }
@@ -57,7 +60,8 @@ function useNavbarLayout() {
 // overlay = see-through, floating over the home page photo.
 function Navbar({ overlay = false }) {
   const { user, ready } = useAuth()
-  const { header, logo, nav, end, stacked } = useNavbarLayout()
+  const { t, lang } = useLanguage()
+  const { header, logo, nav, end, stacked } = useNavbarLayout(lang)
 
   const classes = ['navbar']
   if (overlay) classes.push('navbar--overlay')
@@ -73,19 +77,21 @@ function Navbar({ overlay = false }) {
         {links.map((link) => (
           // NavLink automatically adds the "active" class to the current page
           <NavLink key={link.to} to={link.to} end={link.to !== '/community'} className="nav-link">
-            {link.label}
+            {t(link.label)}
           </NavLink>
         ))}
       </nav>
 
       <div ref={end} className="nav-end">
+        <LanguageSwitch />
+
         <NavLink to="/account" className="nav-link">
-          {ready && user ? 'My account' : 'Log in'}
+          {ready && user ? t('My account', 'Moj račun') : t('Log in', 'Prijava')}
         </NavLink>
 
         {/* Always-visible shortcut for someone in a hard moment */}
         <NavLink to="/cravings" className="button help-now">
-          I need help now
+          {t('I need help now', 'Treba mi pomoć odmah')}
         </NavLink>
 
         {/* Only when logged in: leave and clear everything in one tap */}

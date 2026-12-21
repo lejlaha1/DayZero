@@ -2643,3 +2643,47 @@ a {
 .navbar--overlay .quick-exit:hover {
   background: rgba(28, 18, 12, 0.4);
 }
+
+/* ===== Language switch (BS · EN) in the top bar ===== */
+.language-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.language-switch button {
+  padding: 3px 10px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.language-switch button[aria-pressed='true'] {
+  background: var(--primary-light);
+  color: var(--text);
+}
+
+.language-switch button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.navbar--overlay .language-switch {
+  border-color: rgba(247, 245, 240, 0.4);
+}
+
+.navbar--overlay .language-switch button {
+  color: rgba(247, 245, 240, 0.78);
+}
+
+.navbar--overlay .language-switch button[aria-pressed='true'] {
+  background: rgba(247, 245, 240, 0.2);
+  color: var(--bg);
+}

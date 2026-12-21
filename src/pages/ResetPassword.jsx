@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
+import { useLanguage } from '../i18n/useLanguage.js'
 
 // Where the "choose a new password" email link lands.
 // Supabase logs the person in from the link, so here they just pick a new password.
@@ -9,6 +10,7 @@ const MIN_PASSWORD = 8
 
 function ResetPassword() {
   const { user, ready, updatePassword } = useAuth()
+  const { t } = useLanguage()
   const navigate = useNavigate()
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -19,9 +21,13 @@ function ResetPassword() {
   if (!user) {
     return (
       <section className="page page--centered">
-        <h1>This link has expired</h1>
+        <h1>{t('This link has expired', 'Ovaj link je istekao')}</h1>
         <p className="subtitle">
-          Reset links only work once and for a short time. <Link to="/account">Ask for a new one</Link>
+          {t(
+            'Reset links only work once and for a short time.',
+            'Linkovi za novu lozinku rade samo jednom i kratko vrijeme.',
+          )}{' '}
+          <Link to="/account">{t('Ask for a new one', 'Zatraži novi')}</Link>
         </p>
       </section>
     )
@@ -30,7 +36,7 @@ function ResetPassword() {
   async function handleSubmit(event) {
     event.preventDefault()
     if (password.length < MIN_PASSWORD) {
-      setError(`Choose a password with at least ${MIN_PASSWORD} characters.`)
+      setError(t(`Choose a password with at least ${MIN_PASSWORD} characters.`, `Lozinka treba imati najmanje ${MIN_PASSWORD} znakova.`))
       return
     }
     setBusy(true)
@@ -39,18 +45,20 @@ function ResetPassword() {
       await updatePassword(password)
       navigate('/account')
     } catch {
-      setError('Couldn’t save the new password. Please try again.')
+      setError(t('Couldn’t save the new password. Please try again.', 'Nova lozinka nije sačuvana. Pokušaj ponovo.'))
       setBusy(false)
     }
   }
 
   return (
     <section className="page page--centered">
-      <h1>Choose a new password</h1>
-      <p className="subtitle">For {user.email}.</p>
+      <h1>{t('Choose a new password', 'Odaberi novu lozinku')}</h1>
+      <p className="subtitle">
+        {t('For', 'Za')} {user.email}.
+      </p>
 
       <form className="card form account-form" onSubmit={handleSubmit}>
-        <label htmlFor="new-password">New password</label>
+        <label htmlFor="new-password">{t('New password', 'Nova lozinka')}</label>
         <input
           id="new-password"
           type="password"
@@ -60,14 +68,16 @@ function ResetPassword() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-        <p className="account-hint">At least {MIN_PASSWORD} characters.</p>
+        <p className="account-hint">
+          {t(`At least ${MIN_PASSWORD} characters.`, `Najmanje ${MIN_PASSWORD} znakova.`)}
+        </p>
         {error && (
           <p className="error" role="alert">
             {error}
           </p>
         )}
         <button type="submit" className="button account-submit" disabled={busy}>
-          {busy ? 'Saving…' : 'Save new password'}
+          {busy ? t('Saving…', 'Spremam…') : t('Save new password', 'Sačuvaj novu lozinku')}
         </button>
       </form>
     </section>

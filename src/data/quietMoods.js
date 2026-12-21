@@ -4,14 +4,14 @@
 // when the room is wider than the picture (e.g. keep the sun on the horizon).
 export const QUIET_MOODS = {
   sun: [
-    { id: 'beach', label: 'Beach', photo: '/images/quiet/beach.jpg', position: 'center 60%' },
-    { id: 'tropical', label: 'Tropical', photo: '/images/quiet/tropical.jpg', position: 'center' },
-    { id: 'meadow', label: 'Meadow', photo: '/images/quiet/meadow.jpg', position: 'center 48%' },
+    { id: 'beach', label: { en: 'Beach', bs: 'Plaža' }, photo: '/images/quiet/beach.jpg', position: 'center 60%' },
+    { id: 'tropical', label: { en: 'Tropical', bs: 'Tropi' }, photo: '/images/quiet/tropical.jpg', position: 'center' },
+    { id: 'meadow', label: { en: 'Meadow', bs: 'Livada' }, photo: '/images/quiet/meadow.jpg', position: 'center 48%' },
   ],
   moon: [
-    { id: 'night', label: 'Night' },
-    { id: 'rain', label: 'Rain' },
-    { id: 'water', label: 'Water' },
+    { id: 'night', label: { en: 'Night', bs: 'Noć' } },
+    { id: 'rain', label: { en: 'Rain', bs: 'Kiša' } },
+    { id: 'water', label: { en: 'Water', bs: 'Voda' } },
   ],
 }
 

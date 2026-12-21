@@ -22,15 +22,32 @@ export function daysBetween(start, end) {
   return Math.max(0, Math.floor((new Date(end) - new Date(start)) / (SECONDS_PER_DAY * MS_PER_SECOND)))
 }
 
+// Bosnian "prije …" (ago) forms: [one, few (2–4), many]. "prije 1 minut, 2 minute, 5 minuta".
+const BS_AGO = {
+  minute: ['minut', 'minute', 'minuta'],
+  hour: ['sat', 'sata', 'sati'],
+  day: ['dan', 'dana', 'dana'],
+}
+
+function bosnianAgo(n, unit) {
+  const [one, few, many] = BS_AGO[unit]
+  const lastDigit = n % 10
+  const lastTwo = n % 100
+  const word = lastDigit === 1 && lastTwo !== 11 ? one : lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14) ? few : many
+  return `prije ${n} ${word}`
+}
+
 // "just now", "5 minutes ago", "3 days ago", or a date for anything older than a month.
-export function timeAgo(date, now = new Date()) {
+// lang: 'en' or 'bs' ("upravo sada", "prije 5 minuta").
+export function timeAgo(date, now = new Date(), lang = 'en') {
   const seconds = Math.max(0, Math.floor((now - new Date(date)) / MS_PER_SECOND))
-  const unit = (count, word) => `${count} ${word}${count === 1 ? '' : 's'} ago`
-  if (seconds < SECONDS_PER_MINUTE) return 'just now'
+  const unit = (count, word) =>
+    lang === 'bs' ? bosnianAgo(count, word) : `${count} ${word}${count === 1 ? '' : 's'} ago`
+  if (seconds < SECONDS_PER_MINUTE) return lang === 'bs' ? 'upravo sada' : 'just now'
   if (seconds < SECONDS_PER_HOUR) return unit(Math.floor(seconds / SECONDS_PER_MINUTE), 'minute')
   if (seconds < SECONDS_PER_DAY) return unit(Math.floor(seconds / SECONDS_PER_HOUR), 'hour')
   if (seconds < 30 * SECONDS_PER_DAY) return unit(Math.floor(seconds / SECONDS_PER_DAY), 'day')
-  return new Date(date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+  return new Date(date).toLocaleDateString(lang === 'bs' ? 'bs-BA' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 // Formats a Date as "YYYY-MM-DDTHH:MM", the format <input type="datetime-local"> expects.

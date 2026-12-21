@@ -4,22 +4,33 @@ import { useAuth } from '../auth/useAuth.js'
 import AuthorLine from '../components/AuthorLine.jsx'
 import JourneyBadge from '../components/JourneyBadge.jsx'
 import { POST_KINDS, getKind, LIMITS, listPosts, createPost, friendlyCommunityError } from '../utils/community.js'
+import { useLanguage, count } from '../i18n/useLanguage.js'
 
 // Community: people share their experiences, advice and journey.
 // Anyone can read; posting needs an account and a pen name (set on the Account page).
 
 // Reminder shown at the top: the forum is not the place to wait for help in a crisis.
 function CrisisNote() {
+  const { t } = useLanguage()
   return (
     <p className="community-crisis">
-      In a hard moment right now? Don’t wait for a reply here. <Link to="/cravings">Get help with a craving</Link> or{' '}
-      <Link to="/support">find someone to talk to</Link>.
+      {t(
+        <>
+          In a hard moment right now? Don’t wait for a reply here. <Link to="/cravings">Get help with a craving</Link>{' '}
+          or <Link to="/support">find someone to talk to</Link>.
+        </>,
+        <>
+          Teško ti je upravo sada? Ne čekaj odgovor ovdje. <Link to="/cravings">Potraži pomoć kod žudnje</Link> ili{' '}
+          <Link to="/support">pronađi nekoga za razgovor</Link>.
+        </>,
+      )}
     </p>
   )
 }
 
 function Composer({ onPosted, onCancel }) {
   const { user, communityProfile } = useAuth()
+  const { t } = useLanguage()
   const [kind, setKind] = useState('experience')
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
@@ -30,11 +41,11 @@ function Composer({ onPosted, onCancel }) {
     event.preventDefault()
     setError('')
     if (title.trim().length < LIMITS.title[0]) {
-      setError('Give your post a short title.')
+      setError(t('Give your post a short title.', 'Daj objavi kratak naslov.'))
       return
     }
     if (!body.trim()) {
-      setError('Write a few words before posting.')
+      setError(t('Write a few words before posting.', 'Napiši nekoliko riječi prije objave.'))
       return
     }
     setBusy(true)
@@ -42,27 +53,27 @@ function Composer({ onPosted, onCancel }) {
       const { id } = await createPost(user.id, { kind, title, body })
       onPosted(id)
     } catch (err) {
-      setError(friendlyCommunityError(err))
+      setError(t(friendlyCommunityError(err)))
       setBusy(false)
     }
   }
 
   return (
     <form className="card form composer" onSubmit={handleSubmit}>
-      <h2>Share with the community</h2>
+      <h2>{t('Share with the community', 'Podijeli sa zajednicom')}</h2>
       <p className="composer-as">
-        Posting as <strong>{communityProfile.display_name}</strong>
+        {t('Posting as', 'Objavljuješ kao')} <strong>{communityProfile.display_name}</strong>
         {communityProfile.share_progress && (
           <>
             {' · '}
             <JourneyBadge journey={communityProfile.journey} />
           </>
         )}{' '}
-        · <Link to="/account">change</Link>
+        · <Link to="/account">{t('change', 'promijeni')}</Link>
       </p>
 
       <fieldset className="composer-kinds">
-        <legend>What are you sharing?</legend>
+        <legend>{t('What are you sharing?', 'Šta dijeliš?')}</legend>
         {POST_KINDS.map((option) => (
           <button
             key={option.id}
@@ -71,29 +82,32 @@ function Composer({ onPosted, onCancel }) {
             aria-pressed={kind === option.id}
             onClick={() => setKind(option.id)}
           >
-            {option.label}
+            {t(option.label)}
           </button>
         ))}
       </fieldset>
 
-      <label htmlFor="post-title">Title</label>
+      <label htmlFor="post-title">{t('Title', 'Naslov')}</label>
       <input
         id="post-title"
         type="text"
         maxLength={LIMITS.title[1]}
         value={title}
         onChange={(event) => setTitle(event.target.value)}
-        placeholder={
+        placeholder={t(
           {
-            experience: 'e.g. My first weekend without drinking',
-            advice: 'e.g. What helps me when a craving hits at night',
-            journey: 'e.g. Three months in: what changed',
-            question: 'e.g. How do you handle friends who still smoke?',
-          }[kind]
-        }
+            experience: { en: 'e.g. My first weekend without drinking', bs: 'npr. Moj prvi vikend bez alkohola' },
+            advice: { en: 'e.g. What helps me when a craving hits at night', bs: 'npr. Šta mi pomaže kad žudnja dođe noću' },
+            journey: { en: 'e.g. Three months in: what changed', bs: 'npr. Tri mjeseca kasnije: šta se promijenilo' },
+            question: {
+              en: 'e.g. How do you handle friends who still smoke?',
+              bs: 'npr. Kako se nosite s prijateljima koji još puše?',
+            },
+          }[kind],
+        )}
       />
 
-      <label htmlFor="post-body">Your words</label>
+      <label htmlFor="post-body">{t('Your words', 'Tvoje riječi')}</label>
       <textarea
         id="post-body"
         rows={8}
@@ -102,8 +116,11 @@ function Composer({ onPosted, onCancel }) {
         onChange={(event) => setBody(event.target.value)}
       />
       <p className="account-hint">
-        {body.length}/{LIMITS.body} · Please leave out real names, places and anything that could identify you or
-        others.
+        {body.length}/{LIMITS.body} ·{' '}
+        {t(
+          'Please leave out real names, places and anything that could identify you or others.',
+          'Molimo izostavi prava imena, mjesta i sve što bi moglo otkriti tebe ili druge.',
+        )}
       </p>
 
       {error && (
@@ -114,10 +131,10 @@ function Composer({ onPosted, onCancel }) {
 
       <div className="actions">
         <button type="button" className="button secondary" onClick={onCancel} disabled={busy}>
-          Cancel
+          {t('Cancel', 'Odustani')}
         </button>
         <button type="submit" className="button" disabled={busy}>
-          {busy ? 'Posting…' : 'Post'}
+          {busy ? t('Posting…', 'Objavljujem…') : t('Post', 'Objavi')}
         </button>
       </div>
     </form>
@@ -127,31 +144,49 @@ function Composer({ onPosted, onCancel }) {
 // What to show instead of the "Write a post" button for people who can't post yet.
 function JoinPrompt() {
   const { user, communityLoaded } = useAuth()
+  const { t } = useLanguage()
   if (!user)
     return (
       <p className="community-join">
-        <Link to="/account">Log in or create an account</Link> to share your own story and reply to others.
+        {t(
+          <>
+            <Link to="/account">Log in or create an account</Link> to share your own story and reply to others.
+          </>,
+          <>
+            <Link to="/account">Prijavi se ili napravi račun</Link> da podijeliš svoju priču i odgovaraš drugima.
+          </>,
+        )}
       </p>
     )
   if (!communityLoaded) return null
   return (
     <p className="community-join">
-      <Link to="/account">Choose a pen name</Link> to start posting. You can also share your progress there.
+      {t(
+        <>
+          <Link to="/account">Choose a pen name</Link> to start posting. You can also share your progress there.
+        </>,
+        <>
+          <Link to="/account">Odaberi nadimak</Link> da počneš objavljivati. Tamo možeš podijeliti i svoj napredak.
+        </>,
+      )}
     </p>
   )
 }
 
 function PostCard({ post }) {
+  const { t, lang } = useLanguage()
   const replies = post.replies?.[0]?.count ?? 0
   const excerpt = post.body.length > 220 ? `${post.body.slice(0, 220).trimEnd()}…` : post.body
   return (
     <Link to={`/community/${post.id}`} className="post-card">
-      <span className="tag">{getKind(post.kind).label}</span>
+      <span className="tag">{t(getKind(post.kind).label)}</span>
       <h3>{post.title}</h3>
       <p className="post-excerpt">{excerpt}</p>
       <AuthorLine author={post.author} createdAt={post.created_at} />
       <span className="post-replies">
-        {replies === 0 ? 'No replies yet' : `${replies} ${replies === 1 ? 'reply' : 'replies'}`}
+        {replies === 0
+          ? t('No replies yet', 'Još nema odgovora')
+          : count(replies, ['reply', 'replies'], ['odgovor', 'odgovora', 'odgovora'], lang)}
       </span>
     </Link>
   )
@@ -159,6 +194,7 @@ function PostCard({ post }) {
 
 function Community() {
   const { accountsEnabled, user, ready, communityProfile } = useAuth()
+  const { t } = useLanguage()
   const navigate = useNavigate()
   const [kind, setKind] = useState(null)
   const [posts, setPosts] = useState(null)
@@ -186,8 +222,13 @@ function Community() {
   if (!accountsEnabled) {
     return (
       <section className="page">
-        <h1>Community</h1>
-        <p className="subtitle">The Community needs accounts to be connected, and they aren’t yet.</p>
+        <h1>{t('Community', 'Zajednica')}</h1>
+        <p className="subtitle">
+          {t(
+            'The Community needs accounts to be connected, and they aren’t yet.',
+            'Zajednica treba povezane račune, a oni još nisu uključeni.',
+          )}
+        </p>
       </section>
     )
   }
@@ -196,9 +237,12 @@ function Community() {
 
   return (
     <section className="page community">
-      <h1>You’re not alone.</h1>
+      <h1>{t('You’re not alone.', 'Ima nas još.')}</h1>
       <p className="subtitle">
-        Experiences, advice and journeys from people walking the same road. Read freely, share when you’re ready.
+        {t(
+          'Experiences, advice and journeys from people walking the same road. Read freely, share when you’re ready.',
+          'Iskustva, savjeti i putevi ljudi koji idu istim putem. Čitaj slobodno, a podijeli kad osjetiš da je vrijeme.',
+        )}
       </p>
 
       <CrisisNote />
@@ -208,16 +252,16 @@ function Community() {
       ) : canPost ? (
         <div className="community-write">
           <button type="button" className="button" onClick={() => setWriting(true)}>
-            Write a post
+            {t('Write a post', 'Napiši objavu')}
           </button>
         </div>
       ) : (
         ready && <JoinPrompt />
       )}
 
-      <div className="filters" role="group" aria-label="Show">
+      <div className="filters" role="group" aria-label={t('Show', 'Prikaži')}>
         <button type="button" className="filter-chip" aria-pressed={kind === null} onClick={() => setKind(null)}>
-          All
+          {t('All', 'Sve')}
         </button>
         {POST_KINDS.map((option) => (
           <button
@@ -227,20 +271,26 @@ function Community() {
             aria-pressed={kind === option.id}
             onClick={() => setKind(option.id)}
           >
-            {option.plural}
+            {t(option.plural)}
           </button>
         ))}
       </div>
 
       {error && (
         <p className="error" role="alert">
-          {error}
+          {t(error)}
         </p>
       )}
-      {!error && posts === null && <p className="no-results">Loading…</p>}
+      {!error && posts === null && <p className="no-results">{t('Loading…', 'Učitavanje…')}</p>}
       {posts?.length === 0 && (
         <p className="no-results">
-          Nothing here yet. {canPost ? 'Your words could be the first someone reads tonight.' : ''}
+          {t('Nothing here yet.', 'Ovdje još nema ničega.')}{' '}
+          {canPost
+            ? t(
+                'Your words could be the first someone reads tonight.',
+                'Tvoje riječi bi mogle biti prve koje neko pročita večeras.',
+              )
+            : ''}
         </p>
       )}
 

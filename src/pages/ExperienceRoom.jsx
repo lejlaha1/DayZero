@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { scenes } from '../data/scenes.js'
 import { loadData, saveData, STORAGE_KEYS } from '../utils/storage.js'
+import { useLanguage } from '../i18n/useLanguage.js'
 
 // Experience Room: practise saying "no" in pressure situations before they happen.
 // Three screens: pick a scene → answer the pressure → leave with a pocket card.
 
 function LevelDots({ level }) {
+  const { t } = useLanguage()
   return (
-    <span className="level" aria-label={`Difficulty ${level} of 3`}>
+    <span className="level" aria-label={t(`Difficulty ${level} of 3`, `Težina ${level} od 3`)}>
       {[1, 2, 3].map((n) => (
         <span key={n} className={n <= level ? 'level-dot on' : 'level-dot'} />
       ))}
@@ -17,12 +19,15 @@ function LevelDots({ level }) {
 
 // Screen 1: choose a scene.
 function ScenePicker({ onPick, savedPlan, onOpenPlan }) {
+  const { t } = useLanguage()
   return (
     <>
-      <h1>Experience Room</h1>
+      <h1>{t('Experience Room', 'Soba iskustva')}</h1>
       <p className="subtitle">
-        Practise the hard moment before it happens. No wrong answers, just ones that are easier
-        or harder to hold.
+        {t(
+          'Practise the hard moment before it happens. No wrong answers, just ones that are easier or harder to hold.',
+          'Uvježbaj težak trenutak prije nego što se desi. Nema pogrešnih odgovora, samo onih kojih se lakše ili teže držati.',
+        )}
       </p>
 
       <div className="scene-grid">
@@ -34,8 +39,8 @@ function ScenePicker({ onPick, savedPlan, onOpenPlan }) {
             style={{ '--mood-bg': scene.mood.bg, '--mood-ink': scene.mood.ink, '--mood-accent': scene.mood.accent }}
             onClick={() => onPick(scene)}
           >
-            <span className="scene-title">{scene.title}</span>
-            <span className="scene-teaser">{scene.teaser}</span>
+            <span className="scene-title">{t(scene.title)}</span>
+            <span className="scene-teaser">{t(scene.teaser)}</span>
             <LevelDots level={scene.level} />
           </button>
         ))}
@@ -43,9 +48,9 @@ function ScenePicker({ onPick, savedPlan, onOpenPlan }) {
 
       {savedPlan && (
         <p className="plan-link">
-          You have a plan saved.{' '}
+          {t('You have a plan saved.', 'Imaš sačuvan plan.')}{' '}
           <button type="button" className="link-button" onClick={onOpenPlan}>
-            Open my pocket card
+            {t('Open my pocket card', 'Otvori moju džepnu karticu')}
           </button>
         </p>
       )}
@@ -55,6 +60,7 @@ function ScenePicker({ onPick, savedPlan, onOpenPlan }) {
 
 // Screen 2: the conversation, one pressure line at a time.
 function SceneStage({ scene, onFinish, onLeave }) {
+  const { t } = useLanguage()
   const [stepIndex, setStepIndex] = useState(0)
   const [chosen, setChosen] = useState(null) // the option picked for this step
   const [ownAnswer, setOwnAnswer] = useState('')
@@ -72,12 +78,16 @@ function SceneStage({ scene, onFinish, onLeave }) {
     if (!ownAnswer.trim()) return
     setChosen({
       text: ownAnswer.trim(),
-      reflection: 'Your own words are the ones you will remember when it counts.',
+      reflection: t(
+        'Your own words are the ones you will remember when it counts.',
+        'Tvoje vlastite riječi su one kojih ćeš se sjetiti kad bude važno.',
+      ),
     })
   }
 
   function next() {
-    const allAnswers = [...answers, chosen.text]
+    // Kept as text in the language they read it in (it goes on the pocket card).
+    const allAnswers = [...answers, t(chosen.text)]
     if (isLastStep) {
       onFinish(allAnswers)
       return
@@ -95,47 +105,49 @@ function SceneStage({ scene, onFinish, onLeave }) {
     >
       <div className="stage-top">
         <button type="button" className="link-button" onClick={onLeave}>
-          ← All scenes
+          ← {t('All scenes', 'Sve situacije')}
         </button>
         <span className="stage-progress">
-          {scene.title} · {stepIndex + 1} of {scene.steps.length}
+          {t(scene.title)} · {stepIndex + 1} {t('of', 'od')} {scene.steps.length}
         </span>
       </div>
 
       <figure className="pressure">
         <figcaption>
-          <strong>{step.speaker}</strong>, {step.action}:
+          <strong>{t(step.speaker)}</strong>, {t(step.action)}:
         </figcaption>
-        <blockquote>“{step.line}”</blockquote>
+        <blockquote>“{t(step.line)}”</blockquote>
       </figure>
 
       {!chosen ? (
         <div className="answers">
-          <p className="answers-label">How do you answer?</p>
+          <p className="answers-label">{t('How do you answer?', 'Kako odgovaraš?')}</p>
           {step.options.map((option) => (
-            <button key={option.text} type="button" className="answer" onClick={() => choose(option)}>
-              “{option.text}”
+            <button key={t(option.text)} type="button" className="answer" onClick={() => choose(option)}>
+              “{t(option.text)}”
             </button>
           ))}
           <form className="own-answer" onSubmit={chooseOwn}>
             <input
               type="text"
-              placeholder="Or write your own…"
+              placeholder={t('Or write your own…', 'Ili napiši svoj odgovor…')}
               value={ownAnswer}
               onChange={(event) => setOwnAnswer(event.target.value)}
-              aria-label="Write your own answer"
+              aria-label={t('Write your own answer', 'Napiši svoj odgovor')}
             />
             <button type="submit" className="button secondary" disabled={!ownAnswer.trim()}>
-              Say it
+              {t('Say it', 'Reci')}
             </button>
           </form>
         </div>
       ) : (
         <div className="reflection">
-          <p className="you-said">You said: “{chosen.text}”</p>
-          <p className="reflection-text">{chosen.reflection}</p>
+          <p className="you-said">
+            {t('You said:', 'Tvoj odgovor:')} “{t(chosen.text)}”
+          </p>
+          <p className="reflection-text">{t(chosen.reflection)}</p>
           <button type="button" className="button" onClick={next}>
-            {isLastStep ? 'Make my pocket card' : 'Continue'}
+            {isLastStep ? t('Make my pocket card', 'Napravi džepnu karticu') : t('Continue', 'Nastavi')}
           </button>
         </div>
       )}
@@ -145,6 +157,7 @@ function SceneStage({ scene, onFinish, onLeave }) {
 
 // Screen 3: the pocket card, saved on this device only.
 function PocketCard({ initialPlan, onDone }) {
+  const { t } = useLanguage()
   const [plan, setPlan] = useState(initialPlan)
   const [saved, setSaved] = useState(false)
 
@@ -161,22 +174,24 @@ function PocketCard({ initialPlan, onDone }) {
 
   return (
     <>
-      <h1>Your pocket card</h1>
-      <p className="subtitle">Keep it simple. You can open it any time tonight.</p>
+      <h1>{t('Your pocket card', 'Tvoja džepna kartica')}</h1>
+      <p className="subtitle">
+        {t('Keep it simple. You can open it any time tonight.', 'Neka bude jednostavno. Možeš je otvoriti bilo kad večeras.')}
+      </p>
 
       <form className="pocket-card" onSubmit={handleSave}>
-        <label htmlFor="plan-line">My line</label>
+        <label htmlFor="plan-line">{t('My line', 'Moja rečenica')}</label>
         <input id="plan-line" value={plan.line} onChange={(e) => update('line', e.target.value)} />
 
-        <label htmlFor="plan-hard">If it gets hard, I will…</label>
+        <label htmlFor="plan-hard">{t('If it gets hard, I will…', 'Ako postane teško, ja ću…')}</label>
         <input
           id="plan-hard"
-          placeholder="e.g. step outside and text Sam"
+          placeholder={t('e.g. step outside and text Sam', 'npr. izaći napolje i poslati poruku Ani')}
           value={plan.ifHard}
           onChange={(e) => update('ifHard', e.target.value)}
         />
 
-        <label htmlFor="plan-leave">I'll leave by</label>
+        <label htmlFor="plan-leave">{t('I’ll leave by', 'Odlazim najkasnije u')}</label>
         <input
           id="plan-leave"
           type="time"
@@ -186,10 +201,10 @@ function PocketCard({ initialPlan, onDone }) {
 
         <div className="actions">
           <button type="button" className="button secondary" onClick={onDone}>
-            Back to scenes
+            {t('Back to scenes', 'Nazad na situacije')}
           </button>
           <button type="submit" className="button">
-            {saved ? 'Saved ✓' : 'Save my card'}
+            {saved ? t('Saved ✓', 'Sačuvano ✓') : t('Save my card', 'Sačuvaj karticu')}
           </button>
         </div>
       </form>

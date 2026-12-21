@@ -2,13 +2,16 @@ import { useState, useEffect } from 'react'
 import Milestones from './Milestones.jsx'
 import { getAddiction, CURRENCY } from '../data/addictions.js'
 import { getTimeSince, daysBetween } from '../utils/time.js'
+import { useLanguage, count, word } from '../i18n/useLanguage.js'
 
-const plural = (count) => `${count} ${count === 1 ? 'day' : 'days'}`
+const DAY = [['day', 'days'], ['dan', 'dana', 'dana']]
 
 // "Your journey so far": what every Day Zero added up to, so a slip doesn't feel like losing it all.
 // Only shown once there's at least one earlier streak.
 function JourneyHistory({ pastStreaks, currentDays }) {
+  const { t, lang } = useLanguage()
   if (!pastStreaks?.length) return null
+  const plural = (n) => count(n, ...DAY, lang)
 
   const pastDays = pastStreaks.map((streak) => daysBetween(streak.start, streak.end))
   const longest = Math.max(currentDays, ...pastDays)
@@ -17,20 +20,25 @@ function JourneyHistory({ pastStreaks, currentDays }) {
 
   return (
     <div className="card journey">
-      <h2>Your journey so far</h2>
-      <p className="journey-note">A slip doesn't erase these days. They all still count.</p>
+      <h2>{t('Your journey so far', 'Tvoj put do sada')}</h2>
+      <p className="journey-note">
+        {t("A slip doesn't erase these days. They all still count.", 'Posrtaj ne briše ove dane. Svi se i dalje računaju.')}
+      </p>
       <div className="journey-stats">
         <div>
           <span className="journey-value">{plural(longest)}</span>
-          <span className="journey-label">longest streak{isCurrentLongest ? ' (this one!)' : ''}</span>
+          <span className="journey-label">
+            {t('longest streak', 'najduži niz')}
+            {isCurrentLongest ? t(' (this one!)', ' (ovaj!)') : ''}
+          </span>
         </div>
         <div>
           <span className="journey-value">{plural(total)}</span>
-          <span className="journey-label">free in total</span>
+          <span className="journey-label">{t('free in total', 'ukupno bez')}</span>
         </div>
         <div>
           <span className="journey-value">{pastStreaks.length + 1}</span>
-          <span className="journey-label">Day Zeros started</span>
+          <span className="journey-label">{t('Day Zeros started', 'započetih Dana nula')}</span>
         </div>
       </div>
     </div>
@@ -49,6 +57,7 @@ function TimeBox({ value, label }) {
 
 // Shows the live counter, money saved and milestones for the saved profile.
 function ProgressTracker({ profile, onRestart, onEdit }) {
+  const { t, lang } = useLanguage()
   const [now, setNow] = useState(() => new Date())
 
   // Update "now" every second so the counter ticks live.
@@ -64,7 +73,10 @@ function ProgressTracker({ profile, onRestart, onEdit }) {
 
   function handleRestart() {
     const confirmed = window.confirm(
-      "Start a new Day Zero? A slip doesn't erase what you've learned. It's part of recovery.",
+      t(
+        "Start a new Day Zero? A slip doesn't erase what you've learned. It's part of recovery.",
+        'Započeti novi Dan nula? Posrtaj ne briše ono što je naučeno. To je dio oporavka.',
+      ),
     )
     if (confirmed) onRestart()
   }
@@ -72,12 +84,14 @@ function ProgressTracker({ profile, onRestart, onEdit }) {
   return (
     <div className="tracker">
       <div className="card counter-card">
-        <p className="counter-label">Free from {addiction.phrase} for</p>
+        <p className="counter-label">
+          {t(`Free from ${t(addiction.phrase)} for`, `Bez ${t(addiction.phrase)} već`)}
+        </p>
         <div className="time-grid">
-          <TimeBox value={time.days} label="days" />
-          <TimeBox value={time.hours} label="hours" />
-          <TimeBox value={time.minutes} label="minutes" />
-          <TimeBox value={time.seconds} label="seconds" />
+          <TimeBox value={time.days} label={word(time.days, ['day', 'days'], ['dan', 'dana', 'dana'], lang)} />
+          <TimeBox value={time.hours} label={word(time.hours, ['hour', 'hours'], ['sat', 'sata', 'sati'], lang)} />
+          <TimeBox value={time.minutes} label={word(time.minutes, ['minute', 'minutes'], ['minuta', 'minute', 'minuta'], lang)} />
+          <TimeBox value={time.seconds} label={word(time.seconds, ['second', 'seconds'], ['sekunda', 'sekunde', 'sekundi'], lang)} />
         </div>
       </div>
 
@@ -85,7 +99,7 @@ function ProgressTracker({ profile, onRestart, onEdit }) {
         <span className="stat-value">
           {moneySaved} {CURRENCY}
         </span>
-        <span className="stat-label">money saved so far</span>
+        <span className="stat-label">{t('money saved so far', 'ušteđeno do sada')}</span>
       </div>
 
       <JourneyHistory pastStreaks={profile.pastStreaks} currentDays={time.days} />
@@ -94,10 +108,10 @@ function ProgressTracker({ profile, onRestart, onEdit }) {
 
       <div className="actions">
         <button type="button" className="button secondary" onClick={onEdit}>
-          Edit details
+          {t('Edit details', 'Uredi podatke')}
         </button>
         <button type="button" className="button secondary" onClick={handleRestart}>
-          I slipped: start a new Day Zero
+          {t('I slipped: start a new Day Zero', 'Desio se posrtaj: novi Dan nula')}
         </button>
       </div>
     </div>

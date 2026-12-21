@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import JourneyBadge from './JourneyBadge.jsx'
 import { buildJourney, saveMyProfile, friendlyCommunityError, LIMITS } from '../utils/community.js'
+import { useLanguage } from '../i18n/useLanguage.js'
 
 // Account page card: choose a pen name for the Community, and whether
 // your progress is shown next to it. Nothing is shared until you save.
 function CommunitySettings() {
   const { user, communityProfile, setCommunityProfile } = useAuth()
+  const { t } = useLanguage()
   const [name, setName] = useState(communityProfile?.display_name ?? '')
   const [share, setShare] = useState(communityProfile?.share_progress ?? false)
   const [busy, setBusy] = useState(false)
@@ -23,11 +25,16 @@ function CommunitySettings() {
     setSaved(false)
     const trimmed = name.trim()
     if (trimmed.length < min || trimmed.length > max) {
-      setError(`Choose a pen name between ${min} and ${max} characters.`)
+      setError(t(`Choose a pen name between ${min} and ${max} characters.`, `Nadimak treba imati od ${min} do ${max} znakova.`))
       return
     }
     if (trimmed.includes('@')) {
-      setError('Please don’t use your email address. Pick a name that doesn’t identify you.')
+      setError(
+        t(
+          'Please don’t use your email address. Pick a name that doesn’t identify you.',
+          'Molimo ne koristi svoju e-mail adresu. Odaberi ime po kojem te niko ne može prepoznati.',
+        ),
+      )
       return
     }
     setBusy(true)
@@ -35,7 +42,7 @@ function CommunitySettings() {
       setCommunityProfile(await saveMyProfile(user.id, { displayName: trimmed, shareProgress: share }))
       setSaved(true)
     } catch (err) {
-      setError(friendlyCommunityError(err))
+      setError(t(friendlyCommunityError(err)))
     } finally {
       setBusy(false)
     }
@@ -43,14 +50,17 @@ function CommunitySettings() {
 
   return (
     <form className="card account-card account-community form" onSubmit={handleSubmit}>
-      <h2>Community</h2>
+      <h2>{t('Community', 'Zajednica')}</h2>
       <p className="account-community-intro">
         {communityProfile
-          ? 'This is how others see you in the Community.'
-          : 'Join the Community to share your experiences, advice and journey with people who understand.'}
+          ? t('This is how others see you in the Community.', 'Ovako te drugi vide u Zajednici.')
+          : t(
+              'Join the Community to share your experiences, advice and journey with people who understand.',
+              'Pridruži se Zajednici i podijeli iskustva, savjete i svoj put s ljudima koji razumiju.',
+            )}
       </p>
 
-      <label htmlFor="pen-name">Pen name</label>
+      <label htmlFor="pen-name">{t('Pen name', 'Nadimak')}</label>
       <input
         id="pen-name"
         type="text"
@@ -58,25 +68,43 @@ function CommunitySettings() {
         autoComplete="off"
         value={name}
         onChange={(event) => setName(event.target.value)}
-        placeholder="e.g. QuietRiver"
+        placeholder={t('e.g. QuietRiver', 'npr. TihaRijeka')}
       />
-      <p className="account-hint">Shown on your posts instead of your email. Pick something that doesn’t identify you.</p>
+      <p className="account-hint">
+        {t(
+          'Shown on your posts instead of your email. Pick something that doesn’t identify you.',
+          'Prikazuje se na tvojim objavama umjesto e-maila. Odaberi nešto po čemu te niko ne može prepoznati.',
+        )}
+      </p>
 
       <label className="check-row">
         <input type="checkbox" checked={share} onChange={(event) => setShare(event.target.checked)} />
-        <span>Show my progress next to my name</span>
+        <span>{t('Show my progress next to my name', 'Prikaži moj napredak pored nadimka')}</span>
       </label>
       {share && (
         <p className="account-share-preview">
           {preview ? (
             <>
-              Others will see: <JourneyBadge journey={preview} detailed />
+              {t('Others will see:', 'Drugi će vidjeti:')} <JourneyBadge journey={preview} detailed />
               <br />
-              <small>Never your money saved, spending or exact start time. It updates as you go.</small>
+              <small>
+                {t(
+                  'Never your money saved, spending or exact start time. It updates as you go.',
+                  'Nikada ušteđeni novac, potrošnju ni tačno vrijeme početka. Ažurira se usput.',
+                )}
+              </small>
             </>
           ) : (
             <>
-              You haven’t started counting yet. <Link to="/progress">Set up My Progress</Link> and it will show here.
+              {t(
+                <>
+                  You haven’t started counting yet. <Link to="/progress">Set up My Progress</Link> and it will show
+                  here.
+                </>,
+                <>
+                  Brojanje još nije počelo. <Link to="/progress">Postavi Moj napredak</Link> i pojavit će se ovdje.
+                </>,
+              )}
             </>
           )}
         </p>
@@ -89,13 +117,17 @@ function CommunitySettings() {
       )}
       {saved && (
         <p className="account-sync" role="status">
-          Saved. <Link to="/community">Go to the Community</Link>
+          {t('Saved.', 'Sačuvano.')} <Link to="/community">{t('Go to the Community', 'Idi u Zajednicu')}</Link>
         </p>
       )}
 
       <div className="actions account-actions">
         <button type="submit" className="button" disabled={busy}>
-          {busy ? 'Saving…' : communityProfile ? 'Save changes' : 'Join the Community'}
+          {busy
+            ? t('Saving…', 'Spremam…')
+            : communityProfile
+              ? t('Save changes', 'Sačuvaj promjene')
+              : t('Join the Community', 'Pridruži se Zajednici')}
         </button>
       </div>
     </form>

@@ -13,12 +13,14 @@ import {
   report,
   friendlyCommunityError,
 } from '../utils/community.js'
+import { useLanguage, count } from '../i18n/useLanguage.js'
 
 // One Community post with its replies.
 
 // "Delete" for your own words, "Report" for someone else's.
 function ItemActions({ ownerId, onDelete, onReport }) {
   const { user } = useAuth()
+  const { t } = useLanguage()
   const [state, setState] = useState('idle') // idle | confirm | busy | reported | failed
 
   if (!user) return null
@@ -27,7 +29,7 @@ function ItemActions({ ownerId, onDelete, onReport }) {
     if (state === 'confirm')
       return (
         <span className="item-actions">
-          Delete for good?{' '}
+          {t('Delete for good?', 'Trajno obrisati?')}{' '}
           <button
             type="button"
             className="link-button danger-link"
@@ -40,27 +42,27 @@ function ItemActions({ ownerId, onDelete, onReport }) {
               }
             }}
           >
-            Yes, delete
+            {t('Yes, delete', 'Da, obriši')}
           </button>{' '}
           <button type="button" className="link-button" onClick={() => setState('idle')}>
-            Keep it
+            {t('Keep it', 'Zadrži')}
           </button>
         </span>
       )
     return (
       <span className="item-actions">
-        {state === 'failed' && <span className="error">Couldn’t delete. Try again. </span>}
+        {state === 'failed' && <span className="error">{t('Couldn’t delete. Try again. ', 'Brisanje nije uspjelo. Pokušaj ponovo. ')}</span>}
         <button type="button" className="link-button" onClick={() => setState('confirm')} disabled={state === 'busy'}>
-          Delete
+          {t('Delete', 'Obriši')}
         </button>
       </span>
     )
   }
 
-  if (state === 'reported') return <span className="item-actions">Thanks, we’ll take a look.</span>
+  if (state === 'reported') return <span className="item-actions">{t('Thanks, we’ll take a look.', 'Hvala, pogledat ćemo.')}</span>
   return (
     <span className="item-actions">
-      {state === 'failed' && <span className="error">Couldn’t send. Try again. </span>}
+      {state === 'failed' && <span className="error">{t('Couldn’t send. Try again. ', 'Slanje nije uspjelo. Pokušaj ponovo. ')}</span>}
       <button
         type="button"
         className="link-button"
@@ -75,7 +77,7 @@ function ItemActions({ ownerId, onDelete, onReport }) {
           }
         }}
       >
-        Report
+        {t('Report', 'Prijavi')}
       </button>
     </span>
   )
@@ -83,6 +85,7 @@ function ItemActions({ ownerId, onDelete, onReport }) {
 
 function ReplyForm({ postId, onReplied }) {
   const { user, ready, communityProfile, communityLoaded } = useAuth()
+  const { t } = useLanguage()
   const [body, setBody] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -91,13 +94,27 @@ function ReplyForm({ postId, onReplied }) {
   if (!user)
     return (
       <p className="community-join">
-        <Link to="/account">Log in or create an account</Link> to reply.
+        {t(
+          <>
+            <Link to="/account">Log in or create an account</Link> to reply.
+          </>,
+          <>
+            <Link to="/account">Prijavi se ili napravi račun</Link> da odgovoriš.
+          </>,
+        )}
       </p>
     )
   if (!communityProfile)
     return communityLoaded ? (
       <p className="community-join">
-        <Link to="/account">Choose a pen name</Link> to reply.
+        {t(
+          <>
+            <Link to="/account">Choose a pen name</Link> to reply.
+          </>,
+          <>
+            <Link to="/account">Odaberi nadimak</Link> da odgovoriš.
+          </>,
+        )}
       </p>
     ) : null
 
@@ -111,7 +128,7 @@ function ReplyForm({ postId, onReplied }) {
       setBody('')
       await onReplied()
     } catch (err) {
-      setError(friendlyCommunityError(err))
+      setError(t(friendlyCommunityError(err)))
     } finally {
       setBusy(false)
     }
@@ -120,7 +137,7 @@ function ReplyForm({ postId, onReplied }) {
   return (
     <form className="card form reply-form" onSubmit={handleSubmit}>
       <label htmlFor="reply-body">
-        Reply as <strong>{communityProfile.display_name}</strong>
+        {t('Reply as', 'Odgovori kao')} <strong>{communityProfile.display_name}</strong>
       </label>
       <textarea
         id="reply-body"
@@ -128,7 +145,10 @@ function ReplyForm({ postId, onReplied }) {
         maxLength={LIMITS.reply}
         value={body}
         onChange={(event) => setBody(event.target.value)}
-        placeholder="Share what helped you, or just let them know they’re heard."
+        placeholder={t(
+          'Share what helped you, or just let them know they’re heard.',
+          'Podijeli šta je tebi pomoglo, ili samo javi da je ova poruka pročitana i shvaćena.',
+        )}
       />
       {error && (
         <p className="error" role="alert">
@@ -137,7 +157,7 @@ function ReplyForm({ postId, onReplied }) {
       )}
       <div className="actions">
         <button type="submit" className="button" disabled={busy || !body.trim()}>
-          {busy ? 'Sending…' : 'Reply'}
+          {busy ? t('Sending…', 'Šaljem…') : t('Reply', 'Odgovori')}
         </button>
       </div>
     </form>
@@ -147,6 +167,7 @@ function ReplyForm({ postId, onReplied }) {
 function CommunityPost() {
   const { postId } = useParams()
   const { accountsEnabled, user } = useAuth()
+  const { t, lang } = useLanguage()
   const navigate = useNavigate()
   const [post, setPost] = useState(undefined) // undefined = loading, null = not found
   const [replies, setReplies] = useState([])
@@ -174,7 +195,7 @@ function CommunityPost() {
 
   const back = (
     <Link to="/community" className="community-back">
-      ← All posts
+      ← {t('All posts', 'Sve objave')}
     </Link>
   )
 
@@ -182,7 +203,9 @@ function CommunityPost() {
     return (
       <section className="page">
         {back}
-        <p className="error">{error || 'The Community needs accounts to be connected.'}</p>
+        <p className="error">
+          {error ? t(error) : t('The Community needs accounts to be connected.', 'Zajednica treba povezane račune.')}
+        </p>
       </section>
     )
   if (post === undefined) return <section className="page" aria-busy="true" />
@@ -190,8 +213,10 @@ function CommunityPost() {
     return (
       <section className="page">
         {back}
-        <h1>Post not found</h1>
-        <p className="subtitle">It may have been deleted by the person who wrote it.</p>
+        <h1>{t('Post not found', 'Objava nije pronađena')}</h1>
+        <p className="subtitle">
+          {t('It may have been deleted by the person who wrote it.', 'Možda ju je obrisala osoba koja ju je napisala.')}
+        </p>
       </section>
     )
 
@@ -200,7 +225,7 @@ function CommunityPost() {
       {back}
 
       <article className="card post-full">
-        <span className="tag">{getKind(post.kind).label}</span>
+        <span className="tag">{t(getKind(post.kind).label)}</span>
         <h1>{post.title}</h1>
         <AuthorLine author={post.author} createdAt={post.created_at} detailed />
         <div className="post-body">{post.body}</div>
@@ -215,7 +240,9 @@ function CommunityPost() {
       </article>
 
       <h2 className="replies-heading">
-        {replies.length === 0 ? 'No replies yet' : `${replies.length} ${replies.length === 1 ? 'reply' : 'replies'}`}
+        {replies.length === 0
+          ? t('No replies yet', 'Još nema odgovora')
+          : count(replies.length, ['reply', 'replies'], ['odgovor', 'odgovora', 'odgovora'], lang)}
       </h2>
 
       <ol className="reply-list">

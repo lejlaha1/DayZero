@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import { TOWNS, searchTowns, hasServices, serviceTownFor, nearest } from '../data/cities.js'
+import { useLanguage } from '../i18n/useLanguage.js'
 
 // More than this far from every town on the list = probably not in Bosnia and Herzegovina.
 const OUTSIDE_BIH_KM = 60
@@ -7,6 +8,7 @@ const OUTSIDE_BIH_KM = 60
 // "Where are you?": type a town (with suggestions) or use the device's location.
 // The location is only compared with the town list on this device; it is never sent or saved.
 function LocationSearch({ town, onChange }) {
+  const { t } = useLanguage()
   const [query, setQuery] = useState(town?.name ?? '')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -49,7 +51,12 @@ function LocationSearch({ town, onChange }) {
 
   function useMyLocation() {
     if (!navigator.geolocation) {
-      setNote('This browser can’t share a location. Type your town instead.')
+      setNote(
+        t(
+          'This browser can’t share a location. Type your town instead.',
+          'Ovaj preglednik ne može podijeliti lokaciju. Upiši svoje mjesto.',
+        ),
+      )
       return
     }
     setLocating(true)
@@ -60,14 +67,21 @@ function LocationSearch({ town, onChange }) {
         const point = { lat: position.coords.latitude, lon: position.coords.longitude }
         const closest = nearest(point, TOWNS)
         if (closest.km > OUTSIDE_BIH_KM) {
-          setNote('You seem to be outside Bosnia and Herzegovina. Type a town to see support there.')
+          setNote(
+            t(
+              'You seem to be outside Bosnia and Herzegovina. Type a town to see support there.',
+              'Izgleda da si izvan Bosne i Hercegovine. Upiši mjesto da vidiš podršku tamo.',
+            ),
+          )
           return
         }
         pick(closest.town)
       },
       () => {
         setLocating(false)
-        setNote('Couldn’t get your location. You can type your town instead.')
+        setNote(
+          t('Couldn’t get your location. You can type your town instead.', 'Lokacija nije dostupna. Možeš upisati svoje mjesto.'),
+        )
       },
       { timeout: 10000, maximumAge: 10 * 60 * 1000 },
     )
@@ -77,13 +91,14 @@ function LocationSearch({ town, onChange }) {
   function hint(option) {
     if (hasServices(option)) return null
     const { town: near, km } = serviceTownFor(option)
-    return `Nearest support: ${near.name}, about ${Math.max(5, Math.round(km / 5) * 5)} km`
+    const rounded = Math.max(5, Math.round(km / 5) * 5)
+    return t(`Nearest support: ${near.name}, about ${rounded} km`, `Najbliža podrška: ${near.name}, oko ${rounded} km`)
   }
 
   return (
     <div className="location-search">
       <label htmlFor={`${listId}-input`} className="location-label">
-        Where are you?
+        {t('Where are you?', 'Gdje se nalaziš?')}
       </label>
       <div className="location-row">
         <div className="location-combo">
@@ -97,7 +112,7 @@ function LocationSearch({ town, onChange }) {
             aria-expanded={open && matches.length > 0}
             aria-controls={listId}
             aria-activedescendant={open && matches[active] ? `${listId}-${matches[active].id}` : undefined}
-            placeholder="Type a town, e.g. Tuzla"
+            placeholder={t('Type a town, e.g. Tuzla', 'Upiši mjesto, npr. Tuzla')}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value)
@@ -109,7 +124,7 @@ function LocationSearch({ town, onChange }) {
             onKeyDown={handleKeyDown}
           />
           {query && (
-            <button type="button" className="location-clear" aria-label="Clear town" onClick={clear}>
+            <button type="button" className="location-clear" aria-label={t('Clear town', 'Obriši mjesto')} onClick={clear}>
               ×
             </button>
           )}
@@ -138,13 +153,16 @@ function LocationSearch({ town, onChange }) {
           )}
           {open && query && matches.length === 0 && (
             <p className="location-options location-none">
-              No town by that name on our list yet. Try the nearest bigger town.
+              {t(
+                'No town by that name on our list yet. Try the nearest bigger town.',
+                'Tog mjesta još nema na našem spisku. Probaj najbliži veći grad.',
+              )}
             </p>
           )}
         </div>
 
         <button type="button" className="button secondary location-me" onClick={useMyLocation} disabled={locating}>
-          {locating ? 'Finding you…' : 'Use my location'}
+          {locating ? t('Finding you…', 'Tražim lokaciju…') : t('Use my location', 'Koristi moju lokaciju')}
         </button>
       </div>
 
