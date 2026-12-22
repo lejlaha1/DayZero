@@ -2863,3 +2863,13 @@ a {
   color: var(--text-muted);
   font-size: 0.95rem;
 }
+
+/* Breathing pattern buttons in the Quiet Room: a little larger, easier to tap. */
+.quiet-patterns .quiet-chip {
+  padding: 9px 20px;
+  font-size: 0.95rem;
+}
+
+.quiet-patterns [role='group'] {
+  gap: 8px;
+}
