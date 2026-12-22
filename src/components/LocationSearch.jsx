@@ -54,7 +54,7 @@ function LocationSearch({ town, onChange }) {
       setNote(
         t(
           'This browser can’t share a location. Type your town instead.',
-          'Ovaj preglednik ne može podijeliti lokaciju. Upiši svoje mjesto.',
+          'Ovaj pretraživač ne može podijeliti lokaciju. Upiši svoje mjesto.',
         ),
       )
       return

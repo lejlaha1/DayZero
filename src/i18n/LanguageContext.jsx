@@ -3,7 +3,7 @@ import { LanguageContext } from './useLanguage.js'
 
 // DayZero speaks English and Bosnian (standard Bosnian, Latin script, ijekavian,
 // informal "ti"). How to translate something:
-//   in a page:      t('Find support', 'Pronađi podršku')
+//   in a page:      t('Find support', 'Pronađi pomoć')
 //   in a data file: title: { en: 'Good news', bs: 'Dobre vijesti' }, then t(scene.title)
 // Anything without a Bosnian version simply shows in English.
 

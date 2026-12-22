@@ -36,9 +36,9 @@
 export const LAST_CHECKED = { en: 'December 2026', bs: 'decembar 2026.' }
 
 export const CATEGORIES = [
-  { id: 'phone', title: { en: 'Talk on the phone', bs: 'Razgovor telefonom' }, description: { en: 'Helplines and counselling', bs: 'Linije za pomoć i savjetovanje' } },
+  { id: 'phone', title: { en: 'Talk on the phone', bs: 'Razgovor telefonom' }, description: { en: 'Helplines and counselling', bs: 'Telefoni za pomoć i savjetovanje' } },
   { id: 'groups', title: { en: 'Meet people who get it', bs: 'Upoznaj ljude koji razumiju' }, description: { en: 'Support groups', bs: 'Grupe podrške' } },
-  { id: 'professional', title: { en: 'See a professional', bs: 'Posjeti stručnjaka' }, description: { en: 'Doctors, psychologists, treatment', bs: 'Doktori, psiholozi, liječenje' } },
+  { id: 'professional', title: { en: 'See a professional', bs: 'Idi kod stručnjaka' }, description: { en: 'Doctors, psychologists, treatment', bs: 'Doktori, psiholozi, liječenje' } },
   { id: 'online', title: { en: 'Online & anonymous', bs: 'Online i anonimno' }, description: { en: 'Chat and video meetings', bs: 'Chat i video sastanci' } },
 ]
 
@@ -57,7 +57,7 @@ export const services = [
     contacts: [{ label: { en: 'Call free', bs: 'Besplatan poziv' }, phone: '080 05 03 05' }],
     expect: {
       en: "A counsellor or psychologist answers, wherever you are in Bosnia and Herzegovina. It's free and anonymous, and they say calls are not recorded. They also offer chat if talking out loud feels like too much.",
-      bs: 'Javlja se savjetnik ili psiholog, gdje god da se nalaziš u Bosni i Hercegovini. Besplatno je i anonimno, a kažu da se pozivi ne snimaju. Nude i chat, ako ti je razgovor naglas previše.',
+      bs: 'Javlja se savjetnik ili psiholog, gdje god da se nalaziš u Bosni i Hercegovini. Besplatno je i anonimno, a kažu da se razgovori ne snimaju. Imaju i chat, ako ti je lahše pisati nego pričati.',
     },
   },
   {
@@ -75,7 +75,7 @@ export const services = [
     website: 'https://www.aabih.org/',
     expect: {
       en: 'The only requirement to join is a desire to stop drinking. You can use just your first name, and you are welcome to only listen.',
-      bs: 'Jedini uslov za pridruživanje je želja da prestaneš piti. Možeš koristiti samo ime, a dobrodošlo je i da samo slušaš.',
+      bs: 'Jedini uslov je želja da prestaneš piti. Dovoljno je samo ime, a možeš i samo slušati.',
     },
   },
   {
@@ -133,7 +133,7 @@ export const services = [
     ],
     expect: {
       en: 'Psychiatrists, psychologists and social workers inside the public health centres (Dom zdravlja). A good place to start if cravings come with stress, anxiety or low mood.',
-      bs: 'Psihijatri, psiholozi i socijalni radnici u domovima zdravlja. Dobro mjesto za početak ako žudnju prate stres, anksioznost ili loše raspoloženje.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domovima zdravlja. Dobro mjesto za početak ako uz krize ide i stres, anksioznost ili loše raspoloženje.',
     },
   },
   {
@@ -229,7 +229,7 @@ export const services = [
     website: 'https://dzmostar.com/centar-za-mentalno-zdravlje/',
     expect: {
       en: 'Psychiatrists, psychologists and social workers at the public health centre. A good place to start if cravings come with stress, anxiety or low mood.',
-      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja. Dobro mjesto za početak ako žudnju prate stres, anksioznost ili loše raspoloženje.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja. Dobro mjesto za početak ako uz krize ide i stres, anksioznost ili loše raspoloženje.',
     },
   },
 
@@ -303,7 +303,7 @@ export const services = [
     website: 'https://dzz.ba/centar-za-mentalnu-rehabilitaciju/',
     expect: {
       en: 'Psychiatrists, psychologists and social workers at the public health centre. A good place to start if cravings come with stress, anxiety or low mood.',
-      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja. Dobro mjesto za početak ako žudnju prate stres, anksioznost ili loše raspoloženje.',
+      bs: 'Psihijatri, psiholozi i socijalni radnici u domu zdravlja. Dobro mjesto za početak ako uz krize ide i stres, anksioznost ili loše raspoloženje.',
     },
   },
 

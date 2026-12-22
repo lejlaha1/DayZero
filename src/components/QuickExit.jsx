@@ -36,7 +36,7 @@ function QuickExit() {
       onClick={quickExit}
       title={t(
         'Logs you out, clears DayZero from this browser and opens Google. Shortcut: press Esc 3 times.',
-        'Odjavljuje te, briše DayZero iz ovog preglednika i otvara Google. Prečica: pritisni Esc 3 puta.',
+        'Odjavljuje te, briše DayZero iz ovog pretraživača i otvara Google. Prečica: pritisni Esc 3 puta.',
       )}
     >
       {t('Quick exit', 'Brzi izlaz')}

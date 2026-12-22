@@ -32,7 +32,7 @@ function CommunitySettings() {
       setError(
         t(
           'Please don’t use your email address. Pick a name that doesn’t identify you.',
-          'Molimo ne koristi svoju e-mail adresu. Odaberi ime po kojem te niko ne može prepoznati.',
+          'Nemoj koristiti e-mail adresu. Izaberi ime po kojem te niko ne može prepoznati.',
         ),
       )
       return
@@ -56,7 +56,7 @@ function CommunitySettings() {
           ? t('This is how others see you in the Community.', 'Ovako te drugi vide u Zajednici.')
           : t(
               'Join the Community to share your experiences, advice and journey with people who understand.',
-              'Pridruži se Zajednici i podijeli iskustva, savjete i svoj put s ljudima koji razumiju.',
+              'Pridruži se Zajednici i podijeli iskustva i savjete s ljudima koji te razumiju.',
             )}
       </p>
 
@@ -73,7 +73,7 @@ function CommunitySettings() {
       <p className="account-hint">
         {t(
           'Shown on your posts instead of your email. Pick something that doesn’t identify you.',
-          'Prikazuje se na tvojim objavama umjesto e-maila. Odaberi nešto po čemu te niko ne može prepoznati.',
+          'Vidi se na tvojim objavama umjesto e-mail adrese. Izaberi nešto po čemu te niko ne može prepoznati.',
         )}
       </p>
 
@@ -90,7 +90,7 @@ function CommunitySettings() {
               <small>
                 {t(
                   'Never your money saved, spending or exact start time. It updates as you go.',
-                  'Nikada ušteđeni novac, potrošnju ni tačno vrijeme početka. Ažurira se usput.',
+                  'Nikad ušteđeni novac, potrošnju ni tačno vrijeme početka. Samo se ažurira.',
                 )}
               </small>
             </>
@@ -102,7 +102,7 @@ function CommunitySettings() {
                   here.
                 </>,
                 <>
-                  Brojanje još nije počelo. <Link to="/progress">Postavi Moj napredak</Link> i pojavit će se ovdje.
+                  Brojanje još nije počelo. <Link to="/progress">Podesi Moj napredak</Link> i pojavit će se ovdje.
                 </>,
               )}
             </>
@@ -124,7 +124,7 @@ function CommunitySettings() {
       <div className="actions account-actions">
         <button type="submit" className="button" disabled={busy}>
           {busy
-            ? t('Saving…', 'Spremam…')
+            ? t('Saving…', 'Čuvam…')
             : communityProfile
               ? t('Save changes', 'Sačuvaj promjene')
               : t('Join the Community', 'Pridruži se Zajednici')}

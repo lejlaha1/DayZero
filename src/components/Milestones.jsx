@@ -8,7 +8,7 @@ function Milestones({ daysClean }) {
 
   return (
     <div className="card">
-      <h2>{t('Milestones', 'Prekretnice')}</h2>
+      <h2>{t('Milestones', 'Mali ciljevi')}</h2>
 
       {nextMilestone ? (
         <p className="subtitle">
@@ -22,7 +22,7 @@ function Milestones({ daysClean }) {
           )}
         </p>
       ) : (
-        <p className="subtitle">{t('You reached every milestone. Amazing work!', 'Sve prekretnice su dostignute. Sjajan posao!')}</p>
+        <p className="subtitle">{t('You reached every milestone. Amazing work!', 'Svi mali ciljevi su ispunjeni. Svaka čast!')}</p>
       )}
 
       <ul className="milestones">

@@ -59,7 +59,7 @@ const PATTERNS = [
   {
     id: 'sleep',
     label: '4-7-8',
-    hint: { en: 'in 4 · hold 7 · out 8, for falling asleep', bs: 'udah 4 · zadrži 7 · izdah 8, za lakše uspavljivanje' },
+    hint: { en: 'in 4 · hold 7 · out 8, for falling asleep', bs: 'udah 4 · zadrži 7 · izdah 8, za lahše uspavljivanje' },
     phases: [['in', 4], ['hold', 7], ['out', 8]],
   },
 ]
@@ -96,7 +96,7 @@ function describeOthers(others, t, lang) {
 function describeLights(lights, lang) {
   if (lang !== 'bs')
     return `The ${lights === 1 ? 'small warm light is a time' : `${lights} small warm lights are times`} you came here before.`
-  if (lights === 1) return 'Malo toplo svjetlo je tvoja ranija posjeta.'
+  if (lights === 1) return 'Malo toplo svjetlo označava tvoju raniju posjetu.'
   const lastDigit = lights % 10
   const lastTwo = lights % 100
   const few = lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14)
@@ -247,7 +247,7 @@ function QuietRoom() {
   }
 
   return (
-    <section className={side === 'sun' ? 'quiet-room is-day' : 'quiet-room'} aria-label={t('The Quiet Room', 'Tiha soba')}>
+    <section className={side === 'sun' ? 'quiet-room is-day' : 'quiet-room'} aria-label={t('The Quiet Room', 'Mirna soba')}>
       {/* Sun scenes: the photos sit behind the canvas and fade into each other.
           Only loaded once someone picks the sun side. */}
       {side === 'sun' && (

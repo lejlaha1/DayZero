@@ -22,21 +22,21 @@ export const LIMITS = { name: [2, 30], title: [3, 120], body: 5000, reply: 3000,
 export const REPORT_REASONS = [
   {
     id: 'triggering',
-    label: { en: 'Triggering', bs: 'Okida žudnju' },
+    label: { en: 'Triggering', bs: 'Izaziva krizu' },
     hint: {
       en: 'Describes using in detail, or makes it sound tempting.',
-      bs: 'Detaljno opisuje korištenje ili ga čini primamljivim.',
+      bs: 'Detaljno opisuje ovisnost ili je predstavlja kao nešto primamljivo.',
     },
   },
   {
     id: 'inappropriate',
     label: { en: 'Inappropriate or hurtful', bs: 'Neprikladno ili uvredljivo' },
-    hint: { en: 'Insults, shaming, hate or harassment.', bs: 'Uvrede, posramljivanje, mržnja ili uznemiravanje.' },
+    hint: { en: 'Insults, shaming, hate or harassment.', bs: 'Vrijeđanje, sramoćenje, mržnja ili uznemiravanje.' },
   },
   {
     id: 'danger',
     label: { en: 'Someone may be in danger', bs: 'Neko bi mogao biti u opasnosti' },
-    hint: { en: 'Talk of self-harm, or a risk to someone’s safety.', bs: 'Spominje samoozljeđivanje ili rizik za nečiju sigurnost.' },
+    hint: { en: 'Talk of self-harm, or a risk to someone’s safety.', bs: 'Spominje samopovređivanje ili da je nečija sigurnost u pitanju.' },
   },
   {
     id: 'private',
@@ -46,12 +46,12 @@ export const REPORT_REASONS = [
   {
     id: 'spam',
     label: { en: 'Spam or selling', bs: 'Spam ili prodaja' },
-    hint: { en: 'Ads, links or offers that don’t belong here.', bs: 'Reklame, linkovi ili ponude koje ne pripadaju ovdje.' },
+    hint: { en: 'Ads, links or offers that don’t belong here.', bs: 'Reklame, linkovi ili ponude kojima ovdje nije mjesto.' },
   },
   {
     id: 'other',
     label: { en: 'Something else', bs: 'Nešto drugo' },
-    hint: { en: 'Tell us in the note below.', bs: 'Napiši nam u bilješci ispod.' },
+    hint: { en: 'Tell us in the note below.', bs: 'Napiši nam ispod.' },
   },
 ]
 
@@ -187,16 +187,16 @@ export function setHidden(id, hidden) {
 export function friendlyCommunityError(error) {
   const message = error?.message ?? ''
   if (error?.code === '23505' || /duplicate key/i.test(message))
-    return { en: 'That pen name is already taken. Try another.', bs: 'To ime je već zauzeto. Pokušaj s drugim.' }
+    return { en: 'That pen name is already taken. Try another.', bs: 'Taj nadimak je već zauzet. Probaj neki drugi.' }
   if (/fetch|network/i.test(message))
     return {
       en: 'Couldn’t reach DayZero. Check your internet connection.',
-      bs: 'DayZero trenutno nije dostupan. Provjeri internetsku vezu.',
+      bs: 'Ne možemo se povezati s DayZero-om. Provjeri internet.',
     }
   if (/relation .* does not exist|schema cache/i.test(message))
     return {
       en: 'The community isn’t set up yet. (Run the Community part of supabase/schema.sql.)',
       bs: 'Zajednica još nije postavljena. (Pokreni dio Community u supabase/schema.sql.)',
     }
-  return { en: 'Something went wrong. Please try again.', bs: 'Nešto nije u redu. Pokušaj ponovo.' }
+  return { en: 'Something went wrong. Please try again.', bs: 'Nešto je pošlo naopako. Pokušaj opet.' }
 }

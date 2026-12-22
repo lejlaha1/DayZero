@@ -57,16 +57,16 @@ function ReportPanel({ onSend, onCancel }) {
               <Link to="/support">find someone to talk to</Link>.
             </>,
             <>
-              Ako je neko u opasnosti upravo sada, ne čekaj nas: nazovi{' '}
+              Ako je neko u opasnosti baš sada, nemoj čekati nas: zovi{' '}
               <a href={`tel:${emergencyLine.phone}`}>{emergencyLine.phone}</a>. Ako se radi o tebi,{' '}
-              <Link to="/support">pronađi nekoga za razgovor</Link>.
+              <Link to="/support">nađi nekoga s kim možeš razgovarati</Link>.
             </>,
           )}
         </p>
       )}
 
       <label htmlFor={`${id}-note`} className="report-note-label">
-        {t('Anything else we should know? (optional)', 'Još nešto što trebamo znati? (nije obavezno)')}
+        {t('Anything else we should know? (optional)', 'Želiš li nam još nešto reći? (nije obavezno)')}
       </label>
       <textarea
         id={`${id}-note`}
@@ -79,12 +79,12 @@ function ReportPanel({ onSend, onCancel }) {
       <p className="report-private">
         {t(
           'The writer isn’t told who reported it. It will be hidden for you straight away.',
-          'Autor ne saznaje ko je prijavio. Objava će ti odmah biti sakrivena.',
+          'Autor neće saznati ko je prijavio, a ti ovo odmah prestaješ vidjeti.',
         )}
       </p>
       {failed && (
         <p className="error" role="alert">
-          {t('Couldn’t send. Try again.', 'Slanje nije uspjelo. Pokušaj ponovo.')}
+          {t('Couldn’t send. Try again.', 'Nije poslano. Pokušaj opet.')}
         </p>
       )}
       <div className="report-actions">

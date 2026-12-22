@@ -22,23 +22,23 @@ function JourneyHistory({ pastStreaks, currentDays }) {
     <div className="card journey">
       <h2>{t('Your journey so far', 'Tvoj put do sada')}</h2>
       <p className="journey-note">
-        {t("A slip doesn't erase these days. They all still count.", 'Posrtaj ne briše ove dane. Svi se i dalje računaju.')}
+        {t("A slip doesn't erase these days. They all still count.", 'Pad ne briše ove dane. Svaki od njih se i dalje računa.')}
       </p>
       <div className="journey-stats">
         <div>
           <span className="journey-value">{plural(longest)}</span>
           <span className="journey-label">
-            {t('longest streak', 'najduži niz')}
+            {t('longest streak', 'najduže zaredom')}
             {isCurrentLongest ? t(' (this one!)', ' (ovaj!)') : ''}
           </span>
         </div>
         <div>
           <span className="journey-value">{plural(total)}</span>
-          <span className="journey-label">{t('free in total', 'ukupno bez')}</span>
+          <span className="journey-label">{t('free in total', 'sveukupno')}</span>
         </div>
         <div>
           <span className="journey-value">{pastStreaks.length + 1}</span>
-          <span className="journey-label">{t('Day Zeros started', 'započetih Dana nula')}</span>
+          <span className="journey-label">{t('Day Zeros started', 'novih početaka')}</span>
         </div>
       </div>
     </div>
@@ -75,7 +75,7 @@ function ProgressTracker({ profile, onRestart, onEdit }) {
     const confirmed = window.confirm(
       t(
         "Start a new Day Zero? A slip doesn't erase what you've learned. It's part of recovery.",
-        'Započeti novi Dan nula? Posrtaj ne briše ono što je naučeno. To je dio oporavka.',
+        'Krenuti od novog Dana nula? Pad ne briše ništa od naučenog. I to je dio oporavka.',
       ),
     )
     if (confirmed) onRestart()
@@ -89,7 +89,7 @@ function ProgressTracker({ profile, onRestart, onEdit }) {
         </p>
         <div className="time-grid">
           <TimeBox value={time.days} label={word(time.days, ['day', 'days'], ['dan', 'dana', 'dana'], lang)} />
-          <TimeBox value={time.hours} label={word(time.hours, ['hour', 'hours'], ['sat', 'sata', 'sati'], lang)} />
+          <TimeBox value={time.hours} label={word(time.hours, ['hour', 'hours'], ['sahat', 'sahata', 'sahati'], lang)} />
           <TimeBox value={time.minutes} label={word(time.minutes, ['minute', 'minutes'], ['minuta', 'minute', 'minuta'], lang)} />
           <TimeBox value={time.seconds} label={word(time.seconds, ['second', 'seconds'], ['sekunda', 'sekunde', 'sekundi'], lang)} />
         </div>
@@ -108,10 +108,10 @@ function ProgressTracker({ profile, onRestart, onEdit }) {
 
       <div className="actions">
         <button type="button" className="button secondary" onClick={onEdit}>
-          {t('Edit details', 'Uredi podatke')}
+          {t('Edit details', 'Izmijeni podatke')}
         </button>
         <button type="button" className="button secondary" onClick={handleRestart}>
-          {t('I slipped: start a new Day Zero', 'Desio se posrtaj: novi Dan nula')}
+          {t('I slipped: start a new Day Zero', 'Omaklo mi se: krećem ispočetka')}
         </button>
       </div>
     </div>

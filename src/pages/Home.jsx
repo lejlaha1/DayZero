@@ -49,18 +49,18 @@ function Icon({ name }) {
 const HERO_POINTS = [
   {
     icon: 'wave',
-    title: { en: 'Get through cravings', bs: 'Preživi žudnju' },
-    text: { en: 'Tools for the next ten minutes.', bs: 'Alati za narednih deset minuta.' },
+    title: { en: 'Get through cravings', bs: 'Izdrži krizu' },
+    text: { en: 'Tools for the next ten minutes.', bs: 'Pomoć za narednih deset minuta.' },
   },
   {
     icon: 'quiet',
     title: { en: 'Find a quiet moment', bs: 'Pronađi trenutak mira' },
-    text: { en: 'A calm room, no words needed.', bs: 'Mirna soba, bez potrebe za riječima.' },
+    text: { en: 'A calm room, no words needed.', bs: 'Mirna soba u kojoj ne moraš ništa reći.' },
   },
   {
     icon: 'people',
-    title: { en: 'Feel supported', bs: 'Osjeti podršku' },
-    text: { en: 'Real help across Bosnia and Herzegovina.', bs: 'Stvarna pomoć širom Bosne i Hercegovine.' },
+    title: { en: 'Feel supported', bs: 'Pomoć je blizu' },
+    text: { en: 'Real help across Bosnia and Herzegovina.', bs: 'Prava pomoć širom Bosne i Hercegovine.' },
   },
 ]
 
@@ -69,29 +69,29 @@ const EXPLORE = [
     to: '/cravings',
     photo: PHOTOS.cravings,
     tone: 'sage',
-    title: { en: 'Craving Help', bs: 'Pomoć kod žudnje' },
-    text: { en: 'Get through the next few minutes.', bs: 'Prebrodi narednih nekoliko minuta.' },
+    title: { en: 'Craving Help', bs: 'Kad dođe kriza' },
+    text: { en: 'Get through the next few minutes.', bs: 'Izguraj narednih par minuta.' },
   },
   {
     to: '/quiet-room',
     photo: PHOTOS.quiet,
     tone: 'night',
-    title: { en: 'Quiet Room', bs: 'Tiha soba' },
-    text: { en: 'Breathe, rest, and just be.', bs: 'Diši, odmori se i samo budi.' },
+    title: { en: 'Quiet Room', bs: 'Mirna soba' },
+    text: { en: 'Breathe, rest, and just be.', bs: 'Diši, odmori se i samo budi tu.' },
   },
   {
     to: '/experience-room',
     photo: PHOTOS.experience,
     tone: 'dusk',
-    title: { en: 'Experience Room', bs: 'Soba iskustva' },
-    text: { en: 'Practise saying no before it counts.', bs: 'Vježbaj reći „ne” prije nego što zatreba.' },
+    title: { en: 'Experience Room', bs: 'Soba za vježbu' },
+    text: { en: 'Practise saying no before it counts.', bs: 'Uvježbaj kako reći „ne” prije nego što zatreba.' },
   },
   {
     to: '/support',
     photo: PHOTOS.support,
     tone: 'mist',
-    title: { en: 'Find Support', bs: 'Pronađi podršku' },
-    text: { en: 'Helplines, groups and professionals.', bs: 'Linije za pomoć, grupe i stručnjaci.' },
+    title: { en: 'Find Support', bs: 'Pronađi pomoć' },
+    text: { en: 'Helplines, groups and professionals.', bs: 'Telefoni za pomoć, grupe i stručnjaci.' },
   },
 ]
 
@@ -128,7 +128,7 @@ function Home() {
             <p className="hero-lead">
               {t(
                 'Count your days, get through cravings and find real support across Bosnia and Herzegovina, wherever you are on your journey.',
-                'Broji svoje dane, prebrodi žudnju i pronađi stvarnu podršku širom Bosne i Hercegovine, gdje god da se nalaziš na svom putu.',
+                'Broji svoje dane, izdrži krize i pronađi pravu pomoć širom Bosne i Hercegovine, gdje god da se nalaziš na svom putu.',
               )}
             </p>
             <div className="hero-actions">
@@ -183,11 +183,11 @@ function Home() {
         </section>
 
         <section className="setback">
-          <h2>{t('A setback is not starting over.', 'Posrtaj nije početak od nule.')}</h2>
+          <h2>{t('A setback is not starting over.', 'Pad ne znači da počinješ od nule.')}</h2>
           <p>
             {t(
               "Recovery isn't a straight line. DayZero won't judge a bad day. If you slip, you start a new Day Zero, and everything you learned comes with you.",
-              'Oporavak nije prava linija. DayZero neće osuđivati loš dan. Ako posrneš, započinješ novi Dan nula, a sve naučeno ide s tobom.',
+              'Oporavak nije prava linija. DayZero te neće osuđivati zbog lošeg dana. Ako ti se omakne, kreneš od novog Dana nula, a sve naučeno ostaje s tobom.',
             )}
           </p>
         </section>

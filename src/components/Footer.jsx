@@ -19,7 +19,7 @@ function Footer() {
             {talk}, free and anonymous.
           </>,
           <>
-            U hitnom slučaju nazovi Hitnu pomoć na {emergency}. Ako želiš s nekim razgovarati:{' '}
+            U hitnom slučaju zovi Hitnu pomoć na {emergency}. Ako ti treba neko za razgovor:{' '}
             <strong>{talkLine.name}</strong> {talk}, besplatno i anonimno.
           </>,
         )}
@@ -27,7 +27,7 @@ function Footer() {
       <p className="privacy-note">
         {t(
           'Craving help, the Quiet Room and support work without an account. Your progress is kept privately in your own account.',
-          'Pomoć kod žudnje, Tiha soba i podrška rade bez računa. Tvoj napredak se čuva privatno, u tvom računu.',
+          'Pomoć kad dođe kriza, Mirna soba i kontakti za pomoć rade bez računa. Tvoj napredak se čuva privatno, na tvom računu.',
         )}
       </p>
     </footer>

@@ -35,7 +35,7 @@ function SetupForm({ initialProfile, onSave, onCancel }) {
       return
     }
     if (Number(dailyCost) < 0) {
-      setError(t('Daily spending cannot be negative.', 'Dnevna potrošnja ne može biti negativna.'))
+      setError(t('Daily spending cannot be negative.', 'Iznos ne može biti manji od nule.'))
       return
     }
 
@@ -49,15 +49,15 @@ function SetupForm({ initialProfile, onSave, onCancel }) {
         <ul>
           <li>
             <strong>{t('Every day', 'Svaki dan')}</strong>
-            <span>{t('A live count of your time free, down to the minute.', 'Brojanje vremena bez ovisnosti uživo, do minute.')}</span>
+            <span>{t('A live count of your time free, down to the minute.', 'Brojač koji ide uživo, do minute.')}</span>
           </li>
           <li>
-            <strong>{t('Money kept', 'Sačuvan novac')}</strong>
-            <span>{t('What you would have spent, added up day by day.', 'Ono što bi otišlo na to, sabrano dan po dan.')}</span>
+            <strong>{t('Money kept', 'Ušteđen novac')}</strong>
+            <span>{t('What you would have spent, added up day by day.', 'Novac koji bi inače otišao na to, sabran dan po dan.')}</span>
           </li>
           <li>
-            <strong>{t('Milestones', 'Prekretnice')}</strong>
-            <span>{t('Small markers along the way, from day one onward.', 'Male oznake na putu, od prvog dana nadalje.')}</span>
+            <strong>{t('Milestones', 'Mali ciljevi')}</strong>
+            <span>{t('Small markers along the way, from day one onward.', 'Mali koraci na putu, od prvog dana pa nadalje.')}</span>
           </li>
         </ul>
         <p className="setup-private">
@@ -78,7 +78,7 @@ function SetupForm({ initialProfile, onSave, onCancel }) {
         </div>
 
         <div className="field">
-          <label htmlFor="start-date">{t('When did you stop?', 'Kada je počeo tvoj Dan nula?')}</label>
+          <label htmlFor="start-date">{t('When did you stop?', 'Od kada si bez toga?')}</label>
           <input
             id="start-date"
             type="datetime-local"
@@ -86,11 +86,11 @@ function SetupForm({ initialProfile, onSave, onCancel }) {
             max={toDateTimeInputValue(new Date())}
             onChange={(event) => setStartDate(event.target.value)}
           />
-          <p className="field-hint">{t('A guess is fine. You can change it later.', 'Procjena je sasvim u redu. Možeš je kasnije promijeniti.')}</p>
+          <p className="field-hint">{t('A guess is fine. You can change it later.', 'Ne mora biti tačno. Možeš kasnije promijeniti.')}</p>
         </div>
 
         <div className="field">
-          <label htmlFor="daily-cost">{t('How much did you spend per day?', 'Koliko je otprilike išlo na to dnevno?')}</label>
+          <label htmlFor="daily-cost">{t('How much did you spend per day?', 'Koliko je novca dnevno otprilike odlazilo na to?')}</label>
           <div className="input-with-unit">
             <input
               id="daily-cost"
@@ -102,7 +102,7 @@ function SetupForm({ initialProfile, onSave, onCancel }) {
             />
             <span>{CURRENCY}</span>
           </div>
-          <p className="field-hint">{t("Used to show how much money you've saved.", 'Koristi se da pokaže koliko je novca ušteđeno.')}</p>
+          <p className="field-hint">{t("Used to show how much money you've saved.", 'Na osnovu toga računamo ušteđeni novac.')}</p>
         </div>
 
         {error && <p className="error">{error}</p>}

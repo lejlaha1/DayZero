@@ -25,7 +25,7 @@ function ResetPassword() {
         <p className="subtitle">
           {t(
             'Reset links only work once and for a short time.',
-            'Linkovi za novu lozinku rade samo jednom i kratko vrijeme.',
+            'Link za novu lozinku radi samo jednom i samo kratko vrijeme.',
           )}{' '}
           <Link to="/account">{t('Ask for a new one', 'Zatraži novi')}</Link>
         </p>
@@ -45,7 +45,7 @@ function ResetPassword() {
       await updatePassword(password)
       navigate('/account')
     } catch {
-      setError(t('Couldn’t save the new password. Please try again.', 'Nova lozinka nije sačuvana. Pokušaj ponovo.'))
+      setError(t('Couldn’t save the new password. Please try again.', 'Nova lozinka nije sačuvana. Pokušaj opet.'))
       setBusy(false)
     }
   }
@@ -77,7 +77,7 @@ function ResetPassword() {
           </p>
         )}
         <button type="submit" className="button account-submit" disabled={busy}>
-          {busy ? t('Saving…', 'Spremam…') : t('Save new password', 'Sačuvaj novu lozinku')}
+          {busy ? t('Saving…', 'Čuvam…') : t('Save new password', 'Sačuvaj novu lozinku')}
         </button>
       </form>
     </section>

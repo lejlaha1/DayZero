@@ -28,8 +28,8 @@ function CrisisNote() {
           or <Link to="/support">find someone to talk to</Link>.
         </>,
         <>
-          Teško ti je upravo sada? Ne čekaj odgovor ovdje. <Link to="/cravings">Potraži pomoć kod žudnje</Link> ili{' '}
-          <Link to="/support">pronađi nekoga za razgovor</Link>.
+          Baš ti je teško u ovom trenutku? Nemoj čekati odgovor ovdje. <Link to="/cravings">Potraži pomoć kad dođe kriza</Link> ili{' '}
+          <Link to="/support">nađi nekoga s kim možeš razgovarati</Link>.
         </>,
       )}
     </p>
@@ -49,11 +49,11 @@ function Composer({ onPosted, onCancel }) {
     event.preventDefault()
     setError('')
     if (title.trim().length < LIMITS.title[0]) {
-      setError(t('Give your post a short title.', 'Daj objavi kratak naslov.'))
+      setError(t('Give your post a short title.', 'Dodaj kratak naslov.'))
       return
     }
     if (!body.trim()) {
-      setError(t('Write a few words before posting.', 'Napiši nekoliko riječi prije objave.'))
+      setError(t('Write a few words before posting.', 'Napiši nešto prije nego što objaviš.'))
       return
     }
     setBusy(true)
@@ -81,7 +81,7 @@ function Composer({ onPosted, onCancel }) {
       </p>
 
       <fieldset className="composer-kinds">
-        <legend>{t('What are you sharing?', 'Šta dijeliš?')}</legend>
+        <legend>{t('What are you sharing?', 'O čemu pišeš?')}</legend>
         {POST_KINDS.map((option) => (
           <button
             key={option.id}
@@ -105,17 +105,17 @@ function Composer({ onPosted, onCancel }) {
         placeholder={t(
           {
             experience: { en: 'e.g. My first weekend without drinking', bs: 'npr. Moj prvi vikend bez alkohola' },
-            advice: { en: 'e.g. What helps me when a craving hits at night', bs: 'npr. Šta mi pomaže kad žudnja dođe noću' },
-            journey: { en: 'e.g. Three months in: what changed', bs: 'npr. Tri mjeseca kasnije: šta se promijenilo' },
+            advice: { en: 'e.g. What helps me when a craving hits at night', bs: 'npr. Šta mi pomaže kad me noću uhvati kriza' },
+            journey: { en: 'e.g. Three months in: what changed', bs: 'npr. Tri mjeseca poslije: šta se promijenilo' },
             question: {
               en: 'e.g. How do you handle friends who still smoke?',
-              bs: 'npr. Kako se nosite s prijateljima koji još puše?',
+              bs: 'npr. Kako izlazite na kraj s prijateljima koji još puše?',
             },
           }[kind],
         )}
       />
 
-      <label htmlFor="post-body">{t('Your words', 'Tvoje riječi')}</label>
+      <label htmlFor="post-body">{t('Your words', 'Tekst')}</label>
       <textarea
         id="post-body"
         rows={8}
@@ -127,7 +127,7 @@ function Composer({ onPosted, onCancel }) {
         {body.length}/{LIMITS.body} ·{' '}
         {t(
           'Please leave out real names, places and anything that could identify you or others.',
-          'Molimo izostavi prava imena, mjesta i sve što bi moglo otkriti tebe ili druge.',
+          'Nemoj pisati prava imena, mjesta ni bilo šta po čemu bi se moglo prepoznati tebe ili nekog drugog.',
         )}
       </p>
 
@@ -174,7 +174,7 @@ function JoinPrompt() {
           <Link to="/account">Choose a pen name</Link> to start posting. You can also share your progress there.
         </>,
         <>
-          <Link to="/account">Odaberi nadimak</Link> da počneš objavljivati. Tamo možeš podijeliti i svoj napredak.
+          <Link to="/account">Odaberi nadimak</Link> pa možeš početi pisati. Tamo možeš podijeliti i svoj napredak.
         </>,
       )}
     </p>
@@ -242,7 +242,7 @@ function Community() {
         <p className="subtitle">
           {t(
             'The Community needs accounts to be connected, and they aren’t yet.',
-            'Zajednica treba povezane račune, a oni još nisu uključeni.',
+            'Za Zajednicu su potrebni računi, a oni još nisu uključeni.',
           )}
         </p>
       </section>
@@ -253,11 +253,11 @@ function Community() {
 
   return (
     <section className="page community">
-      <h1>{t('You’re not alone.', 'Ima nas još.')}</h1>
+      <h1>{t('You’re not alone.', 'Nismo sami u ovome.')}</h1>
       <p className="subtitle">
         {t(
           'Experiences, advice and journeys from people walking the same road. Read freely, share when you’re ready.',
-          'Iskustva, savjeti i putevi ljudi koji idu istim putem. Čitaj slobodno, a podijeli kad osjetiš da je vrijeme.',
+          'Iskustva i savjeti ljudi koji prolaze kroz isto. Čitaj slobodno, a javi se kad osjetiš da je vrijeme.',
         )}
       </p>
 
@@ -297,14 +297,14 @@ function Community() {
           {t(error)}
         </p>
       )}
-      {!error && posts === null && <p className="no-results">{t('Loading…', 'Učitavanje…')}</p>}
+      {!error && posts === null && <p className="no-results">{t('Loading…', 'Učitava se…')}</p>}
       {posts?.length === 0 && (
         <p className="no-results">
-          {t('Nothing here yet.', 'Ovdje još nema ničega.')}{' '}
+          {t('Nothing here yet.', 'Ovdje još ništa nema.')}{' '}
           {canPost
             ? t(
                 'Your words could be the first someone reads tonight.',
-                'Tvoje riječi bi mogle biti prve koje neko pročita večeras.',
+                'Možda baš tvoje riječi neko večeras prve pročita.',
               )
             : ''}
         </p>

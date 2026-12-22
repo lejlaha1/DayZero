@@ -18,11 +18,11 @@ function SharePrompt() {
     return (
       <div className="card share-prompt">
         <p>
-          {t('Shared in the Community as', 'Podijeljeno u Zajednici kao')} <strong>{communityProfile.display_name}</strong>:{' '}
+          {t('Shared in the Community as', 'U Zajednici dijeliš kao')} <strong>{communityProfile.display_name}</strong>:{' '}
           <JourneyBadge journey={communityProfile.journey} detailed />
         </p>
         <p className="share-prompt-links">
-          <Link to="/community">{t('Visit the Community', 'Posjeti Zajednicu')}</Link> ·{' '}
+          <Link to="/community">{t('Visit the Community', 'Idi u Zajednicu')}</Link> ·{' '}
           <Link to="/account">{t('Stop sharing', 'Prestani dijeliti')}</Link>
         </p>
       </div>
@@ -30,11 +30,11 @@ function SharePrompt() {
 
   return (
     <div className="card share-prompt">
-      <h2>{t('Share your journey', 'Podijeli svoj put')}</h2>
+      <h2>{t('Share your journey', 'Podijeli svoj napredak')}</h2>
       <p>
         {t(
           'Your progress is only visible to you. If you like, you can show it next to a pen name in the Community, to encourage others and be encouraged.',
-          'Tvoj napredak vidiš samo ti. Ako želiš, možeš ga prikazati pored nadimka u Zajednici, da ohrabriš druge i dobiješ podršku.',
+          'Tvoj napredak vidiš samo ti. Ako želiš, možeš ga pokazati pored nadimka u Zajednici, da ohrabriš druge i da oni ohrabre tebe.',
         )}
       </p>
       <Link to="/account" className="button secondary">
@@ -52,7 +52,7 @@ function ProgressGate() {
     <section className="page page--centered">
       <h1>{t('Start your Day Zero.', 'Započni svoj Dan nula.')}</h1>
       <p className="subtitle">
-        {t('Count every day, kept privately in your own account.', 'Broji svaki dan, privatno sačuvan u tvom računu.')}
+        {t('Count every day, kept privately in your own account.', 'Broji svaki dan, a sve ostaje privatno na tvom računu.')}
       </p>
       <div className="card share-prompt">
         {accountsEnabled ? (
@@ -60,7 +60,7 @@ function ProgressGate() {
             <p>
               {t(
                 'Your progress is kept with your account, so it stays yours and follows you to any device. If you like, you can also show it in the Community.',
-                'Tvoj napredak čuva se u tvom računu, pa ostaje tvoj i prati te na svakom uređaju. Ako želiš, možeš ga prikazati i u Zajednici.',
+                'Tvoj napredak čuva se na tvom računu, pa je samo tvoj i dostupan ti je na svakom uređaju. Ako želiš, možeš ga pokazati i u Zajednici.',
               )}
             </p>
             <Link to="/account" className="button">
@@ -111,19 +111,19 @@ function ProgressTracking() {
   }
 
   // The heading follows what the person is doing: starting, editing, or looking at their progress.
-  let title = t('Every day counts.', 'Svaki dan se računa.')
-  let subtitle = t('Your progress, counted quietly.', 'Tvoj napredak, tiho izbrojan.')
+  let title = t('Every day counts.', 'Svaki dan je važan.')
+  let subtitle = t('Your progress, counted quietly.', 'Tvoj napredak, dan po dan.')
   if (!profile) {
     title = t('Start your Day Zero.', 'Započni svoj Dan nula.')
     subtitle = t(
       'Tell us a little, and DayZero will count every day with you.',
-      'Reci nam nešto malo, a DayZero će brojati svaki dan s tobom.',
+      'Odgovori na par pitanja, a DayZero će s tobom brojati svaki dan.',
     )
   } else if (isEditing) {
-    title = t('Edit your journey.', 'Uredi svoj put.')
+    title = t('Edit your journey.', 'Izmijeni podatke.')
     subtitle = t(
       'Change anything here. Your days are counted from the new start time.',
-      'Ovdje možeš promijeniti bilo šta. Dani se broje od novog vremena početka.',
+      'Ovdje možeš promijeniti šta god hoćeš. Dani se broje od novog početka.',
     )
   }
 

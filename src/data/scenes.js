@@ -12,7 +12,7 @@ export const scenes = [
   {
     id: 'birthday',
     title: { en: "A friend's birthday", bs: 'Prijateljičin rođendan' },
-    teaser: { en: '"Just one, come on."', bs: '„Samo jedno, hajde.”' },
+    teaser: { en: '"Just one, come on."', bs: '„Ma hajde, samo jedno.”' },
     level: 1,
     mood: { bg: '#f3e7d6', ink: '#6e5330', accent: '#c9a36b' },
     steps: [
@@ -21,14 +21,14 @@ export const scenes = [
         action: { en: 'holding something out to you', bs: 'pruža ti nešto' },
         line: {
           en: "You're not still doing that thing, are you? It's my birthday!",
-          bs: 'Ne držiš se valjda još uvijek onoga? Rođendan mi je!',
+          bs: 'Ma nemoj mi reći da još paziš? Rođendan mi je!',
         },
         options: [
           {
-            text: { en: "I'm good, thanks.", bs: 'Ne, hvala, dobro mi je.' },
+            text: { en: "I'm good, thanks.", bs: 'Hvala, ne treba.' },
             reflection: {
               en: "Short answers are hard to argue with. You don't owe anyone a reason.",
-              bs: 'S kratkim odgovorima se teško raspravljati. Nikome ne duguješ razlog.',
+              bs: 'S kratkim odgovorom se teško raspravljati. Nikome ne moraš objašnjavati zašto.',
             },
           },
           {
@@ -38,14 +38,14 @@ export const scenes = [
             },
             reflection: {
               en: 'Being open can make people respect it, and it says this matters to you.',
-              bs: 'Otvorenost često izazove poštovanje, i pokazuje da ti je ovo važno.',
+              bs: 'Iskrenost ljudi često poštuju, a i pokazuje da ti je ovo važno.',
             },
           },
           {
             text: { en: "I'm driving tonight.", bs: 'Večeras vozim.' },
             reflection: {
               en: "Excuses work once, but people may ask again next time. That's okay, it buys you tonight.",
-              bs: 'Izgovor upali jednom, ali ljudi mogu pitati ponovo sljedeći put. To je u redu, bar ti olakša večeras.',
+              bs: 'Izgovor upali jednom, ali sljedeći put mogu opet pitati. Nema veze, večeras ti je bar lahše.',
             },
           },
         ],
@@ -55,7 +55,7 @@ export const scenes = [
         action: { en: 'laughing', bs: 'smije se' },
         line: {
           en: "One won't kill you. Everyone's having one.",
-          bs: 'Jedno ti neće naškoditi. Svi uzimaju po jedno.',
+          bs: 'Od jednog ti neće ništa biti. Svi su uzeli po jedno.',
         },
         options: [
           {
@@ -65,21 +65,21 @@ export const scenes = [
             },
             reflection: {
               en: 'Saying no to the thing and yes to the person keeps the friendship warm.',
-              bs: 'Kad kažeš „ne” stvari, a „da” osobi, prijateljstvo ostaje toplo.',
+              bs: 'Kad kažeš „ne” ponudi, a „da” društvu, prijateljstvo ostaje toplo.',
             },
           },
           {
-            text: { en: 'Can I get a soda instead?', bs: 'Može li mi radije sok?' },
+            text: { en: 'Can I get a soda instead?', bs: 'Može meni jedan sok?' },
             reflection: {
               en: 'Something in your hand often ends the questions on its own.',
-              bs: 'Kad imaš nešto u ruci, pitanja često prestanu sama od sebe.',
+              bs: 'Kad imaš nešto u ruci, ljudi obično prestanu nuditi.',
             },
           },
           {
-            text: { en: "I'm going to step outside for a minute.", bs: 'Izaći ću na minut napolje.' },
+            text: { en: "I'm going to step outside for a minute.", bs: 'Izaći ću malo vani.' },
             reflection: {
               en: 'Leaving the moment is a real skill, not a failure. You can always come back.',
-              bs: 'Udaljiti se iz trenutka je prava vještina, a ne neuspjeh. Uvijek se možeš vratiti.',
+              bs: 'Skloniti se na trenutak je vještina, a ne poraz. Uvijek se možeš vratiti.',
             },
           },
         ],
@@ -95,54 +95,54 @@ export const scenes = [
     steps: [
       {
         speaker: 'Amra',
-        action: { en: 'after hearing your news', bs: 'nakon što je čula tvoju vijest' },
+        action: { en: 'after hearing your news', bs: 'kad je čula tvoju vijest' },
         line: {
           en: 'You got it?! We have to celebrate tonight, just like old times!',
-          bs: 'Uspjelo ti je?! Moramo večeras proslaviti, baš kao u stara vremena!',
+          bs: 'Uspjelo ti je?! Ovo se mora proslaviti večeras, kao u stara vremena!',
         },
         options: [
           {
             text: {
               en: "Yes! Let's celebrate. Dinner's on me.",
-              bs: 'Da! Hajde da proslavimo. Večera je na meni.',
+              bs: 'Hajmo! Večera je na meni.',
             },
             reflection: {
               en: "You can say yes to the celebration and still choose how it looks. Suggesting the plan yourself means it fits the person you're becoming.",
-              bs: 'Možeš reći „da” proslavi i opet birati kako će izgledati. Kad plan predložiš ti, on odgovara osobi koja postaješ.',
+              bs: 'Možeš reći „da” slavlju i opet birati kako će izgledati. Kad plan predložiš ti, on liči na osobu kakva postaješ.',
             },
           },
           {
-            text: { en: "I'd love to, but I celebrate differently now.", bs: 'Rado, ali sada slavim drugačije.' },
+            text: { en: "I'd love to, but I celebrate differently now.", bs: 'Može, ali ja sada slavim malo drugačije.' },
             reflection: {
               en: "Good news is worth marking. Saying it like this is honest, and it doesn't turn the moment into a big talk.",
-              bs: 'Dobre vijesti vrijedi obilježiti. Ovako rečeno je iskreno, a trenutak se ne pretvara u veliki razgovor.',
+              bs: 'Dobre vijesti treba obilježiti. Ovo je iskreno, a od trenutka ne pravi veliku priču.',
             },
           },
           {
             text: { en: 'Sure, just like old times.', bs: 'Važi, kao u stara vremena.' },
             reflection: {
               en: 'Happy moments can pull you back to old habits as strongly as hard ones. Noticing that pull is the first step. What would celebrating look like without it?',
-              bs: 'Sretni trenuci te mogu vratiti starim navikama jednako snažno kao i teški. Primijetiti tu privlačnost je prvi korak. Kako bi izgledalo slavlje bez toga?',
+              bs: 'Lijepi trenuci te mogu vratiti starim navikama jednako kao i teški. Primijetiti to je prvi korak. Kako bi izgledalo slavlje bez toga?',
             },
           },
         ],
       },
       {
-        speaker: { en: 'Your own mind', bs: 'Tvoj um' },
+        speaker: { en: 'Your own mind', bs: 'Glas u tvojoj glavi' },
         action: { en: 'later, on your own', bs: 'kasnije, nasamo' },
         line: {
           en: "You deserve it. One night won't undo anything.",
-          bs: 'Zaslužuješ. Jedna noć neće ništa pokvariti.',
+          bs: 'Zaslužuješ to. Jedna noć neće ništa pokvariti.',
         },
         options: [
           {
             text: {
               en: 'I do deserve something. Just not something that costs me tomorrow.',
-              bs: 'Zaslužujem nešto. Samo ne nešto što će me sutra koštati.',
+              bs: 'Zaslužujem nagradu. Samo ne onu koja će me sutra koštati.',
             },
             reflection: {
               en: 'Keep the reward, change what it is. Waking up proud tomorrow is part of the celebration.',
-              bs: 'Zadrži nagradu, promijeni šta je ona. Buđenje s ponosom sutra je dio proslave.',
+              bs: 'Nagradu zadrži, samo je promijeni. I jutro bez kajanja je dio slavlja.',
             },
           },
           {
@@ -152,17 +152,17 @@ export const scenes = [
             },
             reflection: {
               en: 'Sharing good news with someone who cares makes it last longer, and keeps you from being alone with the urge.',
-              bs: 'Kad dobre vijesti podijeliš s nekim kome je stalo, radost traje duže i ne ostaješ nasamo s porivom.',
+              bs: 'Kad dobre vijesti podijeliš s nekim kome je stalo, radost traje duže, a ti nisi nasamo s krizom.',
             },
           },
           {
             text: {
               en: "I'll write down what I'm proud of today.",
-              bs: 'Zapisaću sve čime se danas mogu pohvaliti.',
+              bs: 'Zapisat ću sve čime se danas mogu pohvaliti.',
             },
             reflection: {
               en: "You got here partly because of the days you didn't give in. That's worth remembering tonight.",
-              bs: 'Ovaj uspjeh dijelom duguješ i danima u kojima je žudnja izgubila. Vrijedi se toga sjetiti večeras.',
+              bs: 'Ovaj uspjeh duguješ i danima u kojima je kriza izgubila. Vrijedi se toga sjetiti večeras.',
             },
           },
         ],
@@ -177,28 +177,28 @@ export const scenes = [
     mood: { bg: '#dde4ec', ink: '#3f5266', accent: '#8ea3ba' },
     steps: [
       {
-        speaker: { en: 'Your own mind', bs: 'Tvoj um' },
+        speaker: { en: 'Your own mind', bs: 'Glas u tvojoj glavi' },
         action: { en: 'on the way home', bs: 'na putu kući' },
         line: {
           en: "You've earned it. Today was awful. Nobody would even know.",
-          bs: 'Ovo ti pripada. Dan je bio užasan. Niko ne bi ni saznao.',
+          bs: 'Imaš pravo na ovo. Dan je bio užasan. Niko ne bi ni saznao.',
         },
         options: [
           {
-            text: { en: 'I have earned something: a shower and food.', bs: 'Nešto mi i pripada: tuš i hrana.' },
+            text: { en: 'I have earned something: a shower and food.', bs: 'Imam pravo na nešto: tuš i dobru večeru.' },
             reflection: {
               en: 'Swapping the reward, not skipping it, makes tired evenings easier.',
-              bs: 'Kad nagradu zamijeniš, a ne odustaneš od nje, umorne večeri postaju lakše.',
+              bs: 'Kad nagradu zamijeniš, a ne odustaneš od nje, umorne večeri postaju lahše.',
             },
           },
           {
             text: {
               en: "I'll text someone before I decide anything.",
-              bs: 'Poslaću nekome poruku prije nego što išta odlučim.',
+              bs: 'Poslat ću nekome poruku prije nego što išta odlučim.',
             },
             reflection: {
               en: 'Reaching out puts a pause between the urge and the action. Pauses are where cravings fade.',
-              bs: 'Kad se nekome javiš, napraviš pauzu između poriva i djela. U pauzama žudnja splasne.',
+              bs: 'Kad se nekome javiš, napraviš razmak između želje i djela. U tom razmaku kriza splasne.',
             },
           },
           {
@@ -211,32 +211,32 @@ export const scenes = [
         ],
       },
       {
-        speaker: { en: 'Your own mind', bs: 'Tvoj um' },
-        action: { en: 'an hour later', bs: 'sat kasnije' },
-        line: { en: "It's still there. Maybe it won't go away.", bs: 'Još je tu. Možda neće proći.' },
+        speaker: { en: 'Your own mind', bs: 'Glas u tvojoj glavi' },
+        action: { en: 'an hour later', bs: 'sahat kasnije' },
+        line: { en: "It's still there. Maybe it won't go away.", bs: 'Još je tu. Možda neće ni proći.' },
         options: [
           {
             text: {
               en: "Cravings peak and pass. I'll wait 10 minutes.",
-              bs: 'Žudnja dostigne vrhunac i prođe. Sačekaću 10 minuta.',
+              bs: 'Kriza dođe do vrhunca i prođe. Sačekat ću 10 minuta.',
             },
             reflection: {
               en: 'Most cravings fade within minutes. Waiting is doing something.',
-              bs: 'Većina žudnji splasne za nekoliko minuta. Čekati znači nešto činiti.',
+              bs: 'Većina kriza splasne za par minuta. I čekanje je nešto što radiš.',
             },
           },
           {
-            text: { en: "I'll go to the Quiet Room for a bit.", bs: 'Otići ću malo u Tihu sobu.' },
+            text: { en: "I'll go to the Quiet Room for a bit.", bs: 'Otići ću malo u Mirnu sobu.' },
             reflection: {
               en: "You don't have to fight it alone or out loud. Sitting with it counts.",
-              bs: 'Ne moraš se boriti s tim nasamo ni naglas. I samo biti s tim se računa.',
+              bs: 'Ne moraš se s tim boriti. I samo da izdržiš, računa se.',
             },
           },
           {
             text: { en: "I'll go to bed early.", bs: 'Leći ću ranije.' },
             reflection: {
               en: 'Sleep resets a lot. Tomorrow-you will thank you.',
-              bs: 'San mnogo toga osvježi. Sutrašnje jutro će ti biti lakše.',
+              bs: 'San mnogo toga popravi. Ujutro će ti biti lahše.',
             },
           },
         ],
@@ -246,40 +246,40 @@ export const scenes = [
   {
     id: 'old-spot',
     title: { en: 'The old spot', bs: 'Staro mjesto' },
-    teaser: { en: 'Walking past where you used to go.', bs: 'Put vodi pored starog mjesta.' },
+    teaser: { en: 'Walking past where you used to go.', bs: 'Put te vodi pored starog mjesta.' },
     level: 2,
     mood: { bg: '#e3e1eb', ink: '#4b4761', accent: '#a19bbe' },
     steps: [
       {
-        speaker: { en: 'Your own mind', bs: 'Tvoj um' },
-        action: { en: 'passing the place you used to go', bs: 'u prolazu pored starog mjesta' },
+        speaker: { en: 'Your own mind', bs: 'Glas u tvojoj glavi' },
+        action: { en: 'passing the place you used to go', bs: 'dok prolaziš pored starog mjesta' },
         line: {
           en: "It's right there. You know exactly how it would feel.",
-          bs: 'Odmah je tu. Tačno znaš kakav bi to osjećaj bio.',
+          bs: 'Eno ga, odmah tu. Znaš tačno kakav bi to osjećaj bio.',
         },
         options: [
           {
-            text: { en: 'Keep walking and cross the street.', bs: 'Nastavi hodati i pređi ulicu.' },
+            text: { en: 'Keep walking and cross the street.', bs: 'Nastavi dalje i pređi na drugu stranu.' },
             reflection: {
               en: 'Distance is one of the simplest tools there is. Every step away makes the next one easier.',
-              bs: 'Udaljenost je jedan od najjednostavnijih alata. Svaki korak dalje olakšava sljedeći.',
+              bs: 'Razmak je jedan od najjednostavnijih alata. Svaki korak dalje čini sljedeći lahšim.',
             },
           },
           {
             text: {
               en: 'That feeling never lasted. The mornings after did.',
-              bs: 'Taj osjećaj nikad nije trajao. Jutra poslije jesu.',
+              bs: 'Taj osjećaj nikad ne traje. Jutra poslije traju.',
             },
             reflection: {
               en: 'Memory likes to keep the good part and drop the rest. Remembering the whole story weakens the pull.',
-              bs: 'Sjećanje voli zadržati lijepi dio i izbaciti ostatak. Kad se sjetiš cijele priče, privlačnost slabi.',
+              bs: 'Sjećanje voli zadržati lijepo, a ostalo zaboraviti. Kad se sjetiš cijele priče, privlačnost slabi.',
             },
           },
           {
-            text: { en: "I'll just stand here for a second.", bs: 'Samo ću malo stati ovdje.' },
+            text: { en: "I'll just stand here for a second.", bs: 'Samo ću malo zastati.' },
             reflection: {
               en: "Lingering gives the craving time to grow. It's worth noticing, without blame. Next time, try planning a route that doesn't pass this way.",
-              bs: 'Zadržavanje daje žudnji vremena da raste. Vrijedi to primijetiti, bez krivice. Sljedeći put pokušaj isplanirati put koji ne vodi ovuda.',
+              bs: 'Kad zastaneš, kriza dobije vremena da naraste. Primijeti to, bez krivice. Sljedeći put probaj ići putem koji ne vodi ovuda.',
             },
           },
         ],
@@ -289,13 +289,13 @@ export const scenes = [
         action: { en: 'waving from the doorway', bs: 'maše s vrata' },
         line: {
           en: 'Hey, long time no see! Come in for a minute, just to say hi.',
-          bs: 'Hej, dugo se nismo vidjeli! Uđi na minut, samo da se pozdravimo.',
+          bs: 'Ooo, gdje si, nema te nigdje! Uđi na minutu, samo da se pozdravimo.',
         },
         options: [
           {
             text: {
               en: "Good to see you! Can't stop, I'm on my way somewhere.",
-              bs: 'Drago mi je što te vidim! Ne mogu stati, žurim negdje.',
+              bs: 'Drago mi je da te vidim! Ne mogu sad, žurim.',
             },
             reflection: {
               en: "Friendly and short. You don't need to explain where you're going or why.",
@@ -305,21 +305,21 @@ export const scenes = [
           {
             text: {
               en: "I don't come here anymore, but let's grab a coffee sometime.",
-              bs: 'Ne dolazim više ovdje, ali hajmo nekad na kafu.',
+              bs: 'Ne dolazim više ovdje, ali hajmo nekad na kahvu.',
             },
             reflection: {
               en: "You can keep the person without the place. If they're a real friend, they'll meet you somewhere else.",
-              bs: 'Možeš zadržati osobu bez mjesta. Ako je pravi prijatelj, naći će se s tobom negdje drugdje.',
+              bs: 'Možeš zadržati čovjeka, a izbjeći mjesto. Ako je pravi prijatelj, naći ćete se negdje drugo.',
             },
           },
           {
             text: {
               en: "I'll text someone I trust before I decide.",
-              bs: 'Poslaću poruku nekome kome vjerujem prije nego što odlučim.',
+              bs: 'Poslat ću poruku nekome kome vjerujem prije nego što odlučim.',
             },
             reflection: {
               en: "Putting one message between you and the door gives you time. Cravings tied to a place usually fade once you've left it.",
-              bs: 'Jedna poruka između tebe i vrata daje ti vremena. Žudnja vezana za mjesto obično splasne čim odeš.',
+              bs: 'Jedna poruka prije ulaska daje ti vremena. Kriza vezana za mjesto obično splasne čim odeš.',
             },
           },
         ],
@@ -328,8 +328,8 @@ export const scenes = [
   },
   {
     id: 'payday',
-    title: { en: 'Payday', bs: 'Dan plate' },
-    teaser: { en: "It's one tap away.", bs: 'Samo jedan klik dalje.' },
+    title: { en: 'Payday', bs: 'Plata je legla' },
+    teaser: { en: "It's one tap away.", bs: 'Sve je na jedan klik.' },
     level: 3,
     mood: { bg: '#e3e4e0', ink: '#454b48', accent: '#9aa29c' },
     steps: [
@@ -359,35 +359,35 @@ export const scenes = [
             text: { en: "I'll just look, I won't play.", bs: 'Samo ću pogledati, neću igrati.' },
             reflection: {
               en: "Looking is often how it starts. It's worth noticing that pull without judging it.",
-              bs: 'Gledanje je često način na koji sve počne. Vrijedi primijetiti tu privlačnost, bez osuđivanja.',
+              bs: 'Često sve počne baš od „samo gledanja”. Primijeti tu privlačnost, bez osuđivanja.',
             },
           },
         ],
       },
       {
         speaker: { en: 'A friend', bs: 'Prijatelj' },
-        action: { en: 'in a group chat', bs: 'u grupnom chatu' },
+        action: { en: 'in a group chat', bs: 'u grupi na Viberu' },
         line: {
           en: "Big game tonight, everyone's putting something on it. You in?",
-          bs: 'Večeras velika utakmica, svi nešto stavljaju. Ulaziš li i ti?',
+          bs: 'Večeras je velika utakmica, svi nešto stavljamo. Jesi li i ti unutra?',
         },
         options: [
           {
-            text: { en: "I'm in for watching, not betting.", bs: 'Ja sam za gledanje, ne za klađenje.' },
+            text: { en: "I'm in for watching, not betting.", bs: 'Ja ću gledati, ali ne igram.' },
             reflection: {
               en: 'You can keep the fun and the people, and drop the part that hurts.',
               bs: 'Možeš zadržati zabavu i društvo, a izbaciti dio koji boli.',
             },
           },
           {
-            text: { en: 'Not this time.', bs: 'Ovaj put ne.' },
+            text: { en: 'Not this time.', bs: 'Ovaj put preskačem.' },
             reflection: { en: 'Three words. No explanation needed.', bs: 'Tri riječi. Bez objašnjenja.' },
           },
           {
-            text: { en: 'Leave the chat for tonight.', bs: 'Izađi iz chata za večeras.' },
+            text: { en: 'Leave the chat for tonight.', bs: 'Isključi grupu za večeras.' },
             reflection: {
               en: 'Protecting your evening is allowed. Real friends will still be there tomorrow.',
-              bs: 'Smiješ zaštititi svoje veče. Pravi prijatelji će i sutra biti tu.',
+              bs: 'Imaš pravo sačuvati svoje veče. Pravi prijatelji bit će tu i sutra.',
             },
           },
         ],
@@ -412,48 +412,48 @@ export const scenes = [
           {
             text: {
               en: "I don't want to fight. Can we take ten minutes and come back to this?",
-              bs: 'Ne želim se svađati. Možemo li napraviti pauzu od deset minuta pa se vratiti na ovo?',
+              bs: 'Neću da se svađamo. Možemo li stati na deset minuta pa nastaviti?',
             },
             reflection: {
               en: "Asking for a pause isn't running away. Things said in the heat of a fight rarely get solved, and promising to come back shows you care about fixing it.",
-              bs: 'Tražiti pauzu nije bježanje. Ono što se kaže u žaru svađe rijetko se riješi, a obećanje da ćeš se vratiti pokazuje da ti je stalo da se stvar popravi.',
+              bs: 'Tražiti pauzu nije bježanje. U žaru svađe rijetko se išta riješi, a kad obećaš da ćeš se vratiti, pokazuješ da ti je stalo da se stvar popravi.',
             },
           },
           {
             text: {
               en: "You're right. I'm the problem. I ruin everything.",
-              bs: 'U pravu si. Ja sam problem. Sve uništim.',
+              bs: 'U pravu si. Ja sam problem. Sve pokvarim.',
             },
             reflection: {
               en: "When it hurts, it's easy to turn it all on yourself, and that's often the thought a craving feeds on. You can own your part without deciding you're the problem.",
-              bs: 'Kad boli, lako je sve okrenuti protiv sebe, a upravo se takvom mišlju žudnja često hrani. Možeš preuzeti svoj dio odgovornosti, a da ne zaključiš da si ti problem.',
+              bs: 'Kad boli, lahko je sve okrenuti protiv sebe, a baš od takvih misli kriza živi. Možeš priznati svoj dio, a da ne zaključiš da si ti problem.',
             },
           },
           {
             text: { en: "Fine. I'm leaving.", bs: 'Dobro. Odlazim.' },
             reflection: {
               en: "Wanting to get out is understandable. Leaving in anger often leads straight to the old habit, though. Saying when you'll be back turns it into a pause, not an escape.",
-              bs: 'Želja da odeš je razumljiva. Ali odlazak u ljutnji često vodi pravo ka staroj navici. Kad kažeš kad ćeš se vratiti, to postaje pauza, a ne bijeg.',
+              bs: 'Razumljivo je da želiš otići. Ali kad odeš u ljutnji, često završiš pravo kod stare navike. Kad kažeš kad se vraćaš, to postaje pauza, a ne bijeg.',
             },
           },
         ],
       },
       {
-        speaker: { en: 'Your own mind', bs: 'Tvoj um' },
-        action: { en: 'alone, after the door closes', bs: 'nasamo, nakon što se vrata zatvore' },
+        speaker: { en: 'Your own mind', bs: 'Glas u tvojoj glavi' },
+        action: { en: 'alone, after the door closes', bs: 'nasamo, kad se vrata zatvore' },
         line: {
           en: 'You need something to take the edge off. Just to stop feeling this.',
-          bs: 'Treba ti nešto da ovo ublaži. Samo da prestaneš ovo osjećati.',
+          bs: 'Treba ti nešto da te smiri. Samo da ovo prestane.',
         },
         options: [
           {
             text: {
               en: "This is hurt and anger. It's not really a need for the thing.",
-              bs: 'Ovo je povrijeđenost i ljutnja. To zapravo nije potreba za tim.',
+              bs: 'Ovo je povrijeđenost i ljutnja. Ne treba mi to, nego mir.',
             },
             reflection: {
               en: 'Naming the feeling takes away some of its power. The urge promises to fix the feeling, but by morning it usually adds guilt on top of it.',
-              bs: 'Kad imenuješ osjećaj, oduzmeš mu dio snage. Poriv obećava da će popraviti osjećaj, ali mu do jutra obično doda i krivicu.',
+              bs: 'Kad osjećaj nazoveš pravim imenom, oduzmeš mu dio snage. Kriza obećava da će ti biti bolje, ali do jutra obično donese i krivicu.',
             },
           },
           {
@@ -467,10 +467,10 @@ export const scenes = [
             },
           },
           {
-            text: { en: "I'll call someone who's on my side.", bs: 'Nazvaću nekoga ko je na mojoj strani.' },
+            text: { en: "I'll call someone who's on my side.", bs: 'Nazvat ću nekoga ko je na mojoj strani.' },
             reflection: {
               en: 'After a fight you can feel completely alone. One voice on your side is often enough to get through the worst of it. If no one comes to mind, Plavi telefon is free and anonymous.',
-              bs: 'Nakon svađe se možeš osjećati potpuno usamljeno. Jedan glas na tvojoj strani često je dovoljan da prebrodiš najgore. Ako ti niko ne pada na pamet, Plavi telefon je besplatan i anoniman.',
+              bs: 'Nakon svađe se možeš osjećati potpuno usamljeno. Jedan glas na tvojoj strani često je dovoljan da preguraš najgore. Ako ti niko ne pada na pamet, Plavi telefon je besplatan i anoniman.',
             },
           },
         ],
@@ -480,13 +480,13 @@ export const scenes = [
         action: { en: 'a message, later that evening', bs: 'poruka, kasnije te večeri' },
         line: {
           en: "Are you okay? I didn't mean all of that.",
-          bs: 'Jesi li dobro? Ne stojim iza svega što je rečeno.',
+          bs: 'Jesi li okej? Nije sve bilo onako kako je zvučalo.',
         },
         options: [
           {
             text: {
               en: "I'm okay. I didn't mean all of mine either. Can we talk tomorrow?",
-              bs: 'Dobro sam. Ni ja ne stojim iza svega. Možemo li sutra razgovarati?',
+              bs: 'Okej sam. Ni kod mene nije sve bilo onako kako je zvučalo. Hoćemo sutra popričati?',
             },
             reflection: {
               en: 'Making up matters more than who was right. Talking when you are both calm gives you a real chance to fix it.',
@@ -500,14 +500,14 @@ export const scenes = [
             },
             reflection: {
               en: "Letting someone see the hard part is brave. People who love you often want to help but don't know how until you tell them.",
-              bs: 'Pokazati nekome težak dio je hrabro. Ljudi koji te vole često žele pomoći, ali ne znaju kako dok im ne kažeš.',
+              bs: 'Hrabro je pokazati nekome da ti je teško. Ljudi koji te vole često žele pomoći, ali ne znaju kako dok im ne kažeš.',
             },
           },
           {
-            text: { en: 'Leave it for now and get some sleep.', bs: 'Ostavi to za sada i naspavaj se.' },
+            text: { en: 'Leave it for now and get some sleep.', bs: 'Ostavi to za sutra i naspavaj se.' },
             reflection: {
               en: "You don't have to fix everything tonight. Getting through this evening without the old habit is already a win, and tomorrow you'll have a clearer head.",
-              bs: 'Ne moraš večeras sve popraviti. Prebroditi ovo veče bez stare navike je već pobjeda, a sutra ćeš imati bistriju glavu.',
+              bs: 'Ne moraš večeras sve popraviti. Izdržati ovo veče bez stare navike je već pobjeda, a sutra ćeš imati bistriju glavu.',
             },
           },
         ],

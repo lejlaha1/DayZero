@@ -5,7 +5,7 @@
 export const QUIET_MOODS = {
   sun: [
     { id: 'beach', label: { en: 'Beach', bs: 'Plaža' }, photo: '/images/quiet/beach.jpg', position: 'center 60%' },
-    { id: 'tropical', label: { en: 'Tropical', bs: 'Tropi' }, photo: '/images/quiet/tropical.jpg', position: 'center' },
+    { id: 'tropical', label: { en: 'Tropical', bs: 'Tropski vrt' }, photo: '/images/quiet/tropical.jpg', position: 'center' },
     { id: 'meadow', label: { en: 'Meadow', bs: 'Livada' }, photo: '/images/quiet/meadow.jpg', position: 'center 48%' },
   ],
   moon: [

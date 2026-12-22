@@ -15,26 +15,26 @@ function friendly(error, t) {
   if (/invalid login credentials/i.test(message))
     return t(
       'That email and password don’t match. Check them and try again.',
-      'E-mail i lozinka se ne podudaraju. Provjeri ih i pokušaj ponovo.',
+      'E-mail ili lozinka nisu tačni. Provjeri ih i pokušaj opet.',
     )
   if (/email not confirmed/i.test(message))
     return t(
       'Please confirm your email first. Look for a message from DayZero in your inbox.',
-      'Prvo potvrdi svoj e-mail. Potraži poruku od DayZero u svom sandučiću.',
+      'Prvo potvrdi svoju e-mail adresu. Provjeri e-mail, tamo te čeka poruka od DayZero-a.',
     )
   if (/already registered|already been registered/i.test(message))
     return t(
       'There’s already an account with this email. Try logging in instead.',
-      'Već postoji račun s ovim e-mailom. Pokušaj se prijaviti.',
+      'Već postoji račun s ovom e-mail adresom. Probaj se prijaviti.',
     )
   if (/rate limit|too many/i.test(message))
     return t(
       'Too many tries in a short time. Wait a few minutes and try again.',
-      'Previše pokušaja u kratkom vremenu. Sačekaj nekoliko minuta i pokušaj ponovo.',
+      'Previše pokušaja za kratko vrijeme. Sačekaj par minuta pa pokušaj opet.',
     )
   if (/fetch|network/i.test(message))
-    return t('Couldn’t reach DayZero. Check your internet connection.', 'DayZero trenutno nije dostupan. Provjeri internetsku vezu.')
-  return t('Something went wrong. Please try again.', 'Nešto nije u redu. Pokušaj ponovo.')
+    return t('Couldn’t reach DayZero. Check your internet connection.', 'Ne možemo se povezati s DayZero-om. Provjeri internet.')
+  return t('Something went wrong. Please try again.', 'Nešto je pošlo naopako. Pokušaj opet.')
 }
 
 function LoggedIn() {
@@ -62,11 +62,11 @@ function LoggedIn() {
         /fetch|network/i.test(error?.message ?? '')
           ? t(
               'Couldn’t reach DayZero. Check your internet connection and try again.',
-              'DayZero trenutno nije dostupan. Provjeri internetsku vezu i pokušaj ponovo.',
+              'Ne možemo se povezati s DayZero-om. Provjeri internet pa pokušaj opet.',
             )
           : t(
               'Your account couldn’t be deleted just now. Nothing was removed. Please try again.',
-              'Račun trenutno nije moguće obrisati. Ništa nije uklonjeno. Pokušaj ponovo.',
+              'Račun trenutno ne možemo obrisati. Ništa nije izbrisano. Pokušaj opet.',
             ),
       )
       setBusy(false)
@@ -79,21 +79,21 @@ function LoggedIn() {
       <p className="subtitle">
         {t(
           'Your progress, check-ins and saved lists are kept in your account, so you can pick up on any device.',
-          'Tvoj napredak, bilješke i sačuvane liste čuvaju se u tvom računu, pa možeš nastaviti na bilo kojem uređaju.',
+          'Tvoj napredak, bilješke i sačuvane liste čuvaju se na tvom računu, pa možeš nastaviti s bilo kojeg uređaja.',
         )}
       </p>
 
       <div className="card account-card">
         <p className="account-email">
-          {t('Logged in as', 'Prijava kao')} <strong>{user.email}</strong>
+          {t('Logged in as', 'Račun:')} <strong>{user.email}</strong>
         </p>
         <p className={syncFailed ? 'account-sync error' : 'account-sync'}>
           {syncFailed
             ? t(
                 'Couldn’t save to your account just now. Your data is safe in this browser, and DayZero will try again on your next change.',
-                'Spremanje u račun trenutno nije uspjelo. Podaci su sigurni u ovom pregledniku, a DayZero će pokušati ponovo pri sljedećoj promjeni.',
+                'Trenutno ne možemo sačuvati na tvoj račun. Podaci su sigurni u ovom pretraživaču, a DayZero će pokušati opet kod sljedeće promjene.',
               )
-            : t('Everything is saved to your account.', 'Sve je sačuvano u tvom računu.')}
+            : t('Everything is saved to your account.', 'Sve je sačuvano na tvom računu.')}
         </p>
         <div className="actions account-actions">
           <button type="button" className="button secondary" onClick={handleSignOut} disabled={busy}>
@@ -103,7 +103,7 @@ function LoggedIn() {
         <p className="account-note">
           {t(
             'Logging out also clears DayZero from this browser, so no one else using it can see your data.',
-            'Odjava briše DayZero i iz ovog preglednika, pa niko drugi ko ga koristi ne može vidjeti tvoje podatke.',
+            'Kad se odjaviš, DayZero se briše i iz ovog pretraživača, pa niko drugi ne može vidjeti tvoje podatke.',
           )}
         </p>
       </div>
@@ -118,7 +118,7 @@ function LoggedIn() {
             <p>
               {t(
                 'This removes your login, everything saved in it and your Community posts and replies, for good. You can keep using DayZero without an account afterwards.',
-                'Ovim se trajno uklanjaju prijava, sve što je u njoj sačuvano te tvoje objave i odgovori u Zajednici. Nakon toga DayZero možeš i dalje koristiti bez računa.',
+                'Ovim zauvijek brišeš svoj račun, sve što je na njemu sačuvano i svoje objave i odgovore u Zajednici. DayZero i dalje možeš koristiti bez računa.',
               )}
             </p>
             <button
@@ -133,10 +133,10 @@ function LoggedIn() {
         ) : (
           <>
             <p>
-              <strong>{t('Are you sure?', 'Da li je to sigurno?')}</strong>{' '}
+              <strong>{t('Are you sure?', 'Sigurno to želiš?')}</strong>{' '}
               {t(
                 'Your progress, check-ins, saved lists and Community posts will be deleted from your account and from this browser. This can’t be undone.',
-                'Napredak, bilješke, sačuvane liste i objave u Zajednici bit će obrisani iz tvog računa i iz ovog preglednika. Ovo se ne može poništiti.',
+                'Napredak, bilješke, sačuvane liste i objave u Zajednici bit će izbrisani s tvog računa i iz ovog pretraživača. To se ne može vratiti.',
               )}
             </p>
             {deleteError && (
@@ -157,7 +157,7 @@ function LoggedIn() {
                 }}
                 disabled={busy}
               >
-                {t('Keep my account', 'Zadrži moj račun')}
+                {t('Keep my account', 'Ne, zadrži račun')}
               </button>
             </div>
           </>
@@ -204,7 +204,7 @@ function Account() {
       setError(
         t(
           'Accounts aren’t connected yet, so you can’t log in for now. Craving help, the Quiet Room and support still work without an account.',
-          'Računi još nisu povezani, pa prijava trenutno nije moguća. Pomoć kod žudnje, Tiha soba i podrška rade i bez računa.',
+          'Računi još nisu uključeni, pa se trenutno ne možeš prijaviti. Pomoć kad dođe kriza, Mirna soba i kontakti za pomoć rade i bez računa.',
         ),
       )
       return
@@ -226,7 +226,7 @@ function Account() {
           setNotice(
             t(
               `We sent a link to ${email.trim()}. Open it to confirm your account, then log in.`,
-              `Poslali smo link na ${email.trim()}. Otvori ga da potvrdiš račun, a zatim se prijavi.`,
+              `Poslali smo link na ${email.trim()}. Otvori ga da potvrdiš račun, pa se onda prijavi.`,
             ),
           )
           setMode('in')
@@ -239,7 +239,7 @@ function Account() {
         setNotice(
           t(
             `If there’s an account for ${email.trim()}, a link to choose a new password is on its way.`,
-            `Ako postoji račun za ${email.trim()}, link za novu lozinku je na putu.`,
+            `Ako postoji račun s adresom ${email.trim()}, link za novu lozinku stiže uskoro.`,
           ),
         )
       }
@@ -252,7 +252,7 @@ function Account() {
 
   const heading = t(
     {
-      in: { en: 'Welcome back', bs: 'Lijepo je vidjeti te ponovo' },
+      in: { en: 'Welcome back', bs: 'Drago nam je da si opet tu' },
       up: { en: 'Create an account', bs: 'Napravi račun' },
       forgot: { en: 'Forgot your password?', bs: 'Zaboravljena lozinka?' },
     }[mode],
@@ -261,15 +261,15 @@ function Account() {
     {
       in: {
         en: 'Log in to pick up where you left off, on any device.',
-        bs: 'Prijavi se i nastavi tamo gdje je stalo, na bilo kojem uređaju.',
+        bs: 'Prijavi se i nastavi tamo gdje je stalo, s bilo kojeg uređaja.',
       },
       up: {
         en: 'Keep your progress safe and use DayZero on your phone and computer. Anything you’ve already saved here comes with you.',
-        bs: 'Čuvaj svoj napredak i koristi DayZero na telefonu i računaru. Sve što je već sačuvano ovdje ide s tobom.',
+        bs: 'Sačuvaj svoj napredak i koristi DayZero i na telefonu i na računaru. Sve što je već sačuvano ovdje prelazi na tvoj račun.',
       },
       forgot: {
         en: 'Enter your email and we’ll send you a link to choose a new one.',
-        bs: 'Upiši svoj e-mail i poslat ćemo ti link za novu lozinku.',
+        bs: 'Upiši svoju e-mail adresu i poslat ćemo ti link za novu lozinku.',
       },
     }[mode],
   )
@@ -326,7 +326,7 @@ function Account() {
         )}
 
         <button type="submit" className="button account-submit" disabled={busy}>
-          {busy ? t('One moment…', 'Trenutak…') : submitLabel}
+          {busy ? t('One moment…', 'Samo trenutak…') : submitLabel}
         </button>
 
         <div className="account-switch">
@@ -355,14 +355,14 @@ function Account() {
         <p className="checked-note account-privacy">
           {t(
             'Your email is only used to log you in and to reset your password. It’s never shown to anyone or used for newsletters.',
-            'Tvoj e-mail koristi se samo za prijavu i promjenu lozinke. Nikome se ne prikazuje i ne koristi se za newslettere.',
+            'Tvoju e-mail adresu koristimo samo za prijavu i promjenu lozinke. Niko je ne vidi i ne šaljemo ti reklame.',
           )}
         </p>
       )}
       <p className="not-ready">
         {t(
           'Craving help, the Quiet Room and support work without an account.',
-          'Pomoć kod žudnje, Tiha soba i podrška rade i bez računa.',
+          'Pomoć kad dođe kriza, Mirna soba i kontakti za pomoć rade i bez računa.',
         )}{' '}
         <Link to="/">{t('Continue without one', 'Nastavi bez računa')}</Link>
       </p>

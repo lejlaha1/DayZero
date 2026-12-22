@@ -148,8 +148,8 @@ function IntensitySlider({ id, label, value, onChange }) {
         onBlur={() => dragging.current && settle()}
       />
       <div className="intensity-ends">
-        <span>{t('Mild', 'Blago')}</span>
-        <span>{t('Overwhelming', 'Nepodnošljivo')}</span>
+        <span>{t('Mild', 'Slabo')}</span>
+        <span>{t('Overwhelming', 'Neizdrživo')}</span>
       </div>
     </div>
   )
@@ -170,41 +170,41 @@ function intro(place, feelings, intensity, t) {
   if (intensity >= 9)
     return t(
       'This one is strong. Start with the first step, then the next. You only have to get through the next few minutes.',
-      'Ova je jaka. Kreni od prvog koraka, pa sljedećeg. Treba da izdržiš samo narednih nekoliko minuta.',
+      'Ova je jaka. Kreni od prvog koraka, pa onda sljedeći. Trebaš izdržati samo narednih par minuta.',
     )
   if (place === 'work' || place === 'public')
     return t(
       'These are quiet things you can do without anyone noticing.',
-      'Ovo su tihe stvari koje možeš uraditi a da niko ne primijeti.',
+      'Ovo možeš uraditi a da niko i ne primijeti.',
     )
   if (place === 'friends')
     return t(
       'You can do these without making a scene, and you don’t owe anyone an explanation.',
-      'Ovo možeš uraditi bez pravljenja scene, i nikome ne duguješ objašnjenje.',
+      'Ovo možeš uraditi bez ikakve frke, i nikome ništa ne moraš objašnjavati.',
     )
   if (place === 'bed')
     return t(
       'Nights can feel long. Start small: you don’t even have to get up for the first one.',
-      'Noći znaju biti duge. Kreni od malog: za prvi korak ne moraš ni ustati.',
+      'Noći znaju biti duge. Kreni od nečeg malog: za prvi korak ne moraš ni ustajati.',
     )
   if (feelings.includes('lonely'))
     return t(
       'Feeling alone makes cravings louder. Some of these are about being in touch with someone.',
-      'Osjećaj usamljenosti pojačava žudnju. Neki od ovih koraka su o tome da budeš u kontaktu s nekim.',
+      'Usamljenost pojača krizu. Zato su neki od ovih koraka o tome da se javiš nekome.',
     )
   if (feelings.includes('ashamed'))
     return t(
       'Shame makes cravings louder, and it isn’t the truth about you. Go gently with yourself while you try these.',
-      'Stid pojačava žudnju, a nije istina o tebi. Ophodi se prema sebi blago dok ovo isprobavaš.',
+      'Stid pojača krizu, a ne govori istinu o tebi. Imaj razumijevanja za sebe dok ovo probaš.',
     )
   if (feelings.includes('celebrating'))
     return t(
       'Good moments can bring cravings too. You can keep the good feeling without the part that costs you tomorrow.',
-      'I lijepi trenuci mogu donijeti žudnju. Možeš zadržati dobar osjećaj, bez dijela koji te sutra košta.',
+      'I lijepi trenuci znaju donijeti krizu. Dobar osjećaj možeš zadržati, bez onoga što te sutra košta.',
     )
   return t(
     'Try these one at a time. Skip anything that doesn’t feel right.',
-    'Isprobaj jedno po jedno. Preskoči sve što ti ne odgovara.',
+    'Probaj jedno po jedno. Preskoči šta ti ne odgovara.',
   )
 }
 
@@ -214,11 +214,11 @@ function Questions({ answers, setAnswers, onStart }) {
   const { place, feelings, intensity } = answers
   return (
     <>
-      <h1>{t('Let’s get through this moment.', 'Hajde da prebrodimo ovaj trenutak.')}</h1>
+      <h1>{t('Let’s get through this moment.', 'Hajde da zajedno izguramo ovo.')}</h1>
       <p className="subtitle">
         {t(
           'Three quick questions, then something that fits where you are right now.',
-          'Tri kratka pitanja, a onda nešto što odgovara tome gdje si sada.',
+          'Tri kratka pitanja, a onda prijedlozi koji ti odgovaraju baš sada.',
         )}
       </p>
 
@@ -230,7 +230,7 @@ function Questions({ answers, setAnswers, onStart }) {
         }}
       >
         <ChoiceGroup
-          label={t('Where are you right now?', 'Gdje si trenutno?')}
+          label={t('Where are you right now?', 'Gdje si sada?')}
           options={PLACES}
           value={place}
           onChange={(id) => setAnswers({ ...answers, place: id })}
@@ -244,17 +244,17 @@ function Questions({ answers, setAnswers, onStart }) {
         />
         <IntensitySlider
           id="intensity-before"
-          label={t('How strong is the craving?', 'Koliko je jaka žudnja?')}
+          label={t('How strong is the craving?', 'Koliko je jaka kriza?')}
           value={intensity}
           onChange={(value) => setAnswers({ ...answers, intensity: value })}
         />
         <button type="submit" className="button craving-submit">
-          {t('Find something that helps', 'Pronađi nešto što pomaže')}
+          {t('Find something that helps', 'Pokaži mi šta može pomoći')}
         </button>
       </form>
 
       <p className="not-ready">
-        {t('Rather talk to someone?', 'Želiš li radije s nekim razgovarati?')}{' '}
+        {t('Rather talk to someone?', 'Hoćeš li radije s nekim popričati?')}{' '}
         <a href={telLink(talkLine.phone)}>
           {t('Call', 'Nazovi')} {talkLine.name}, {talkLine.phone}
         </a>
@@ -295,7 +295,7 @@ function Session({ answers, round, startedAt, onFinish, onRestart }) {
 
       {intensity >= 9 && (
         <p className="strong-note">
-          {t('If it feels like too much, you can call', 'Ako ti je previše, možeš odmah nazvati')}{' '}
+          {t('If it feels like too much, you can call', 'Ako ti je previše, odmah nazovi')}{' '}
           <a href={telLink(talkLine.phone)}>
             {talkLine.name} {t('on', 'na')} {talkLine.phone}
           </a>
@@ -310,7 +310,7 @@ function Session({ answers, round, startedAt, onFinish, onRestart }) {
           </span>
           <span>
             {minutes < 1
-              ? t('Just started', 'Tek počelo')
+              ? t('Just started', 'Tek je počelo')
               : t(`${minutes} min so far`, `Do sada ${count(minutes, [], ['minuta', 'minute', 'minuta'], lang)}`)}
           </span>
         </div>
@@ -376,16 +376,16 @@ function CheckIn({ before, startedAt, onAgain, onRestart }) {
     const lower = after < before
     return (
       <>
-        <h1>{lower ? t('It came down.', 'Popustilo je.') : t('You’re still here.', 'I dalje si tu.')}</h1>
+        <h1>{lower ? t('It came down.', 'Kriza je popustila.') : t('You’re still here.', 'I dalje si tu.')}</h1>
         <p className="subtitle">
           {lower
             ? t(
                 `From ${before} to ${after} in about ${minutes} minutes. That’s what cravings do when you give them time.`,
-                `Sa ${before} na ${after} za otprilike ${count(minutes, [], ['minutu', 'minute', 'minuta'], lang)}. To žudnja radi kad joj daš vremena.`,
+                `Sa ${before} na ${after} za nekih ${count(minutes, [], ['minutu', 'minute', 'minuta'], lang)}. Tako je to s krizom kad joj daš vremena.`,
               )
             : t(
                 'It hasn’t eased yet, and that’s okay. Some cravings take longer. You don’t have to sit with it alone.',
-                'Još nije popustilo, i to je u redu. Neke žudnje traju duže. Ne moraš kroz to prolaziti bez podrške.',
+                'Još nije popustila, i to je u redu. Neke krize traju duže. Kroz ovo ne moraš prolaziti bez ikoga.',
               )}
         </p>
 
@@ -408,7 +408,7 @@ function CheckIn({ before, startedAt, onAgain, onRestart }) {
             {t('Start again', 'Kreni ispočetka')}
           </button>
           <button type="button" className="button" onClick={() => onAgain(after)}>
-            {lower ? t('One more round', 'Još jedan krug') : t('Try a few more things', 'Probaj još nekoliko stvari')}
+            {lower ? t('One more round', 'Još jedan krug') : t('Try a few more things', 'Probaj još par stvari')}
           </button>
         </div>
 
@@ -430,7 +430,7 @@ function CheckIn({ before, startedAt, onAgain, onRestart }) {
       <p className="subtitle">
         {t(
           `You started at ${before}/10. No right answer, just notice where it is.`,
-          `Na početku je bilo ${before}/10. Nema tačnog odgovora, samo primijeti gdje je sada.`,
+          `Na početku je bila ${before}/10. Nema tačnog ni pogrešnog odgovora, samo vidi gdje je sada.`,
         )}
       </p>
 

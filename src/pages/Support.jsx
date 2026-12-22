@@ -94,7 +94,7 @@ function ServiceCard({ service, isSaved, onToggleSave }) {
           {copied ? t('Copied ✓', 'Kopirano ✓') : t('Copy number', 'Kopiraj broj')}
         </button>
         <button type="button" className="button secondary" aria-pressed={isSaved} onClick={onToggleSave}>
-          {isSaved ? t('Saved to my list ✓', 'Sačuvano na mojoj listi ✓') : t('Save to my list', 'Sačuvaj na moju listu')}
+          {isSaved ? t('Saved to my list ✓', 'Sačuvano na mojoj listi ✓') : t('Save to my list', 'Sačuvaj na listu')}
         </button>
       </div>
     </article>
@@ -142,11 +142,11 @@ function Support() {
 
   return (
     <section className="page support">
-      <h1>{t('Find support', 'Pronađi podršku')}</h1>
+      <h1>{t('Find support', 'Pronađi pomoć')}</h1>
       <p className="subtitle">
         {t(
           "You don't have to do this alone, and you don't have to give your name. Services across Bosnia and Herzegovina.",
-          'Ne moraš kroz ovo prolaziti bez podrške, i ne moraš reći svoje ime. Usluge širom Bosne i Hercegovine.',
+          'Kroz ovo ne moraš prolaziti bez ikoga, a ime ne moraš reći. Pomoć širom Bosne i Hercegovine.',
         )}
       </p>
 
@@ -168,7 +168,7 @@ function Support() {
       </div>
       <p className="not-ready">
         {t('Not ready to talk?', 'Još ti nije do razgovora?')}{' '}
-        <Link to="/quiet-room">{t('Sit in the Quiet Room →', 'Sjedni u Tihu sobu →')}</Link>
+        <Link to="/quiet-room">{t('Sit in the Quiet Room →', 'Sjedni u Mirnu sobu →')}</Link>
       </p>
 
       <LocationSearch key={town?.id ?? 'all'} town={town} onChange={chooseTown} />
@@ -177,11 +177,11 @@ function Support() {
           {near.town === town
             ? t(
                 `Showing support in ${town.name}, and services you can use from anywhere.`,
-                `Prikazana je podrška za: ${town.name}, i usluge koje možeš koristiti bilo gdje.`,
+                `Prikazana je pomoć za: ${town.name}, i ona koja je dostupna bilo gdje.`,
               )
             : t(
                 `Nothing is listed in ${town.name} yet. Showing the nearest: ${near.town.name}, ${roughKm(near.km, t)} away, and services you can use from anywhere.`,
-                `Za mjesto ${town.name} još ništa nije navedeno. Prikazano je najbliže: ${near.town.name}, na ${roughKm(near.km, t)} udaljenosti, i usluge koje možeš koristiti bilo gdje.`,
+                `Za mjesto ${town.name} još nemamo ništa. Prikazano je najbliže mjesto: ${near.town.name} (${roughKm(near.km, t)} odavde) i pomoć koja je dostupna bilo gdje.`,
               )}{' '}
           <button type="button" className="link-button" onClick={() => chooseTown(null)}>
             {t('Show all of Bosnia and Herzegovina', 'Prikaži cijelu Bosnu i Hercegovinu')}
@@ -251,11 +251,11 @@ function Support() {
             {showSaved
               ? t(
                   'Your list is empty. Tap “Save to my list” on any service to keep it here, just for you.',
-                  'Tvoja lista je prazna. Dodirni „Sačuvaj na moju listu” kod bilo koje usluge da je čuvaš ovdje, samo za sebe.',
+                  'Tvoja lista je prazna. Dodirni „Sačuvaj na listu” kod bilo kojeg kontakta i on će stajati ovdje, samo za tebe.',
                 )
               : t(
                   'Nothing matches all of these. Try removing a filter. Plavi telefon above is always there for anything.',
-                  'Ništa ne odgovara svemu ovome. Probaj ukloniti neki filter. Plavi telefon iznad je uvijek tu, za bilo šta.',
+                  'Ništa ne odgovara svim odabranim filterima. Probaj ukloniti neki. Plavi telefon gore je uvijek tu, za šta god da ti treba.',
                 )}
           </p>
         )}
@@ -266,7 +266,7 @@ function Support() {
         <p>
           {t(
             'Most people are nervous the first time. You can bring a friend. You can say as little as you want. You can hang up or leave whenever you need to, and come back another day.',
-            'Većina ljudi je nervozna prvi put. Možeš povesti prijatelja. Možeš reći onoliko malo koliko želiš. Možeš prekinuti poziv ili otići kad god ti treba, i vratiti se neki drugi dan.',
+            'Skoro svi su prvi put nervozni. Možeš povesti nekoga s kim ti je lahko. Možeš reći samo onoliko koliko želiš. Možeš prekinuti poziv ili otići kad god hoćeš, i vratiti se neki drugi dan.',
           )}
         </p>
       </aside>
@@ -274,7 +274,7 @@ function Support() {
       <p className="checked-note">
         {t(
           `Last checked ${t(LAST_CHECKED)}. Numbers and times can change, so it's worth confirming before you go.`,
-          `Zadnja provjera: ${t(LAST_CHECKED)}. Brojevi i termini se mogu promijeniti, pa ih vrijedi provjeriti prije odlaska.`,
+          `Zadnji put provjereno: ${t(LAST_CHECKED)}. Brojevi i termini se mijenjaju, pa ih provjeri prije nego što kreneš.`,
         )}
       </p>
     </section>

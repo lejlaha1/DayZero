@@ -22,10 +22,10 @@ export function daysBetween(start, end) {
   return Math.max(0, Math.floor((new Date(end) - new Date(start)) / (SECONDS_PER_DAY * MS_PER_SECOND)))
 }
 
-// Bosnian "prije …" (ago) forms: [one, few (2–4), many]. "prije 1 minut, 2 minute, 5 minuta".
+// Bosnian "prije …" (ago) forms: [one, few (2–4), many]. "prije 1 minutu, 2 minute, 5 minuta".
 const BS_AGO = {
-  minute: ['minut', 'minute', 'minuta'],
-  hour: ['sat', 'sata', 'sati'],
+  minute: ['minutu', 'minute', 'minuta'],
+  hour: ['sahat', 'sahata', 'sahati'],
   day: ['dan', 'dana', 'dana'],
 }
 

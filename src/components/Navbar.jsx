@@ -9,10 +9,10 @@ import { useLanguage } from '../i18n/useLanguage.js'
 const links = [
   { to: '/', label: { en: 'Home', bs: 'Početna' } },
   { to: '/progress', label: { en: 'My Progress', bs: 'Moj napredak' } },
-  { to: '/cravings', label: { en: 'Craving Help', bs: 'Pomoć kod žudnje' } },
-  { to: '/experience-room', label: { en: 'Experience Room', bs: 'Soba iskustva' } },
-  { to: '/quiet-room', label: { en: 'Quiet Room', bs: 'Tiha soba' } },
-  { to: '/support', label: { en: 'Find Support', bs: 'Pronađi podršku' } },
+  { to: '/cravings', label: { en: 'Craving Help', bs: 'Kad dođe kriza' } },
+  { to: '/experience-room', label: { en: 'Experience Room', bs: 'Soba za vježbu' } },
+  { to: '/quiet-room', label: { en: 'Quiet Room', bs: 'Mirna soba' } },
+  { to: '/support', label: { en: 'Find Support', bs: 'Pronađi pomoć' } },
   { to: '/community', label: { en: 'Community', bs: 'Zajednica' } },
 ]
 

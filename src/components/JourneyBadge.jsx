@@ -23,7 +23,7 @@ function JourneyBadge({ journey, detailed = false }) {
       {detailed && (journey.restarts ?? 0) > 0 && (
         <>
           {' · '}
-          {t(`longest streak ${plural(longest)} · ${plural(total)} in total`, `najduži niz ${plural(longest)} · ukupno ${plural(total)}`)}
+          {t(`longest streak ${plural(longest)} · ${plural(total)} in total`, `najduže zaredom ${plural(longest)} · ukupno ${plural(total)}`)}
         </>
       )}
     </span>

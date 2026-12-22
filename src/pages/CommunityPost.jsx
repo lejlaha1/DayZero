@@ -32,7 +32,7 @@ function ItemActions({ ownerId, onDelete, onReport }) {
     if (state === 'confirm')
       return (
         <span className="item-actions">
-          {t('Delete for good?', 'Trajno obrisati?')}{' '}
+          {t('Delete for good?', 'Obrisati zauvijek?')}{' '}
           <button
             type="button"
             className="link-button danger-link"
@@ -48,13 +48,13 @@ function ItemActions({ ownerId, onDelete, onReport }) {
             {t('Yes, delete', 'Da, obriši')}
           </button>{' '}
           <button type="button" className="link-button" onClick={() => setState('idle')}>
-            {t('Keep it', 'Zadrži')}
+            {t('Keep it', 'Ostavi')}
           </button>
         </span>
       )
     return (
       <span className="item-actions">
-        {state === 'failed' && <span className="error">{t('Couldn’t delete. Try again. ', 'Brisanje nije uspjelo. Pokušaj ponovo. ')}</span>}
+        {state === 'failed' && <span className="error">{t('Couldn’t delete. Try again. ', 'Nismo uspjeli obrisati. Pokušaj opet. ')}</span>}
         <button type="button" className="link-button" onClick={() => setState('confirm')} disabled={state === 'busy'}>
           {t('Delete', 'Obriši')}
         </button>
@@ -79,8 +79,8 @@ function HiddenNotice({ onShow, isPost }) {
     <div className="hidden-notice" role="status">
       <p>
         {isPost
-          ? t('Thanks for reporting. This post is hidden for you.', 'Hvala na prijavi. Ova objava ti je sakrivena.')
-          : t('Thanks for reporting. This reply is hidden for you.', 'Hvala na prijavi. Ovaj odgovor ti je sakriven.')}
+          ? t('Thanks for reporting. This post is hidden for you.', 'Hvala na prijavi. Ovu objavu više ne vidiš.')
+          : t('Thanks for reporting. This reply is hidden for you.', 'Hvala na prijavi. Ovaj odgovor više ne vidiš.')}
       </p>
       <button type="button" className="link-button" onClick={onShow}>
         {t('Show it anyway', 'Ipak prikaži')}
@@ -153,7 +153,7 @@ function ReplyForm({ postId, onReplied }) {
         onChange={(event) => setBody(event.target.value)}
         placeholder={t(
           'Share what helped you, or just let them know they’re heard.',
-          'Podijeli šta je tebi pomoglo, ili samo javi da je ova poruka pročitana i shvaćena.',
+          'Napiši šta je tebi pomoglo, ili samo javi da nisu sami u tome.',
         )}
       />
       {error && (
@@ -216,7 +216,7 @@ function CommunityPost() {
       <section className="page">
         {back}
         <p className="error">
-          {error ? t(error) : t('The Community needs accounts to be connected.', 'Zajednica treba povezane račune.')}
+          {error ? t(error) : t('The Community needs accounts to be connected.', 'Za Zajednicu su potrebni računi.')}
         </p>
       </section>
     )
@@ -225,9 +225,9 @@ function CommunityPost() {
     return (
       <section className="page">
         {back}
-        <h1>{t('Post not found', 'Objava nije pronađena')}</h1>
+        <h1>{t('Post not found', 'Objava ne postoji')}</h1>
         <p className="subtitle">
-          {t('It may have been deleted by the person who wrote it.', 'Možda ju je obrisala osoba koja ju je napisala.')}
+          {t('It may have been deleted by the person who wrote it.', 'Možda ju je autor obrisao.')}
         </p>
       </section>
     )
