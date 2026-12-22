@@ -396,7 +396,7 @@ function CheckIn({ before, startedAt, onAgain, onRestart }) {
 
 function Cravings() {
   const [screen, setScreen] = useState('ask') // 'ask' | 'session' | 'check'
-  const [answers, setAnswers] = useState({ place: 'home', feelings: ['stressed'], intensity: 6 })
+  const [answers, setAnswers] = useState({ place: 'home', feelings: ['stressed'], intensity: 1 })
   const [startedAt, setStartedAt] = useState(null)
   const [round, setRound] = useState(0) // new key = a fresh set of steps
 
