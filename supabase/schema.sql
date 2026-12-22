@@ -1,16 +1,11 @@
--- DayZero: storage for people who choose to make an account.
--- Run this in Supabase: SQL Editor → New query → paste → Run.
--- The whole file can be run again safely: it never deletes your data.
 
--- One row per person: all of their DayZero data as one JSON object.
 create table if not exists public.user_data (
   user_id    uuid primary key references auth.users (id) on delete cascade,
   data       jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 
--- Row Level Security: each person can only ever read and change their own row.
--- Without this, anyone with the public key could read everyone's data.
+
 alter table public.user_data enable row level security;
 
 drop policy if exists "Read own data" on public.user_data;
@@ -34,9 +29,7 @@ create policy "Delete own data"
   on public.user_data for delete
   using (auth.uid() = user_id);
 
--- Lets a logged-in person delete their own account (Account page → Delete my account).
--- It removes their login, and "on delete cascade" above removes their data with it.
--- It can only ever delete the account of whoever is calling it.
+
 create or replace function public.delete_my_account()
 returns void
 language sql
@@ -49,13 +42,7 @@ $$;
 revoke execute on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
 
--- ===================================================================
--- Community: a forum where people share experiences, advice and their journey.
--- (Like the part above, this can be run again safely.)
--- ===================================================================
 
--- A person's public face in the community: a pen name (never their email),
--- and, only if they switch it on, a summary of their progress.
 create table if not exists public.community_profiles (
   user_id        uuid primary key references auth.users (id) on delete cascade,
   display_name   text not null check (char_length(display_name) between 2 and 30),

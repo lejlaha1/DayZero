@@ -62,30 +62,50 @@ export function AuthProvider({ children }) {
   }, [])
 
   // While logged in, copy every save to the account (bundled, one second after the last save).
+  // A craving check-in is copied straight away, and anything still waiting is sent
+  // when the tab is hidden or closed, so it isn't left behind in this browser.
   useEffect(() => {
     if (!user) return
     let timer
+    let pending = false
     let progressChanged = false
+
+    function flush() {
+      clearTimeout(timer)
+      if (!pending) return
+      pending = false
+      push(user.id).then(
+        () => setSyncFailed(false),
+        () => setSyncFailed(true),
+      )
+      // If they share their progress in the Community, keep it up to date there too.
+      if (progressChanged) {
+        progressChanged = false
+        refreshSharedJourney(user.id)
+          .then(() => getMyProfile(user.id))
+          .then(setCommunityProfile, () => {})
+      }
+    }
+
     const stop = onSave((key) => {
       if (key === STORAGE_KEYS.profile) progressChanged = true
+      pending = true
       clearTimeout(timer)
-      timer = setTimeout(() => {
-        push(user.id).then(
-          () => setSyncFailed(false),
-          () => setSyncFailed(true),
-        )
-        // If they share their progress in the Community, keep it up to date there too.
-        if (progressChanged) {
-          progressChanged = false
-          refreshSharedJourney(user.id)
-            .then(() => getMyProfile(user.id))
-            .then(setCommunityProfile, () => {})
-        }
-      }, 1000)
+      if (key === STORAGE_KEYS.cravingLog) flush()
+      else timer = setTimeout(flush, 1000)
     })
+
+    function onHide() {
+      if (document.visibilityState === 'hidden') flush()
+    }
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('pagehide', flush)
     return () => {
+      // (Logging out saves first itself; a late save after that would send an empty browser.)
       stop()
       clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('pagehide', flush)
     }
   }, [user])
 
