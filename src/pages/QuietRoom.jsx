@@ -365,8 +365,8 @@ function QuietRoom() {
         </div>
 
         <div className="quiet-bottom">
-          <h1>{othersCount ? t('Together, in silence.', 'Zajedno, u tišini.') : t('A quiet place.', 'Mirno mjesto.')}</h1>
-          <p className="quiet-sub">{t("You don't have to say anything.", 'Ne moraš ništa reći.')}</p>
+          {/* No visible heading: the room speaks for itself. Kept for screen readers. */}
+          <h1 className="visually-hidden">{t('Quiet Room', 'Mirna soba')}</h1>
           <p className="quiet-footer" aria-live="polite">
             {othersCount ? describeOthers(othersCount, t, lang) : `${describeStay(minutes, t, lang)} `}
             {lights > 0 && describeLights(lights, lang)}
