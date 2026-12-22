@@ -182,7 +182,7 @@ function Account() {
 
   if (user) {
     return (
-      <section className="page page--centered">
+      <section className="page page--centered account-page">
         <LoggedIn />
       </section>
     )
@@ -282,7 +282,7 @@ function Account() {
   )
 
   return (
-    <section className="page page--centered">
+    <section className="page page--centered account-page">
       <h1>{heading}</h1>
       <p className="subtitle">{intro}</p>
 

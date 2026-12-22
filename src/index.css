@@ -2873,3 +2873,88 @@ a {
 .quiet-patterns [role='group'] {
   gap: 8px;
 }
+
+/* ===== My account: everything centred, every card the same width and padding ===== */
+.account-page > .card,
+.account-page > .account-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 24px;
+  padding: 36px;
+  text-align: center;
+}
+
+.account-page > .card:last-of-type {
+  margin-bottom: 0;
+}
+
+.account-page > .subtitle {
+  margin-bottom: 36px;
+}
+
+.account-page .card h2 {
+  margin: 0 0 12px;
+}
+
+/* Forms: labels, hints and buttons in the middle; the boxes fill the card. */
+.account-page .form {
+  align-items: stretch;
+}
+
+.account-page .form label {
+  text-align: center;
+}
+
+.account-page .form input:not([type='checkbox']) {
+  width: 100%;
+  text-align: left;
+}
+
+.account-page .check-row {
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.account-page .account-switch {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-page .account-submit {
+  align-self: center;
+  min-width: 200px;
+}
+
+.account-page .account-actions,
+.account-page .account-delete-actions {
+  justify-content: center;
+}
+
+.account-page .account-actions {
+  margin-top: 24px;
+}
+
+.account-page .account-notice,
+.account-page .account-share-preview {
+  border-left: none;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.account-page .account-delete p:last-of-type {
+  margin-bottom: 20px;
+}
+
+.account-page > .checked-note,
+.account-page > .not-ready {
+  max-width: 520px;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .account-page > .card,
+  .account-page > .account-card {
+    padding: 24px;
+  }
+}
