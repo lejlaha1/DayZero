@@ -157,7 +157,7 @@ export function AuthProvider({ children }) {
     const saveLast = user ? push(user.id).catch(() => {}) : Promise.resolve()
     const tooLong = new Promise((resolve) => setTimeout(resolve, 1500))
     Promise.race([saveLast, tooLong])
-      .then(() => supabase?.auth.signOut({ scope: 'local' }))
+      .then(() => (user ? supabase?.auth.signOut({ scope: 'local' }) : null))
       .catch(() => {})
       .finally(() => {
         clearAll()

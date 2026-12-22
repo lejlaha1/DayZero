@@ -2690,7 +2690,7 @@ a {
   border: 1px solid var(--accent);
 }
 
-/* ===== Quick exit (logged in only): leave and clear in one tap ===== */
+/* ===== Quick exit (everyone): leave and clear in one tap ===== */
 .quick-exit::before {
   content: '×';
   font-size: 1.1rem;
