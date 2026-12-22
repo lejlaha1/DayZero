@@ -15,11 +15,11 @@ function Footer() {
       <p>
         {t(
           <>
-            In an emergency, call {emergency} (ambulance). To talk to someone: <strong>{talkLine.name}</strong>{' '}
+            In an emergency, call the ambulance on {emergency}. To talk to someone: <strong>{talkLine.name}</strong>{' '}
             {talk}, free and anonymous.
           </>,
           <>
-            U hitnom slučaju nazovi {emergency} (hitna pomoć). Ako želiš s nekim razgovarati:{' '}
+            U hitnom slučaju nazovi Hitnu pomoć na {emergency}. Ako želiš s nekim razgovarati:{' '}
             <strong>{talkLine.name}</strong> {talk}, besplatno i anonimno.
           </>,
         )}
