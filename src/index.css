@@ -141,18 +141,55 @@ a {
   border-bottom-color: var(--primary);
 }
 
+/* The right side stays quiet: every control is the same height and size,
+   so the eye rests on the page, not on the buttons. */
 .nav-end {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px 20px;
+  gap: 10px 18px;
 }
 
-.help-now {
-  padding: 8px 18px;
-  font-size: 0.95rem;
+.nav-end > * {
+  flex-shrink: 0;
+}
+
+/* "I need help now" and "Quick exit": the same soft outlined pill. */
+.button.help-now,
+.quick-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1;
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.button.help-now:hover,
+.quick-exit:hover {
+  border-color: var(--text-muted);
+  background: transparent;
+}
+
+/* A small green dot: easy to find when needed, without shouting. */
+.help-now::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
 }
 
 /* ===== Pages ===== */
@@ -255,14 +292,21 @@ a {
   border-bottom-color: #c5d6c1;
 }
 
-.navbar--overlay .help-now {
-  border-color: rgba(247, 245, 240, 0.6);
+.navbar--overlay .button.help-now,
+.navbar--overlay .quick-exit {
+  border-color: rgba(247, 245, 240, 0.4);
   background: transparent;
   color: var(--bg);
 }
 
-.navbar--overlay .help-now:hover {
-  background: rgba(247, 245, 240, 0.12);
+.navbar--overlay .button.help-now:hover,
+.navbar--overlay .quick-exit:hover {
+  border-color: rgba(247, 245, 240, 0.75);
+  background: transparent;
+}
+
+.navbar--overlay .help-now::before {
+  background: #c5d6c1;
 }
 
 /* ===== Home: the introduction ===== */
@@ -2637,29 +2681,10 @@ a {
 }
 
 /* ===== Quick exit (logged in only): leave and clear in one tap ===== */
-.quick-exit {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card-bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-
 .quick-exit::before {
   content: '×';
   font-size: 1.1rem;
   line-height: 1;
-}
-
-.quick-exit:hover {
-  border-color: var(--text-muted);
 }
 
 .quick-exit:focus-visible {
@@ -2667,26 +2692,16 @@ a {
   outline-offset: 2px;
 }
 
-.navbar--overlay .quick-exit {
-  border-color: rgba(247, 245, 240, 0.45);
-  background: rgba(28, 18, 12, 0.25);
-  color: var(--bg);
-}
-
-.navbar--overlay .quick-exit:hover {
-  background: rgba(28, 18, 12, 0.4);
-}
 
 /* ===== Language switch (BS · EN) in the top bar ===== */
 .language-switch {
   display: inline-flex;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  align-items: center;
+  height: 34px;
 }
 
 .language-switch button {
-  padding: 3px 10px;
+  padding: 4px 6px;
   border: none;
   border-radius: 999px;
   background: none;
@@ -2699,8 +2714,11 @@ a {
 }
 
 .language-switch button[aria-pressed='true'] {
-  background: var(--primary-light);
   color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
 }
 
 .language-switch button:focus-visible {
@@ -2708,17 +2726,13 @@ a {
   outline-offset: 1px;
 }
 
-.navbar--overlay .language-switch {
-  border-color: rgba(247, 245, 240, 0.4);
-}
-
 .navbar--overlay .language-switch button {
   color: rgba(247, 245, 240, 0.78);
 }
 
 .navbar--overlay .language-switch button[aria-pressed='true'] {
-  background: rgba(247, 245, 240, 0.2);
   color: var(--bg);
+  text-decoration-color: #c5d6c1;
 }
 
 /* ===== Reporting posts and replies ===== */
