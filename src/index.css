@@ -1936,9 +1936,14 @@ a {
   height: 28px;
   margin: 4px 0 2px;
   background: transparent;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: pan-y; /* a sideways drag moves the slider, not the page */
   -webkit-appearance: none;
   appearance: none;
+}
+
+.intensity:active {
+  cursor: grabbing;
 }
 
 .intensity::-webkit-slider-runnable-track {
@@ -1960,6 +1965,8 @@ a {
   border: 2px solid var(--primary);
   border-radius: 50%;
   background: var(--card-bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
   -webkit-appearance: none;
   appearance: none;
 }
@@ -1970,6 +1977,32 @@ a {
   border: 2px solid var(--primary);
   border-radius: 50%;
   background: var(--card-bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.intensity:hover::-webkit-slider-thumb,
+.intensity:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px var(--primary-light);
+}
+
+.intensity:hover::-moz-range-thumb,
+.intensity:active::-moz-range-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px var(--primary-light);
+}
+
+.intensity:focus-visible {
+  outline: none;
+}
+
+.intensity:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--primary-light), 0 0 0 6px var(--primary);
+}
+
+.intensity:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px var(--primary-light), 0 0 0 6px var(--primary);
 }
 
 .intensity-ends {

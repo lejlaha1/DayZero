@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PLACES, FEELINGS, MAX_FEELINGS, rankActivities } from '../data/copingActivities.js'
 import { talkLine } from '../data/helplines.js'
@@ -74,8 +74,53 @@ function MultiChoiceGroup({ label, options, values, max, onChange }) {
   )
 }
 
+// Glides freely while dragged (the number shown is always a whole 1–10),
+// then eases onto the nearest whole number when let go.
 function IntensitySlider({ id, label, value, onChange }) {
   const { t } = useLanguage()
+  const [position, setPosition] = useState(value)
+  const dragging = useRef(false)
+  const easing = useRef(0)
+
+  // Stop any easing that's still running when the page closes.
+  useEffect(() => () => cancelAnimationFrame(easing.current), [])
+
+  function moveTo(next) {
+    setPosition(next)
+    const rounded = Math.round(next)
+    if (rounded !== value) onChange(rounded)
+  }
+
+  function settle() {
+    dragging.current = false
+    cancelAnimationFrame(easing.current)
+    const from = position
+    const to = Math.round(from)
+    const started = performance.now()
+    const step = (now) => {
+      const progress = Math.min(1, (now - started) / 160)
+      const eased = 1 - (1 - progress) ** 3
+      setPosition(from + (to - from) * eased)
+      if (progress < 1) easing.current = requestAnimationFrame(step)
+    }
+    easing.current = requestAnimationFrame(step)
+  }
+
+  // Arrow keys still move one whole step at a time.
+  function handleKey(event) {
+    const moves = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 3, PageDown: -3 }
+    let next
+    if (event.key in moves) next = value + moves[event.key]
+    else if (event.key === 'Home') next = 1
+    else if (event.key === 'End') next = 10
+    else return
+    event.preventDefault()
+    cancelAnimationFrame(easing.current)
+    next = Math.min(10, Math.max(1, next))
+    setPosition(next)
+    onChange(next)
+  }
+
   return (
     <div className="craving-question">
       <div className="intensity-head">
@@ -88,9 +133,19 @@ function IntensitySlider({ id, label, value, onChange }) {
         type="range"
         min="1"
         max="10"
-        value={value}
-        style={{ '--fill': `${((value - 1) / 9) * 100}%` }}
-        onChange={(event) => onChange(Number(event.target.value))}
+        step="any"
+        value={position}
+        aria-valuetext={`${value}/10`}
+        style={{ '--fill': `${((position - 1) / 9) * 100}%` }}
+        onPointerDown={() => {
+          dragging.current = true
+          cancelAnimationFrame(easing.current)
+        }}
+        onChange={(event) => moveTo(Number(event.target.value))}
+        onPointerUp={settle}
+        onPointerCancel={settle}
+        onKeyDown={handleKey}
+        onBlur={() => dragging.current && settle()}
       />
       <div className="intensity-ends">
         <span>{t('Mild', 'Blago')}</span>
