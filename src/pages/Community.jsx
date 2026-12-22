@@ -3,7 +3,15 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import AuthorLine from '../components/AuthorLine.jsx'
 import JourneyBadge from '../components/JourneyBadge.jsx'
-import { POST_KINDS, getKind, LIMITS, listPosts, createPost, friendlyCommunityError } from '../utils/community.js'
+import {
+  POST_KINDS,
+  getKind,
+  LIMITS,
+  listPosts,
+  createPost,
+  loadHidden,
+  friendlyCommunityError,
+} from '../utils/community.js'
 import { useLanguage, count } from '../i18n/useLanguage.js'
 
 // Community: people share their experiences, advice and journey.
@@ -173,8 +181,15 @@ function JoinPrompt() {
   )
 }
 
-function PostCard({ post }) {
+function PostCard({ post, hidden }) {
   const { t, lang } = useLanguage()
+  // Reported by this person: only the title-less stub, so it isn't read by accident.
+  if (hidden)
+    return (
+      <Link to={`/community/${post.id}`} className="post-card post-card--hidden">
+        {t('A post you reported is hidden here.', 'Ova objava je sakrivena nakon tvoje prijave.')}
+      </Link>
+    )
   const replies = post.replies?.[0]?.count ?? 0
   const excerpt = post.body.length > 220 ? `${post.body.slice(0, 220).trimEnd()}…` : post.body
   return (
@@ -200,6 +215,7 @@ function Community() {
   const [posts, setPosts] = useState(null)
   const [error, setError] = useState('')
   const [writing, setWriting] = useState(false)
+  const [hiddenIds] = useState(loadHidden)
 
   useEffect(() => {
     if (!accountsEnabled) return
@@ -296,7 +312,7 @@ function Community() {
 
       <div className="post-list">
         {posts?.map((post) => (
-          <PostCard key={post.id} post={post} />
+          <PostCard key={post.id} post={post} hidden={hiddenIds.includes(post.id)} />
         ))}
       </div>
     </section>

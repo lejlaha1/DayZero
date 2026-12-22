@@ -2687,3 +2687,125 @@ a {
   background: rgba(247, 245, 240, 0.2);
   color: var(--bg);
 }
+
+/* ===== Reporting posts and replies ===== */
+.report-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.report-panel fieldset {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.report-panel legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.report-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.report-reason:hover {
+  background: var(--primary-light);
+}
+
+.report-reason:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.report-reason input {
+  margin-top: 4px;
+  accent-color: var(--primary);
+}
+
+.report-reason span {
+  display: grid;
+  gap: 2px;
+}
+
+.report-reason small {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.report-urgent {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--danger);
+  border-radius: 0 10px 10px 0;
+  background: var(--card-bg);
+}
+
+.report-note-label {
+  font-size: 0.9rem;
+}
+
+.report-panel textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.report-panel textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.report-private {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.hidden-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 16px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+.hidden-notice p {
+  margin: 0;
+}
+
+.post-card--hidden {
+  border-style: dashed;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}

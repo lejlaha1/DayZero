@@ -1,5 +1,5 @@
 import { supabase } from './supabase.js'
-import { loadData, STORAGE_KEYS } from './storage.js'
+import { loadData, saveData, STORAGE_KEYS } from './storage.js'
 import { daysBetween } from './time.js'
 
 // Everything the Community pages need from the database (see the Community
@@ -16,7 +16,44 @@ export function getKind(id) {
   return POST_KINDS.find((kind) => kind.id === id) ?? POST_KINDS[0]
 }
 
-export const LIMITS = { name: [2, 30], title: [3, 120], body: 5000, reply: 3000 }
+export const LIMITS = { name: [2, 30], title: [3, 120], body: 5000, reply: 3000, reportNote: 400 }
+
+// Why a post or reply is reported. The id is what's saved in forum_reports.reason.
+export const REPORT_REASONS = [
+  {
+    id: 'triggering',
+    label: { en: 'Triggering', bs: 'Okida žudnju' },
+    hint: {
+      en: 'Describes using in detail, or makes it sound tempting.',
+      bs: 'Detaljno opisuje korištenje ili ga čini primamljivim.',
+    },
+  },
+  {
+    id: 'inappropriate',
+    label: { en: 'Inappropriate or hurtful', bs: 'Neprikladno ili uvredljivo' },
+    hint: { en: 'Insults, shaming, hate or harassment.', bs: 'Uvrede, posramljivanje, mržnja ili uznemiravanje.' },
+  },
+  {
+    id: 'danger',
+    label: { en: 'Someone may be in danger', bs: 'Neko bi mogao biti u opasnosti' },
+    hint: { en: 'Talk of self-harm, or a risk to someone’s safety.', bs: 'Spominje samoozljeđivanje ili rizik za nečiju sigurnost.' },
+  },
+  {
+    id: 'private',
+    label: { en: 'Shares private details', bs: 'Otkriva privatne podatke' },
+    hint: { en: 'Real names, places or anything that identifies someone.', bs: 'Prava imena, mjesta ili bilo šta po čemu se neko može prepoznati.' },
+  },
+  {
+    id: 'spam',
+    label: { en: 'Spam or selling', bs: 'Spam ili prodaja' },
+    hint: { en: 'Ads, links or offers that don’t belong here.', bs: 'Reklame, linkovi ili ponude koje ne pripadaju ovdje.' },
+  },
+  {
+    id: 'other',
+    label: { en: 'Something else', bs: 'Nešto drugo' },
+    hint: { en: 'Tell us in the note below.', bs: 'Napiši nam u bilješci ispod.' },
+  },
+]
 
 // What's shown next to a pen name when someone shares their progress.
 // Deliberately small: no money, no daily spending, no exact start time.
@@ -125,8 +162,24 @@ export async function deleteReply(id) {
   check(await supabase.from('forum_replies').delete().eq('id', id))
 }
 
-export async function report(userId, { postId = null, replyId = null }) {
-  check(await supabase.from('forum_reports').insert({ reporter_id: userId, post_id: postId, reply_id: replyId }))
+// Saved as "triggering" or "triggering: their note" (the reason column holds up to 500 characters).
+export async function report(userId, { postId = null, replyId = null, reason, note = '' }) {
+  const text = note ? `${reason}: ${note.slice(0, LIMITS.reportNote)}` : reason
+  check(
+    await supabase
+      .from('forum_reports')
+      .insert({ reporter_id: userId, post_id: postId, reply_id: replyId, reason: text }),
+  )
+}
+
+// Posts and replies someone reported are hidden for them (kept with their account).
+export function loadHidden() {
+  return loadData(STORAGE_KEYS.hiddenPosts, [])
+}
+
+export function setHidden(id, hidden) {
+  const rest = loadHidden().filter((hiddenId) => hiddenId !== id)
+  saveData(STORAGE_KEYS.hiddenPosts, hidden ? [...rest, id] : rest)
 }
 
 // Database messages are written for developers; these are for people.

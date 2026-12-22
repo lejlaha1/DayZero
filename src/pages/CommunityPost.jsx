@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import AuthorLine from '../components/AuthorLine.jsx'
+import ReportPanel from '../components/ReportPanel.jsx'
 import {
   getKind,
   LIMITS,
@@ -11,6 +12,8 @@ import {
   createReply,
   deleteReply,
   report,
+  loadHidden,
+  setHidden,
   friendlyCommunityError,
 } from '../utils/community.js'
 import { useLanguage, count } from '../i18n/useLanguage.js'
@@ -21,7 +24,7 @@ import { useLanguage, count } from '../i18n/useLanguage.js'
 function ItemActions({ ownerId, onDelete, onReport }) {
   const { user } = useAuth()
   const { t } = useLanguage()
-  const [state, setState] = useState('idle') // idle | confirm | busy | reported | failed
+  const [state, setState] = useState('idle') // idle | confirm | busy | failed | reporting
 
   if (!user) return null
 
@@ -59,27 +62,30 @@ function ItemActions({ ownerId, onDelete, onReport }) {
     )
   }
 
-  if (state === 'reported') return <span className="item-actions">{t('Thanks, we’ll take a look.', 'Hvala, pogledat ćemo.')}</span>
+  if (state === 'reporting') return <ReportPanel onSend={onReport} onCancel={() => setState('idle')} />
   return (
     <span className="item-actions">
-      {state === 'failed' && <span className="error">{t('Couldn’t send. Try again. ', 'Slanje nije uspjelo. Pokušaj ponovo. ')}</span>}
-      <button
-        type="button"
-        className="link-button"
-        disabled={state === 'busy'}
-        onClick={async () => {
-          setState('busy')
-          try {
-            await onReport()
-            setState('reported')
-          } catch {
-            setState('failed')
-          }
-        }}
-      >
+      <button type="button" className="link-button" onClick={() => setState('reporting')}>
         {t('Report', 'Prijavi')}
       </button>
     </span>
+  )
+}
+
+// Stands in for something this person reported, so they don't have to see it again.
+function HiddenNotice({ onShow, isPost }) {
+  const { t } = useLanguage()
+  return (
+    <div className="hidden-notice" role="status">
+      <p>
+        {isPost
+          ? t('Thanks for reporting. This post is hidden for you.', 'Hvala na prijavi. Ova objava ti je sakrivena.')
+          : t('Thanks for reporting. This reply is hidden for you.', 'Hvala na prijavi. Ovaj odgovor ti je sakriven.')}
+      </p>
+      <button type="button" className="link-button" onClick={onShow}>
+        {t('Show it anyway', 'Ipak prikaži')}
+      </button>
+    </div>
   )
 }
 
@@ -172,6 +178,12 @@ function CommunityPost() {
   const [post, setPost] = useState(undefined) // undefined = loading, null = not found
   const [replies, setReplies] = useState([])
   const [error, setError] = useState('')
+  const [hidden, setHiddenIds] = useState(loadHidden)
+
+  function hide(id, isHidden) {
+    setHidden(id, isHidden)
+    setHiddenIds(loadHidden())
+  }
 
   const loadReplies = useCallback(() => listReplies(postId).then(setReplies), [postId])
 
@@ -224,20 +236,27 @@ function CommunityPost() {
     <section className="page community-post">
       {back}
 
-      <article className="card post-full">
-        <span className="tag">{t(getKind(post.kind).label)}</span>
-        <h1>{post.title}</h1>
-        <AuthorLine author={post.author} createdAt={post.created_at} detailed />
-        <div className="post-body">{post.body}</div>
-        <ItemActions
-          ownerId={post.user_id}
-          onDelete={async () => {
-            await deletePost(post.id)
-            navigate('/community')
-          }}
-          onReport={() => report(user.id, { postId: post.id })}
-        />
-      </article>
+      {hidden.includes(post.id) ? (
+        <HiddenNotice isPost onShow={() => hide(post.id, false)} />
+      ) : (
+        <article className="card post-full">
+          <span className="tag">{t(getKind(post.kind).label)}</span>
+          <h1>{post.title}</h1>
+          <AuthorLine author={post.author} createdAt={post.created_at} detailed />
+          <div className="post-body">{post.body}</div>
+          <ItemActions
+            ownerId={post.user_id}
+            onDelete={async () => {
+              await deletePost(post.id)
+              navigate('/community')
+            }}
+            onReport={async (reason, note) => {
+              await report(user.id, { postId: post.id, reason, note })
+              hide(post.id, true)
+            }}
+          />
+        </article>
+      )}
 
       <h2 className="replies-heading">
         {replies.length === 0
@@ -248,16 +267,25 @@ function CommunityPost() {
       <ol className="reply-list">
         {replies.map((reply) => (
           <li key={reply.id} className="reply">
-            <AuthorLine author={reply.author} createdAt={reply.created_at} />
-            <div className="post-body">{reply.body}</div>
-            <ItemActions
-              ownerId={reply.user_id}
-              onDelete={async () => {
-                await deleteReply(reply.id)
-                await loadReplies()
-              }}
-              onReport={() => report(user.id, { replyId: reply.id })}
-            />
+            {hidden.includes(reply.id) ? (
+              <HiddenNotice onShow={() => hide(reply.id, false)} />
+            ) : (
+              <>
+                <AuthorLine author={reply.author} createdAt={reply.created_at} />
+                <div className="post-body">{reply.body}</div>
+                <ItemActions
+                  ownerId={reply.user_id}
+                  onDelete={async () => {
+                    await deleteReply(reply.id)
+                    await loadReplies()
+                  }}
+                  onReport={async (reason, note) => {
+                    await report(user.id, { replyId: reply.id, reason, note })
+                    hide(reply.id, true)
+                  }}
+                />
+              </>
+            )}
           </li>
         ))}
       </ol>
