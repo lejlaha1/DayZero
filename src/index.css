@@ -2327,9 +2327,19 @@ a {
   font-weight: 600;
 }
 
+/* Community page: heading, intro and the hard-moment note keep an even rhythm. */
+.community h1 {
+  max-width: none;
+}
+
+.community .subtitle {
+  margin-bottom: 28px;
+}
+
 .community-crisis {
-  margin: 0 0 28px;
-  padding: 14px 18px;
+  margin: 0 0 32px;
+  padding: 18px 24px;
+  line-height: 1.6;
   border-left: 3px solid var(--primary);
   border-radius: 0 10px 10px 0;
   background: var(--primary-light);
@@ -2337,11 +2347,11 @@ a {
 }
 
 .community-write {
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .community-join {
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--text-muted);
 }
 
