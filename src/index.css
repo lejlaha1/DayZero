@@ -91,7 +91,7 @@ a {
 
 .logo {
   font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-size: 1.7em;
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -108,6 +108,30 @@ a {
   flex-wrap: nowrap;
   gap: 4px 22px;
   margin: 0 auto;
+}
+
+/* Laptops and medium screens: everything in the bar shrinks together, just
+   enough for the logo, the menu and the buttons to share one line. */
+@media (min-width: 1190px) and (max-width: 1699px) {
+  .navbar {
+    column-gap: 1.2em;
+    padding-left: 24px;
+    padding-right: 24px;
+    font-size: clamp(13px, (100vw - 72px) / 87, 17px);
+  }
+
+  .navbar nav {
+    column-gap: 1.05em;
+  }
+
+  .navbar .nav-end {
+    column-gap: 0.75em;
+  }
+
+  .navbar .button.help-now,
+  .navbar .quick-exit {
+    padding: 0 0.8em;
+  }
 }
 
 /* When it doesn't all fit (Navbar.jsx measures this): logo and buttons on the
@@ -219,7 +243,7 @@ a {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.9em;
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
@@ -2852,7 +2876,7 @@ a {
   background: none;
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.8em;
   font-weight: 500;
   letter-spacing: 0.04em;
   cursor: pointer;

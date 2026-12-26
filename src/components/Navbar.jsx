@@ -18,7 +18,7 @@ const links = [
 ]
 
 // Extra room kept free so the menu never ends up touching the buttons.
-const BREATHING_ROOM = 24
+const BREATHING_ROOM = 8
 
 // Does everything fit on one line? If not, the menu moves to its own row under
 // the logo and buttons, where its links can wrap neatly instead of squeezing.
