@@ -528,7 +528,6 @@ a {
 
 /* --- Closing line --- */
 .setback {
-  max-width: 640px;
   padding-top: 88px;
 }
 
@@ -539,8 +538,17 @@ a {
 
 .setback p {
   margin: 0;
+  max-width: 640px;
   color: var(--text-muted);
   font-size: 1.05rem;
+}
+
+/* On a computer screen the whole text fits on one line. */
+@media (min-width: 1080px) {
+  .setback p {
+    max-width: none;
+    font-size: 0.92rem;
+  }
 }
 
 @media (max-width: 900px) {
@@ -2565,6 +2573,12 @@ a {
 
 .page--centered > .actions {
   justify-content: center;
+}
+
+/* On Find support this line sits on the left, like the sections below it. */
+.page--centered.support > .not-ready {
+  margin-left: 0;
+  text-align: left;
 }
 
 /* Section headings and one-line notes further down those pages. */
