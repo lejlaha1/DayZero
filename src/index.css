@@ -1236,6 +1236,18 @@ a {
   cursor: pointer;
 }
 
+/* The title and the sentence under it each stay on one line when there's room.
+   On smaller screens they wrap into even lines. */
+.experience h1,
+.experience .subtitle {
+  max-width: none;
+  text-wrap: balance;
+}
+
+.experience .subtitle {
+  font-size: 1.05rem;
+}
+
 .scene-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -2559,8 +2571,6 @@ a {
 .page--centered > .error,
 .page--centered > .plan-link,
 .page--centered > .support-heading,
-.page--centered > .location-search,
-.page--centered > .location-summary,
 .page--centered > .community-crisis,
 .page--centered > .community-write,
 .page--centered > .community-join,
@@ -2573,16 +2583,6 @@ a {
 .page--centered > .first-time p {
   margin-left: auto;
   margin-right: auto;
-}
-
-/* The search box and filter buttons line up under the centered headings. */
-.page--centered .location-row,
-.page--centered > .filters {
-  justify-content: center;
-}
-
-.page--centered .saved-chip {
-  margin-left: 0;
 }
 
 /* ===== Footer ===== */
