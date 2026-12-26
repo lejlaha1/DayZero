@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useAuth } from '../auth/useAuth.js'
 import { useLanguage } from '../i18n/useLanguage.js'
+import SteadyText from './SteadyText.jsx'
 
 // How many Esc presses, and how fast, count as "get me out of here".
 const PRESSES = 3
@@ -46,7 +47,7 @@ function QuickExit() {
             )
       }
     >
-      {t('Quick exit', 'Brzi izlaz')}
+      <SteadyText en="Quick exit" bs="Brzi izlaz" />
     </button>
   )
 }

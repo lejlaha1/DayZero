@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import QuickExit from './QuickExit.jsx'
 import LanguageSwitch from './LanguageSwitch.jsx'
+import SteadyText from './SteadyText.jsx'
 import { useLanguage } from '../i18n/useLanguage.js'
 
 // The list of pages in the menu. Adding a page = adding one object here.
@@ -60,7 +61,7 @@ function useNavbarLayout(lang) {
 // overlay = see-through, floating over the home page photo.
 function Navbar({ overlay = false }) {
   const { user, ready } = useAuth()
-  const { t, lang } = useLanguage()
+  const { lang } = useLanguage()
   const { header, logo, nav, end, stacked } = useNavbarLayout(lang)
 
   const classes = ['navbar']
@@ -77,7 +78,7 @@ function Navbar({ overlay = false }) {
         {links.map((link) => (
           // NavLink automatically adds the "active" class to the current page
           <NavLink key={link.to} to={link.to} end={link.to !== '/community'} className="nav-link">
-            {t(link.label)}
+            <SteadyText {...link.label} />
           </NavLink>
         ))}
       </nav>
@@ -86,12 +87,12 @@ function Navbar({ overlay = false }) {
         <LanguageSwitch />
 
         <NavLink to="/account" className="nav-link">
-          {ready && user ? t('My account', 'Moj račun') : t('Log in', 'Prijava')}
+          {ready && user ? <SteadyText en="My account" bs="Moj račun" /> : <SteadyText en="Log in" bs="Prijava" />}
         </NavLink>
 
         {/* Always-visible shortcut for someone in a hard moment */}
         <NavLink to="/cravings" className="button help-now">
-          {t('I need help now', 'Treba mi pomoć odmah')}
+          <SteadyText en="I need help now" bs="Treba mi pomoć odmah" />
         </NavLink>
 
         {/* Only when logged in: leave and clear everything in one tap */}

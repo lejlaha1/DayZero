@@ -123,13 +123,61 @@ a {
   margin-left: auto;
 }
 
+/* Keeps room for both languages, so the menu stays put when switching (SteadyText.jsx). */
+.steady-text {
+  display: inline-grid;
+  justify-items: start;
+}
+
+.steady-text > span,
+.steady-text::after {
+  grid-area: 1 / 1;
+}
+
+.steady-text::after {
+  content: attr(data-other);
+  visibility: hidden;
+}
+
+.help-now .steady-text,
+.quick-exit .steady-text {
+  justify-items: center;
+}
+
+/* The dot and the × stay right next to their words. The same room is kept for
+   them in the invisible text (6px gap + the mark itself). */
+.help-now .steady-text > span,
+.quick-exit .steady-text > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.help-now .steady-text > span::before,
+.quick-exit .steady-text > span::before {
+  flex-shrink: 0;
+}
+
+.help-now .steady-text::after {
+  padding-left: 12px;
+}
+
+.quick-exit .steady-text::after {
+  padding-left: 16px;
+}
+
 .nav-link {
-  padding: 6px 0;
-  border-bottom: 2px solid transparent;
   color: var(--text-muted);
   text-decoration: none;
   white-space: nowrap; /* a link wraps as a whole, never mid-name */
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s;
+}
+
+/* The underline follows the visible words, not the room kept free. */
+.nav-link .steady-text > span {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s;
 }
 
 .nav-link:hover {
@@ -138,6 +186,9 @@ a {
 
 .nav-link.active {
   color: var(--text);
+}
+
+.nav-link.active .steady-text > span {
   border-bottom-color: var(--primary);
 }
 
@@ -184,7 +235,7 @@ a {
 }
 
 /* A small green dot: easy to find when needed, without shouting. */
-.help-now::before {
+.help-now .steady-text > span::before {
   content: '';
   width: 6px;
   height: 6px;
@@ -297,6 +348,9 @@ a {
 
 .navbar--overlay .nav-link.active {
   color: var(--bg);
+}
+
+.navbar--overlay .nav-link.active .steady-text > span {
   border-bottom-color: #c5d6c1;
 }
 
@@ -313,7 +367,7 @@ a {
   background: transparent;
 }
 
-.navbar--overlay .help-now::before {
+.navbar--overlay .help-now .steady-text > span::before {
   background: #c5d6c1;
 }
 
@@ -2771,8 +2825,9 @@ a {
 }
 
 /* ===== Quick exit (everyone): leave and clear in one tap ===== */
-.quick-exit::before {
+.quick-exit .steady-text > span::before {
   content: '×';
+  width: 10px;
   font-size: 1.1rem;
   line-height: 1;
 }
