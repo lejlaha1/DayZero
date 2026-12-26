@@ -1,12 +1,12 @@
 // Soft background sound for the Quiet Room, made live in the browser with the
-// Web Audio API. No sound files are downloaded: it's all shaped "noise", the same
+// Web Audio API. Except for the night crickets (a real recording), it's all shaped "noise", the same
 // way rain or wind is just noise with some frequencies removed, plus a few tones
-// for the birds, crickets, chimes and bubbles.
+// for the birds, chimes and bubbles.
 //
 // The sun (day) scenes and the moon (night) scenes have their own sounds:
 //   day:   beach (soft waves on sand, gulls), tropical (gently lapping bay, palm
 //          leaves, a whistling bird), meadow (light wind and wind chimes)
-//   night: night (crickets), rain, water (a small trickling stream)
+//   night: night (real crickets), rain, water (a small trickling stream)
 
 let audio = null // the AudioContext, created on the first click (browsers require that)
 let noiseBuffer = null // two seconds of random noise, made once and reused
@@ -277,42 +277,56 @@ function water(output, loops) {
   return { nodes: [flow, ripple], volume: 0.3 }
 }
 
-// Crickets in the dark: a light chorus over barely-there night air.
-function night(output, loops) {
-  const air = createNoise()
-  air.connect(filter('lowpass', 250)).connect(gain(0.3)).connect(output)
-  air.start()
+// A real recording of crickets at night (Griffith Park, by clif_creates, CC0:
+// https://freesound.org/people/clif_creates/sounds/253664/).
+let cricketsLoop = null // the prepared recording, loaded the first time it's needed
 
-  // Rounds off the crickets, so they stay soft instead of sharp.
-  const soft = filter('lowpass', 4500)
-  soft.connect(output)
+async function loadCrickets() {
+  if (cricketsLoop) return cricketsLoop
+  const response = await fetch('/sounds/night-crickets.mp3')
+  if (!response.ok) throw new Error('Could not load the cricket recording')
+  const recording = await audio.decodeAudioData(await response.arrayBuffer())
 
-  // One cricket: a run of even chirps, each made of three tiny pulses.
-  // Several overlap at different pitches and distances.
-  function cricket() {
-    const at = audio.currentTime + 0.05
-    const pitch = between(3400, 4200)
-    const chirps = 7 + Math.floor(Math.random() * 7)
-    const gap = between(0.55, 0.9)
-    const peak = between(0.02, 0.05)
-    for (let c = 0; c < chirps; c++) {
-      for (let p = 0; p < 3; p++) {
-        const t = at + c * gap + p * 0.045
-        const tone = audio.createOscillator()
-        tone.frequency.value = pitch
-        const volume = gain(0)
-        envelope(volume.gain, t, peak, 0.01, 0.03)
-        tone.connect(volume).connect(soft)
-        tone.start(t)
-        tone.stop(t + 0.05)
+  // Skip the fades at both ends, then blend the last seconds into the first,
+  // so you can't hear where it starts again.
+  const rate = recording.sampleRate
+  const start = 3 * rate
+  const blend = 4 * rate
+  const length = recording.length - start - 3 * rate - blend
+  const loop = audio.createBuffer(recording.numberOfChannels, length, rate)
+  for (let channel = 0; channel < recording.numberOfChannels; channel++) {
+    const from = recording.getChannelData(channel)
+    const to = loop.getChannelData(channel)
+    for (let i = 0; i < length; i++) {
+      to[i] = from[start + i]
+      if (i < blend) {
+        const angle = (i / blend) * (Math.PI / 2)
+        to[i] = to[i] * Math.sin(angle) + from[start + length + i] * Math.cos(angle)
       }
     }
   }
+  cricketsLoop = loop
+  return loop
+}
 
-  cricket()
-  cricket()
-  repeat(loops, 2, 4.5, cricket)
-  return { nodes: [air], volume: 0.3 }
+function night(output) {
+  const nodes = [] // the recording joins this list once it has loaded
+  loadCrickets()
+    .then((loop) => {
+      if (current?.nodes !== nodes) return // already stopped, or another scene was picked
+      const crickets = audio.createBufferSource()
+      crickets.buffer = loop
+      crickets.loop = true
+      const fadeIn = gain(0)
+      fadeIn.gain.setValueAtTime(0, audio.currentTime)
+      fadeIn.gain.linearRampToValueAtTime(1, audio.currentTime + 2)
+      // Takes away the far-off traffic rumble and the hiss, and keeps the crickets.
+      crickets.connect(filter('highpass', 1200)).connect(filter('lowpass', 7000)).connect(fadeIn).connect(output)
+      crickets.start()
+      nodes.push(crickets)
+    })
+    .catch(() => {}) // no connection: the scene just stays quiet
+  return { nodes, volume: 2 } // the recording is very quiet, so it's turned up
 }
 
 const SOUNDS = { beach, tropical, meadow, rain, water, night }
