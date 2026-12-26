@@ -778,6 +778,11 @@ a {
 }
 
 /* ===== Progress tracker ===== */
+/* "Edit details" and "I slipped" sit on the left. */
+.tracker-actions {
+  justify-content: flex-start;
+}
+
 .tracker {
   display: flex;
   flex-direction: column;

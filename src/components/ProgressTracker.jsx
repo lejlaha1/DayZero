@@ -106,7 +106,7 @@ function ProgressTracker({ profile, onRestart, onEdit }) {
 
       <Milestones daysClean={time.days} />
 
-      <div className="actions">
+      <div className="actions tracker-actions">
         <button type="button" className="button secondary" onClick={onEdit}>
           {t('Edit details', 'Izmijeni podatke')}
         </button>
