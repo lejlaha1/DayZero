@@ -1,13 +1,12 @@
 // Soft background sound for the Quiet Room, made live in the browser with the
 // Web Audio API. No sound files are downloaded: it's all shaped "noise", the same
 // way rain or wind is just noise with some frequencies removed, plus a few tones
-// for the birds and insects.
+// for the birds, crickets, chimes and bubbles.
 //
 // The sun (day) scenes and the moon (night) scenes have their own sounds:
 //   day:   beach (soft waves on sand, gulls), tropical (gently lapping bay, palm
-//          leaves, a whistling bird), meadow (soft wind in long grass, crickets,
-//          a distant bird)
-//   night: night (soft wind and a low hum), rain, water (deep slow swell)
+//          leaves, a whistling bird), meadow (light wind and wind chimes)
+//   night: night (crickets), rain, water (a small trickling stream)
 
 let audio = null // the AudioContext, created on the first click (browsers require that)
 let noiseBuffer = null // two seconds of random noise, made once and reused
@@ -181,30 +180,121 @@ function tropical(output, loops) {
 }
 
 // ---- Day: meadow ---------------------------------------------------------
-// A warm, soft breeze in the long grass and a gentle chorus of crickets,
-// with a songbird far off once in a while.
+// A light wind that rises and falls, and wind chimes dangling in it.
 function meadow(output, loops) {
-  const grass = createNoise()
-  const swell = gain(0.5)
+  const wind = createNoise()
+  const tone = filter('lowpass', 600)
+  const swell = gain(0.6)
+  // Two slow, uneven rhythms, so the wind never sounds like it repeats.
   const breeze = audio.createOscillator()
-  breeze.frequency.value = 0.06
+  breeze.frequency.value = 0.07
   breeze.connect(gain(0.3)).connect(swell.gain)
-  grass.connect(filter('bandpass', 1100, 0.8)).connect(filter('lowpass', 2000)).connect(swell).connect(output)
-  grass.start()
+  const drift = audio.createOscillator()
+  drift.frequency.value = 0.11
+  drift.connect(gain(250)).connect(tone.frequency)
+  wind.connect(filter('highpass', 120)).connect(tone).connect(swell).connect(output)
+  wind.start()
   breeze.start()
+  drift.start()
 
-  // Everything small and high goes through here, so it stays soft and round.
+  // One metal tube: a clear note with two quieter overtones that fade sooner.
+  function chime(at, pitch, peak) {
+    const overtones = [
+      [1, 1, 3.5],
+      [2.76, 0.3, 1.6],
+      [5.4, 0.1, 0.6],
+    ]
+    for (const [ratio, loudness, ring] of overtones) {
+      const note = audio.createOscillator()
+      note.frequency.value = pitch * ratio
+      const volume = gain(0)
+      envelope(volume.gain, at, peak * loudness, 0.006, ring)
+      note.connect(volume).connect(output)
+      note.start(at)
+      note.stop(at + ring + 0.05)
+    }
+  }
+
+  // The wind knocks a few tubes together. All five notes go well with each other.
+  const tubes = [523.3, 587.3, 659.3, 784, 880]
+  function chimes() {
+    let at = audio.currentTime + 0.05
+    const strikes = 2 + Math.floor(Math.random() * 4)
+    for (let i = 0; i < strikes; i++) {
+      chime(at, tubes[Math.floor(Math.random() * tubes.length)], between(0.1, 0.2))
+      at += between(0.15, 0.7)
+    }
+  }
+
+  chimes()
+  repeat(loops, 4, 9, chimes)
+  return { nodes: [wind, breeze, drift], volume: 0.3 }
+}
+
+// ---- Night ---------------------------------------------------------------
+
+function rain(output) {
+  // Rain: hiss without the harsh top and the rumble at the bottom.
+  const noise = createNoise()
+  noise.connect(filter('highpass', 500)).connect(filter('lowpass', 3500)).connect(output)
+  noise.start()
+  return { nodes: [noise], volume: 0.12 }
+}
+
+// A small stream: a soft, steady flow with lots of little bubbles and drips.
+function water(output, loops) {
+  const flow = createNoise()
+  const swell = gain(0.5)
+  const ripple = audio.createOscillator()
+  ripple.frequency.value = 0.15
+  ripple.connect(gain(0.12)).connect(swell.gain)
+  flow.connect(filter('bandpass', 500, 0.6)).connect(filter('lowpass', 1400)).connect(swell).connect(output)
+  flow.start()
+  ripple.start()
+
+  // A bubble is a tiny round "bloop": a short tone that slides quickly upwards.
+  function bubble(at) {
+    const pitch = between(350, 1100)
+    const length = between(0.05, 0.13)
+    const tone = audio.createOscillator()
+    tone.frequency.setValueAtTime(pitch, at)
+    tone.frequency.exponentialRampToValueAtTime(pitch * between(1.3, 1.9), at + length)
+    const volume = gain(0)
+    envelope(volume.gain, at, between(0.03, 0.16), 0.008, length)
+    tone.connect(volume).connect(output)
+    tone.start(at)
+    tone.stop(at + length + 0.02)
+  }
+
+  // About a second and a half of bubbles at random moments.
+  function trickle() {
+    const count = 12 + Math.floor(Math.random() * 10)
+    for (let i = 0; i < count; i++) bubble(audio.currentTime + between(0.05, 1.5))
+  }
+
+  trickle()
+  repeat(loops, 0.9, 1.4, trickle)
+  return { nodes: [flow, ripple], volume: 0.3 }
+}
+
+// Crickets in the dark: a light chorus over barely-there night air.
+function night(output, loops) {
+  const air = createNoise()
+  air.connect(filter('lowpass', 250)).connect(gain(0.3)).connect(output)
+  air.start()
+
+  // Rounds off the crickets, so they stay soft instead of sharp.
   const soft = filter('lowpass', 4500)
   soft.connect(output)
 
-  // A cricket: a run of slow, even chirps. Each chirp is three tiny soft pulses.
-  // Several overlap at different pitches, so it sounds like a quiet chorus.
+  // One cricket: a run of even chirps, each made of three tiny pulses.
+  // Several overlap at different pitches and distances.
   function cricket() {
     const at = audio.currentTime + 0.05
-    const pitch = between(3400, 4100)
-    const chirps = 6 + Math.floor(Math.random() * 8)
-    const gap = between(0.8, 1.2)
-    const peak = between(0.008, 0.016)
+    const pitch = between(3400, 4200)
+    const chirps = 7 + Math.floor(Math.random() * 7)
+    const gap = between(0.55, 0.9)
+    const peak = between(0.02, 0.05)
     for (let c = 0; c < chirps; c++) {
       for (let p = 0; p < 3; p++) {
         const t = at + c * gap + p * 0.045
@@ -219,68 +309,10 @@ function meadow(output, loops) {
     }
   }
 
-  // A few quick rising chirps from a bird across the field.
-  function song() {
-    const at = audio.currentTime + 0.05
-    const pitch = between(2400, 3400)
-    const notes = 2 + Math.floor(Math.random() * 2)
-    for (let i = 0; i < notes; i++) {
-      const t = at + i * 0.18
-      const tone = audio.createOscillator()
-      tone.frequency.setValueAtTime(pitch, t)
-      tone.frequency.exponentialRampToValueAtTime(pitch * 1.25, t + 0.08)
-      const volume = gain(0)
-      envelope(volume.gain, t, 0.05, 0.02, 0.1)
-      tone.connect(volume).connect(soft)
-      tone.start(t)
-      tone.stop(t + 0.13)
-    }
-  }
-
   cricket()
-  repeat(loops, 2.5, 6, cricket)
-  repeat(loops, 12, 25, song)
-  return { nodes: [grass, breeze], volume: 0.22 }
-}
-
-// ---- Night ---------------------------------------------------------------
-
-function rain(output) {
-  // Rain: hiss without the harsh top and the rumble at the bottom.
-  const noise = createNoise()
-  noise.connect(filter('highpass', 500)).connect(filter('lowpass', 3500)).connect(output)
-  noise.start()
-  return { nodes: [noise], volume: 0.12 }
-}
-
-function water(output) {
-  // Water: deep noise that slowly swells, like small waves.
-  const noise = createNoise()
-  const swell = gain(0.7)
-  const wave = audio.createOscillator()
-  wave.frequency.value = 0.12 // one swell every ~8 seconds
-  wave.connect(gain(0.3)).connect(swell.gain)
-  noise.connect(filter('lowpass', 450)).connect(swell).connect(output)
-  noise.start()
-  wave.start()
-  return { nodes: [noise, wave], volume: 0.3 }
-}
-
-function night(output) {
-  // Night: very soft wind plus a low, warm hum.
-  const noise = createNoise()
-  noise.connect(filter('lowpass', 280)).connect(output)
-  const hum = gain(0.08)
-  hum.connect(output)
-  const tones = [110, 164.8].map((frequency) => {
-    const tone = audio.createOscillator()
-    tone.frequency.value = frequency
-    tone.connect(hum)
-    tone.start()
-    return tone
-  })
-  noise.start()
-  return { nodes: [noise, ...tones], volume: 0.18 }
+  cricket()
+  repeat(loops, 2, 4.5, cricket)
+  return { nodes: [air], volume: 0.3 }
 }
 
 const SOUNDS = { beach, tropical, meadow, rain, water, night }
