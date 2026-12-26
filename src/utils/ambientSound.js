@@ -1,11 +1,13 @@
 // Soft background sound for the Quiet Room, made live in the browser with the
-// Web Audio API. Except for the night crickets (a real recording), it's all shaped "noise", the same
+// Web Audio API. Except for two real recordings (the night
+// crickets and the meadow trees), it's all shaped "noise", the same
 // way rain or wind is just noise with some frequencies removed, plus a few tones
 // for the birds, chimes and bubbles.
 //
 // The sun (day) scenes and the moon (night) scenes have their own sounds:
 //   day:   beach (soft waves on sand, gulls), tropical (gently lapping bay, palm
-//          leaves, a whistling bird), meadow (light wind and wind chimes)
+//          leaves, a whistling bird), meadow (light wind,
+//          swaying trees and wind chimes)
 //   night: night (real crickets), rain, water (a small trickling stream)
 
 let audio = null // the AudioContext, created on the first click (browsers require that)
@@ -61,6 +63,61 @@ function repeat(loops, minSeconds, maxSeconds, sound) {
   }
   next()
   loops.push(loop)
+}
+
+// ---- Real recordings -----------------------------------------------------
+// Both are CC0 (free to use):
+//   night-crickets.mp3: Griffith Park at night, by clif_creates
+//     https://freesound.org/people/clif_creates/sounds/253664/
+//   meadow-trees.mp3: one minute of trees moving in the wind, by Anya_Media
+//     https://freesound.org/s/523389/
+const recordings = {} // prepared recordings, each loaded the first time it's needed
+
+async function loadRecording(file) {
+  if (recordings[file]) return recordings[file]
+  const response = await fetch(`/sounds/${file}`)
+  if (!response.ok) throw new Error(`Could not load ${file}`)
+  const recording = await audio.decodeAudioData(await response.arrayBuffer())
+
+  // Skip the fades at both ends, then blend the last seconds into the first,
+  // so you can't hear where it starts again.
+  const rate = recording.sampleRate
+  const start = 3 * rate
+  const blend = 4 * rate
+  const length = recording.length - start - 3 * rate - blend
+  const loop = audio.createBuffer(recording.numberOfChannels, length, rate)
+  for (let channel = 0; channel < recording.numberOfChannels; channel++) {
+    const from = recording.getChannelData(channel)
+    const to = loop.getChannelData(channel)
+    for (let i = 0; i < length; i++) {
+      to[i] = from[start + i]
+      if (i < blend) {
+        const angle = (i / blend) * (Math.PI / 2)
+        to[i] = to[i] * Math.sin(angle) + from[start + length + i] * Math.cos(angle)
+      }
+    }
+  }
+  recordings[file] = loop
+  return loop
+}
+
+// Plays a recording in a loop, keeping only the sound between `low` and `high` Hz.
+// `nodes` is the scene's own list: the recording joins it once it has loaded.
+function playRecording(file, { low, high, volume }, nodes, output) {
+  loadRecording(file)
+    .then((loop) => {
+      if (current?.nodes !== nodes) return // already stopped, or another scene was picked
+      const source = audio.createBufferSource()
+      source.buffer = loop
+      source.loop = true
+      const fadeIn = gain(0)
+      fadeIn.gain.setValueAtTime(0, audio.currentTime)
+      fadeIn.gain.linearRampToValueAtTime(volume, audio.currentTime + 2)
+      source.connect(filter('highpass', low)).connect(filter('lowpass', high)).connect(fadeIn).connect(output)
+      source.start()
+      nodes.push(source)
+    })
+    .catch(() => {}) // no connection: the scene plays without the recording
 }
 
 // ---- Day: beach ----------------------------------------------------------
@@ -180,7 +237,7 @@ function tropical(output, loops) {
 }
 
 // ---- Day: meadow ---------------------------------------------------------
-// A light wind that rises and falls, and wind chimes dangling in it.
+// A light wind that rises and falls, trees swaying in it, and dangling wind chimes.
 function meadow(output, loops) {
   const wind = createNoise()
   const tone = filter('lowpass', 600)
@@ -228,7 +285,12 @@ function meadow(output, loops) {
 
   chimes()
   repeat(loops, 4, 9, chimes)
-  return { nodes: [wind, breeze, drift], volume: 0.3 }
+
+  // Real branches and leaves, turned up a lot because the recording is very quiet.
+  // The highest sounds are softened, so a snapping twig doesn't startle anyone.
+  const nodes = [wind, breeze, drift]
+  playRecording('meadow-trees.mp3', { low: 150, high: 3500, volume: 23 }, nodes, output)
+  return { nodes, volume: 0.3 }
 }
 
 // ---- Night ---------------------------------------------------------------
@@ -277,55 +339,10 @@ function water(output, loops) {
   return { nodes: [flow, ripple], volume: 0.3 }
 }
 
-// A real recording of crickets at night (Griffith Park, by clif_creates, CC0:
-// https://freesound.org/people/clif_creates/sounds/253664/).
-let cricketsLoop = null // the prepared recording, loaded the first time it's needed
-
-async function loadCrickets() {
-  if (cricketsLoop) return cricketsLoop
-  const response = await fetch('/sounds/night-crickets.mp3')
-  if (!response.ok) throw new Error('Could not load the cricket recording')
-  const recording = await audio.decodeAudioData(await response.arrayBuffer())
-
-  // Skip the fades at both ends, then blend the last seconds into the first,
-  // so you can't hear where it starts again.
-  const rate = recording.sampleRate
-  const start = 3 * rate
-  const blend = 4 * rate
-  const length = recording.length - start - 3 * rate - blend
-  const loop = audio.createBuffer(recording.numberOfChannels, length, rate)
-  for (let channel = 0; channel < recording.numberOfChannels; channel++) {
-    const from = recording.getChannelData(channel)
-    const to = loop.getChannelData(channel)
-    for (let i = 0; i < length; i++) {
-      to[i] = from[start + i]
-      if (i < blend) {
-        const angle = (i / blend) * (Math.PI / 2)
-        to[i] = to[i] * Math.sin(angle) + from[start + length + i] * Math.cos(angle)
-      }
-    }
-  }
-  cricketsLoop = loop
-  return loop
-}
-
+// Real crickets. The filters take away the far-off traffic rumble and the hiss.
 function night(output) {
-  const nodes = [] // the recording joins this list once it has loaded
-  loadCrickets()
-    .then((loop) => {
-      if (current?.nodes !== nodes) return // already stopped, or another scene was picked
-      const crickets = audio.createBufferSource()
-      crickets.buffer = loop
-      crickets.loop = true
-      const fadeIn = gain(0)
-      fadeIn.gain.setValueAtTime(0, audio.currentTime)
-      fadeIn.gain.linearRampToValueAtTime(1, audio.currentTime + 2)
-      // Takes away the far-off traffic rumble and the hiss, and keeps the crickets.
-      crickets.connect(filter('highpass', 1200)).connect(filter('lowpass', 7000)).connect(fadeIn).connect(output)
-      crickets.start()
-      nodes.push(crickets)
-    })
-    .catch(() => {}) // no connection: the scene just stays quiet
+  const nodes = []
+  playRecording('night-crickets.mp3', { low: 1200, high: 7000, volume: 1 }, nodes, output)
   return { nodes, volume: 2 } // the recording is very quiet, so it's turned up
 }
 

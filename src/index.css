@@ -2524,7 +2524,8 @@ a {
   }
 }
 
-/* ===== Centered pages (Log in, My Progress, Craving Help, pocket card) =====
+/* ===== Centered pages (Log in, My Progress, Craving Help,
+   Experience Room, Community, Find support) =====
    Headings and short texts sit in the middle; inside the cards, text stays
    left-aligned so forms and steps are easy to read. */
 .page--centered > h1,
@@ -2552,6 +2553,36 @@ a {
 
 .page--centered > .actions {
   justify-content: center;
+}
+
+/* Section headings and one-line notes further down those pages. */
+.page--centered > .error,
+.page--centered > .plan-link,
+.page--centered > .support-heading,
+.page--centered > .location-search,
+.page--centered > .location-summary,
+.page--centered > .community-crisis,
+.page--centered > .community-write,
+.page--centered > .community-join,
+.page--centered > .first-time,
+.composer > h2,
+.composer > .composer-as {
+  text-align: center;
+}
+
+.page--centered > .first-time p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* The search box and filter buttons line up under the centered headings. */
+.page--centered .location-row,
+.page--centered > .filters {
+  justify-content: center;
+}
+
+.page--centered .saved-chip {
+  margin-left: 0;
 }
 
 /* ===== Footer ===== */

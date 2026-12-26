@@ -237,7 +237,7 @@ function Community() {
 
   if (!accountsEnabled) {
     return (
-      <section className="page">
+      <section className="page page--centered">
         <h1>{t('Community', 'Zajednica')}</h1>
         <p className="subtitle">
           {t(
@@ -252,7 +252,7 @@ function Community() {
   const canPost = ready && user && communityProfile
 
   return (
-    <section className="page community">
+    <section className="page page--centered community">
       <h1>{t('You’re not alone.', 'Nismo sami u ovome.')}</h1>
       <p className="subtitle">
         {t(

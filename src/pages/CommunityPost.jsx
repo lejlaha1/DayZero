@@ -213,7 +213,7 @@ function CommunityPost() {
 
   if (error || !accountsEnabled)
     return (
-      <section className="page">
+      <section className="page page--centered">
         {back}
         <p className="error">
           {error ? t(error) : t('The Community needs accounts to be connected.', 'Za Zajednicu su potrebni računi.')}
@@ -223,7 +223,7 @@ function CommunityPost() {
   if (post === undefined) return <section className="page" aria-busy="true" />
   if (post === null)
     return (
-      <section className="page">
+      <section className="page page--centered">
         {back}
         <h1>{t('Post not found', 'Objava ne postoji')}</h1>
         <p className="subtitle">

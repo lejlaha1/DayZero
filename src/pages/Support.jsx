@@ -141,7 +141,7 @@ function Support() {
   if (near && !showSaved) results.sort((a, b) => Number(Boolean(a.nationwide)) - Number(Boolean(b.nationwide)))
 
   return (
-    <section className="page support">
+    <section className="page page--centered support">
       <h1>{t('Find support', 'Pronađi pomoć')}</h1>
       <p className="subtitle">
         {t(
