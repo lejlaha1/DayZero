@@ -192,11 +192,19 @@ a {
   background: var(--primary);
 }
 
-/* ===== Pages ===== */
+/* ===== Pages =====
+   The title and the sentence under it each stay on one line when there's room.
+   On smaller screens they wrap into even lines. */
 .page h1 {
   margin: 0 0 12px;
   font-size: clamp(2.4rem, 6vw, 3.6rem);
-  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.page > .subtitle {
+  max-width: none;
+  font-size: 1.05rem;
+  text-wrap: balance;
 }
 
 .subtitle {
@@ -1234,18 +1242,6 @@ a {
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
-}
-
-/* The title and the sentence under it each stay on one line when there's room.
-   On smaller screens they wrap into even lines. */
-.experience h1,
-.experience .subtitle {
-  max-width: none;
-  text-wrap: balance;
-}
-
-.experience .subtitle {
-  font-size: 1.05rem;
 }
 
 .scene-grid {
@@ -2343,11 +2339,7 @@ a {
   font-weight: 600;
 }
 
-/* Community page: heading, intro and the hard-moment note keep an even rhythm. */
-.community h1 {
-  max-width: none;
-}
-
+/* Community page: intro and the hard-moment note keep an even rhythm. */
 .community .subtitle {
   margin-bottom: 28px;
 }
