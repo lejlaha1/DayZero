@@ -1413,12 +1413,14 @@ a {
 .pocket-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-width: 440px;
-  padding: 32px;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 44px;
   border: 1px solid var(--accent);
   border-radius: 18px;
   background: var(--card-bg);
+  font-size: 1.1rem;
 }
 
 .pocket-card label {
@@ -1436,10 +1438,15 @@ a {
 }
 
 .pocket-card .actions {
+  justify-content: center;
   margin-top: 20px;
 }
 
 @media (max-width: 600px) {
+  .pocket-card {
+    padding: 28px 22px;
+  }
+
   .stage {
     padding: 24px 20px;
   }
@@ -2517,7 +2524,7 @@ a {
   }
 }
 
-/* ===== Centered pages (Log in, My Progress, Craving Help) =====
+/* ===== Centered pages (Log in, My Progress, Craving Help, pocket card) =====
    Headings and short texts sit in the middle; inside the cards, text stays
    left-aligned so forms and steps are easy to read. */
 .page--centered > h1,

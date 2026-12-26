@@ -242,7 +242,7 @@ function ExperienceRoom() {
   }
 
   return (
-    <section className="page experience">
+    <section className={`page experience ${screen === 'card' ? 'page--centered' : ''}`}>
       {screen === 'pick' && <ScenePicker onPick={pick} savedPlan={savedPlan} onOpenPlan={openPlan} />}
       {screen === 'stage' && <SceneStage scene={scene} onFinish={finish} onLeave={backToScenes} />}
       {screen === 'card' && <PocketCard initialPlan={draftPlan} onDone={backToScenes} />}
