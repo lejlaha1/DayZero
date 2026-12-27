@@ -124,7 +124,7 @@ export async function getPost(id) {
   return check(
     await supabase
       .from('forum_posts')
-      .select(`id, kind, title, body, created_at, user_id, ${AUTHOR}`)
+      .select(`id, kind, title, body, created_at, edited_at, user_id, ${AUTHOR}`)
       .eq('id', id)
       .maybeSingle(),
   )
@@ -138,6 +138,16 @@ export async function createPost(userId, { kind, title, body }) {
       .select('id')
       .single(),
   )
+}
+
+// Only the author can change a post (enforced by the "Edit own posts" policy).
+// Returns the fields that were saved, so the page can show them straight away.
+export async function updatePost(id, { kind, title, body }) {
+  const fields = { kind, title: title.trim(), body: body.trim(), edited_at: new Date().toISOString() }
+  // A post that isn't yours matches no row: that's an error, not a silent no-op.
+  const row = check(await supabase.from('forum_posts').update(fields).eq('id', id).select('id').maybeSingle())
+  if (!row) throw new Error('Post not found or not yours')
+  return fields
 }
 
 export async function deletePost(id) {

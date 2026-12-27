@@ -64,8 +64,12 @@ create table if not exists public.forum_posts (
   kind       text not null check (kind in ('experience', 'advice', 'journey', 'question')),
   title      text not null check (char_length(title) between 3 and 120),
   body       text not null check (char_length(body) between 1 and 5000),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  edited_at  timestamptz
 );
+
+-- For databases set up before editing existed (safe to run again).
+alter table public.forum_posts add column if not exists edited_at timestamptz;
 
 create index if not exists forum_posts_created_idx on public.forum_posts (created_at desc);
 
@@ -115,6 +119,9 @@ create policy "Anyone reads posts" on public.forum_posts for select using (true)
 drop policy if exists "Write own posts" on public.forum_posts;
 create policy "Write own posts" on public.forum_posts for insert
   with check (auth.uid() = user_id);
+drop policy if exists "Edit own posts" on public.forum_posts;
+create policy "Edit own posts" on public.forum_posts for update
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
 drop policy if exists "Delete own posts" on public.forum_posts;
 create policy "Delete own posts" on public.forum_posts for delete
   using (auth.uid() = user_id);

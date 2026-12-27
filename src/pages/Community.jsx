@@ -2,16 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import AuthorLine from '../components/AuthorLine.jsx'
-import JourneyBadge from '../components/JourneyBadge.jsx'
-import {
-  POST_KINDS,
-  getKind,
-  LIMITS,
-  listPosts,
-  createPost,
-  loadHidden,
-  friendlyCommunityError,
-} from '../utils/community.js'
+import PostComposer from '../components/PostComposer.jsx'
+import { POST_KINDS, getKind, listPosts, loadHidden, friendlyCommunityError } from '../utils/community.js'
 import { useLanguage, count } from '../i18n/useLanguage.js'
 
 // Community: people share their experiences, advice and journey.
@@ -33,119 +25,6 @@ function CrisisNote() {
         </>,
       )}
     </p>
-  )
-}
-
-function Composer({ onPosted, onCancel }) {
-  const { user, communityProfile } = useAuth()
-  const { t } = useLanguage()
-  const [kind, setKind] = useState('experience')
-  const [title, setTitle] = useState('')
-  const [body, setBody] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-
-  async function handleSubmit(event) {
-    event.preventDefault()
-    setError('')
-    if (title.trim().length < LIMITS.title[0]) {
-      setError(t('Give your post a short title.', 'Dodaj kratak naslov.'))
-      return
-    }
-    if (!body.trim()) {
-      setError(t('Write a few words before posting.', 'Napiši nešto prije nego što objaviš.'))
-      return
-    }
-    setBusy(true)
-    try {
-      const { id } = await createPost(user.id, { kind, title, body })
-      onPosted(id)
-    } catch (err) {
-      setError(t(friendlyCommunityError(err)))
-      setBusy(false)
-    }
-  }
-
-  return (
-    <form className="card form composer" onSubmit={handleSubmit}>
-      <h2>{t('Share with the community', 'Podijeli sa zajednicom')}</h2>
-      <p className="composer-as">
-        {t('Posting as', 'Objavljuješ kao')} <strong>{communityProfile.display_name}</strong>
-        {communityProfile.share_progress && (
-          <>
-            {' · '}
-            <JourneyBadge journey={communityProfile.journey} />
-          </>
-        )}{' '}
-        · <Link to="/account">{t('change', 'promijeni')}</Link>
-      </p>
-
-      <fieldset className="composer-kinds">
-        <legend>{t('What are you sharing?', 'O čemu pišeš?')}</legend>
-        {POST_KINDS.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className="filter-chip"
-            aria-pressed={kind === option.id}
-            onClick={() => setKind(option.id)}
-          >
-            {t(option.label)}
-          </button>
-        ))}
-      </fieldset>
-
-      <label htmlFor="post-title">{t('Title', 'Naslov')}</label>
-      <input
-        id="post-title"
-        type="text"
-        maxLength={LIMITS.title[1]}
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        placeholder={t(
-          {
-            experience: { en: 'e.g. My first weekend without drinking', bs: 'npr. Moj prvi vikend bez alkohola' },
-            advice: { en: 'e.g. What helps me when a craving hits at night', bs: 'npr. Šta mi pomaže kad me noću uhvati kriza' },
-            journey: { en: 'e.g. Three months in: what changed', bs: 'npr. Tri mjeseca poslije: šta se promijenilo' },
-            question: {
-              en: 'e.g. How do you handle friends who still smoke?',
-              bs: 'npr. Kako izlazite na kraj s prijateljima koji još puše?',
-            },
-          }[kind],
-        )}
-      />
-
-      <label htmlFor="post-body">{t('Your words', 'Tekst')}</label>
-      <textarea
-        id="post-body"
-        rows={8}
-        maxLength={LIMITS.body}
-        value={body}
-        onChange={(event) => setBody(event.target.value)}
-      />
-      <p className="account-hint">
-        {body.length}/{LIMITS.body} ·{' '}
-        {t(
-          'Please leave out real names, places and anything that could identify you or others.',
-          'Nemoj pisati prava imena, mjesta ni bilo šta po čemu bi se moglo prepoznati tebe ili nekog drugog.',
-        )}
-      </p>
-
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      )}
-
-      <div className="actions">
-        <button type="button" className="button secondary" onClick={onCancel} disabled={busy}>
-          {t('Cancel', 'Odustani')}
-        </button>
-        <button type="submit" className="button" disabled={busy}>
-          {busy ? t('Posting…', 'Objavljujem…') : t('Post', 'Objavi')}
-        </button>
-      </div>
-    </form>
   )
 }
 
@@ -264,7 +143,7 @@ function Community() {
       <CrisisNote />
 
       {writing && canPost ? (
-        <Composer onPosted={(id) => navigate(`/community/${id}`)} onCancel={() => setWriting(false)} />
+        <PostComposer onPosted={(id) => navigate(`/community/${id}`)} onCancel={() => setWriting(false)} />
       ) : canPost ? (
         <div className="community-write">
           <button type="button" className="button" onClick={() => setWriting(true)}>

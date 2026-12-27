@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import AuthorLine from '../components/AuthorLine.jsx'
+import PostComposer from '../components/PostComposer.jsx'
 import ReportPanel from '../components/ReportPanel.jsx'
 import {
   getKind,
@@ -20,8 +21,8 @@ import { useLanguage, count } from '../i18n/useLanguage.js'
 
 // One Community post with its replies.
 
-// "Delete" for your own words, "Report" for someone else's.
-function ItemActions({ ownerId, onDelete, onReport }) {
+// "Edit" and "Delete" for your own words, "Report" for someone else's.
+function ItemActions({ ownerId, onEdit, onDelete, onReport }) {
   const { user } = useAuth()
   const { t } = useLanguage()
   const [state, setState] = useState('idle') // idle | confirm | busy | failed | reporting
@@ -55,6 +56,13 @@ function ItemActions({ ownerId, onDelete, onReport }) {
     return (
       <span className="item-actions">
         {state === 'failed' && <span className="error">{t('Couldn’t delete. Try again. ', 'Nismo uspjeli obrisati. Pokušaj opet. ')}</span>}
+        {onEdit && (
+          <>
+            <button type="button" className="link-button" onClick={onEdit} disabled={state === 'busy'}>
+              {t('Edit', 'Uredi')}
+            </button>{' '}
+          </>
+        )}
         <button type="button" className="link-button" onClick={() => setState('confirm')} disabled={state === 'busy'}>
           {t('Delete', 'Obriši')}
         </button>
@@ -179,6 +187,7 @@ function CommunityPost() {
   const [replies, setReplies] = useState([])
   const [error, setError] = useState('')
   const [hidden, setHiddenIds] = useState(loadHidden)
+  const [editing, setEditing] = useState(false)
 
   function hide(id, isHidden) {
     setHidden(id, isHidden)
@@ -238,14 +247,25 @@ function CommunityPost() {
 
       {hidden.includes(post.id) ? (
         <HiddenNotice isPost onShow={() => hide(post.id, false)} />
+      ) : editing ? (
+        <PostComposer
+          post={post}
+          onSaved={(fields) => {
+            setPost({ ...post, ...fields })
+            setEditing(false)
+          }}
+          onCancel={() => setEditing(false)}
+        />
       ) : (
         <article className="card post-full">
           <span className="tag">{t(getKind(post.kind).label)}</span>
           <h1>{post.title}</h1>
           <AuthorLine author={post.author} createdAt={post.created_at} detailed />
+          {post.edited_at && <p className="account-hint">{t('Edited', 'Izmijenjeno')}</p>}
           <div className="post-body">{post.body}</div>
           <ItemActions
             ownerId={post.user_id}
+            onEdit={() => setEditing(true)}
             onDelete={async () => {
               await deletePost(post.id)
               navigate('/community')
